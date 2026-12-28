@@ -11,6 +11,7 @@ import soundEffects from '../../../utils/soundEffects';
 import useWakeLock from '../../../utils/useWakeLock';
 import BattleCountdown from '../shared/BattleCountdown';
 import ConfirmDialog from '../shared/ConfirmDialog';
+import Overlay from '../shared/Overlay';
 import '../shared/battle.css';
 import HostLive from './HostLive';
 import HostLobby from './HostLobby';
@@ -73,6 +74,7 @@ function Battle({ competitionId }) {
 
   const closeQuestion = useCallback(() => setQuestion(null), []);
   const closeReport = useCallback(() => setReportId(null), []);
+  const stopBringingIn = useCallback(() => setIsBringingIn(false), []);
 
   if (phase === 'loading') {
     return (
@@ -207,18 +209,14 @@ function Battle({ competitionId }) {
       </main>
 
       {isBringingIn && phase === 'running' && (
-        <div className="battle-overlay" onClick={() => setIsBringingIn(false)}>
-          <div className="battle-dialog is-wide" onClick={(event) => event.stopPropagation()}>
+        <Overlay onClose={stopBringingIn}>
+          <div className="battle-dialog is-wide" role="dialog" aria-modal="true">
             <SummonStudents players={players} onSummon={summon} />
-            <button
-              type="button"
-              className="battle-button is-quiet"
-              onClick={() => setIsBringingIn(false)}
-            >
+            <button type="button" className="battle-button is-quiet" onClick={stopBringingIn}>
               {t('battle.close')}
             </button>
           </div>
-        </div>
+        </Overlay>
       )}
       {reported && (
         <StudentReport competition={competition} player={reported} onClose={closeReport} />

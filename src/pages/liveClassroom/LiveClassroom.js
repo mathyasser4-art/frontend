@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import Pusher from 'pusher-js';
 import {
   Mic, MicOff, Video, VideoOff, Shield, Users, MessageSquare,
   Monitor, Square, Smile, Edit3, RotateCcw, Copy, Check, Share2,
@@ -10,7 +9,7 @@ import {
   Eye, EyeOff, Trash2, ExternalLink, ArrowLeft, ChevronDown, ChevronUp, Minus,
   MousePointer, Eraser, Undo2, Pause, Play
 } from 'lucide-react';
-import API_BASE_URL from '../../config/api.config';
+import { joinGameRoom } from '../../realtime/gameRoom';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import soundEffects from '../../utils/soundEffects';
 import './LiveClassroom.css';
@@ -147,9 +146,7 @@ export default function LiveClassroom() {
   const remoteScreenVideoRef = useRef(null);
   const peerRef = useRef(null);
   const myPeerIdRef = useRef(null);
-  const pusherRef = useRef(null);
-  const channelRef = useRef(null);
-  const broadcastChannelRef = useRef(null);
+  const roomRef = useRef(null);
   const activeCallsRef = useRef({});
   const rightSidebarRef = useRef(rightSidebar);
   rightSidebarRef.current = rightSidebar;
@@ -256,26 +253,22 @@ export default function LiveClassroom() {
     };
   }, [isScreenSharing, isSharePaused]);
 
-  // Helper to broadcast room events via Pusher + local BroadcastChannel
-  const broadcastRoomEvent = useCallback(async (eventName, payload) => {
-    const message = { ...payload, senderId: myClientId, timestamp: Date.now() };
-    if (broadcastChannelRef.current) {
-      try {
-        broadcastChannelRef.current.postMessage({ eventName, data: message });
-      } catch (e) {}
-    }
-    try {
-      await fetch(`${API_BASE_URL}/competition/mathracer/trigger`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          channelName: `herotalk-${roomName.replace(/[^a-zA-Z0-9_-]/g, '_')}`,
-          eventName,
-          eventData: message
-        })
-      });
-    } catch (e) {}
-  }, [myClientId, roomName]);
+  // Tells everybody else in the room
+  const broadcastRoomEvent = useCallback((eventName, payload) => {
+    roomRef.current?.send(eventName, { ...payload, senderId: myClientId, timestamp: Date.now() });
+  }, [myClientId]);
+
+  // What the others should know about me, always the newest state
+  const myStateRef = useRef({});
+  myStateRef.current = {
+    name: userName,
+    role: isTeacher ? 'Host' : 'Student',
+    isMuted,
+    isVideoOff,
+    handRaised
+  };
+  const annotateHistoryRef = useRef(annotateHistory);
+  annotateHistoryRef.current = annotateHistory;
 
   // Redraw annotations helper
   const redrawAnnotationLayer = useCallback((canvas, strokesList, activeStroke = null) => {
@@ -359,7 +352,7 @@ export default function LiveClassroom() {
     }
   }, [myClientId, userName, isTeacher]);
 
-  // Initialize Local Camera/Microphone + PeerJS + Pusher Room Sync
+  // Camera and microphone, video connections (PeerJS), and the room itself
   useEffect(() => {
     let isMounted = true;
 
@@ -409,14 +402,7 @@ export default function LiveClassroom() {
 
           peer.on('open', (id) => {
             myPeerIdRef.current = id;
-            broadcastRoomEvent('participant-announce', {
-              peerId: id,
-              name: userName,
-              role: isTeacher ? 'Host' : 'Student',
-              isMuted: false,
-              isVideoOff: false,
-              handRaised: false
-            });
+            broadcastRoomEvent('participant-announce', { ...myStateRef.current, peerId: id });
           });
 
           peer.on('call', (incomingCall) => {
@@ -442,8 +428,7 @@ export default function LiveClassroom() {
       }
 
       // 3. Setup incoming room event handler
-      const handleIncomingEvent = (eventName, rawData) => {
-        const data = typeof rawData === 'string' ? JSON.parse(rawData) : rawData;
+      const handleIncomingEvent = (eventName, data) => {
         if (!data || data.senderId === myClientId) return;
 
         if (eventName === 'participant-announce' || eventName === 'participant-update') {
@@ -466,14 +451,14 @@ export default function LiveClassroom() {
               callRemotePeer(data.peerId);
             }
             broadcastRoomEvent('participant-update', {
+              ...myStateRef.current,
               peerId: myPeerIdRef.current,
-              name: userName,
-              role: isTeacher ? 'Host' : 'Student',
-              isMuted,
-              isVideoOff,
-              handRaised,
               isScreenSharing: !!screenStreamRef.current
             });
+            // Who comes later also sees what was drawn on the shared screen before
+            if (screenStreamRef.current) {
+              annotateHistoryRef.current.forEach((stroke) => broadcastRoomEvent('annotate-add', { stroke }));
+            }
           }
         } else if (eventName === 'participant-left') {
           setParticipants((prev) => {
@@ -492,10 +477,12 @@ export default function LiveClassroom() {
           setRemoteScreenStream(null);
           setRemoteScreenSharer(null);
           setAnnotateHistory([]);
-        } else if (eventName === 'annotate-sync') {
-          if (Array.isArray(data.strokes)) {
-            setAnnotateHistory(data.strokes);
-          }
+        } else if (eventName === 'annotate-add' && data.stroke) {
+          setAnnotateHistory((prev) => prev.some((item) => item.id === data.stroke.id) ? prev : [...prev, data.stroke]);
+        } else if (eventName === 'annotate-remove') {
+          setAnnotateHistory((prev) => prev.filter((item) => item.id !== data.id));
+        } else if (eventName === 'annotate-clear') {
+          setAnnotateHistory([]);
         } else if (eventName === 'chat-message') {
           setChatMessages((prev) => [...prev, data]);
           if (rightSidebarRef.current !== 'chat') {
@@ -521,58 +508,38 @@ export default function LiveClassroom() {
         }
       };
 
-      // Local BroadcastChannel for instant multi-tab sync
-      if (typeof window.BroadcastChannel !== 'undefined') {
-        const bc = new window.BroadcastChannel(`herotalk_${roomName}`);
-        broadcastChannelRef.current = bc;
-        bc.onmessage = (ev) => {
-          if (ev.data && ev.data.eventName) {
-            handleIncomingEvent(ev.data.eventName, ev.data.data);
-          }
-        };
-      }
-
-      // Pusher Subscription for cross-device real-time sync
-      try {
-        const pusher = new Pusher('06df370fb33f1263ec1f', { cluster: 'eu' });
-        pusherRef.current = pusher;
-        const chName = `herotalk-${roomName.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
-        const channel = pusher.subscribe(chName);
-        channelRef.current = channel;
-
-        const events = [
-          'participant-announce',
-          'participant-update',
-          'participant-left',
-          'screen-share-stopped',
-          'annotate-sync',
-          'chat-message',
-          'reaction',
-          'soroban-sync',
-          'mute-all',
-          'end-meeting-all'
-        ];
-        events.forEach((evName) => {
-          channel.bind(evName, (payload) => handleIncomingEvent(evName, payload));
-        });
-      } catch (e) {}
-
-      // Announce presence
-      broadcastRoomEvent('participant-announce', {
-        peerId: myPeerIdRef.current,
-        name: userName,
-        role: isTeacher ? 'Host' : 'Student',
-        isMuted: false,
-        isVideoOff: false,
-        handRaised: false
+      if (!isMounted) return;
+      const room = joinGameRoom(`herotalk-${roomName.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120)}`);
+      roomRef.current = room;
+      [
+        'participant-announce',
+        'participant-update',
+        'participant-left',
+        'screen-share-stopped',
+        'annotate-add',
+        'annotate-remove',
+        'annotate-clear',
+        'chat-message',
+        'reaction',
+        'soroban-sync',
+        'mute-all',
+        'end-meeting-all'
+      ].forEach((eventName) => room.on(eventName, (data) => handleIncomingEvent(eventName, data)));
+      // Also after a lost connection, so the others know that I am back
+      room.onOpen(() => {
+        broadcastRoomEvent('participant-announce', { ...myStateRef.current, peerId: myPeerIdRef.current });
       });
     };
 
     initMediaAndRoom();
 
+    const sayGoodbye = () => broadcastRoomEvent('participant-left', { peerId: myPeerIdRef.current });
+    window.addEventListener('pagehide', sayGoodbye);
+
     return () => {
       isMounted = false;
-      broadcastRoomEvent('participant-left', { peerId: myPeerIdRef.current });
+      window.removeEventListener('pagehide', sayGoodbye);
+      sayGoodbye();
       if (localStreamRef.current) {
         localStreamRef.current.getTracks().forEach((t) => t.stop());
       }
@@ -582,12 +549,8 @@ export default function LiveClassroom() {
       if (peerRef.current) {
         try { peerRef.current.destroy(); } catch (e) {}
       }
-      if (pusherRef.current) {
-        try { pusherRef.current.disconnect(); } catch (e) {}
-      }
-      if (broadcastChannelRef.current) {
-        try { broadcastChannelRef.current.close(); } catch (e) {}
-      }
+      roomRef.current?.leave();
+      roomRef.current = null;
     };
   }, [roomName]);
 
@@ -893,26 +856,28 @@ export default function LiveClassroom() {
   const handleAnnotateEnd = () => {
     if (!isAnnotateDrawingRef.current || !currentStrokeRef.current) return;
     isAnnotateDrawingRef.current = false;
-    const finishedStroke = currentStrokeRef.current;
+    // Four digits are exact to a tenth of a pixel and keep the message small
+    const round = (value) => Math.round(value * 10000) / 10000;
+    const stroke = {
+      ...currentStrokeRef.current,
+      id: `${myClientId}_${Date.now()}`,
+      points: currentStrokeRef.current.points.map(({ x, y }) => ({ x: round(x), y: round(y) }))
+    };
     currentStrokeRef.current = null;
-    setAnnotateHistory((prev) => {
-      const updated = [...prev, finishedStroke];
-      broadcastRoomEvent('annotate-sync', { strokes: updated });
-      return updated;
-    });
+    setAnnotateHistory((prev) => [...prev, stroke]);
+    broadcastRoomEvent('annotate-add', { stroke });
   };
 
   const handleAnnotateUndo = () => {
-    setAnnotateHistory((prev) => {
-      const updated = prev.slice(0, -1);
-      broadcastRoomEvent('annotate-sync', { strokes: updated });
-      return updated;
-    });
+    const last = annotateHistoryRef.current[annotateHistoryRef.current.length - 1];
+    if (!last) return;
+    setAnnotateHistory((prev) => prev.filter((item) => item !== last));
+    broadcastRoomEvent('annotate-remove', { id: last.id });
   };
 
   const handleAnnotateClear = () => {
     setAnnotateHistory([]);
-    broadcastRoomEvent('annotate-sync', { strokes: [] });
+    broadcastRoomEvent('annotate-clear', {});
   };
 
   // ============================================================================

@@ -28,7 +28,6 @@
     "katex": "^0.18.7",
     "lucide-react": "1.11.0",
     "mathquill": "^0.10.1",
-    "pusher-js": "^8.5.0",
     "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
     "react-canvas-draw-annotations": "^1.2.9",

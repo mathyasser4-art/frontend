@@ -1,29 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import Overlay from './Overlay';
 
 /** Asks before something that can't be undone. */
 function ConfirmDialog({ title, children, confirmLabel, isDanger = false, onConfirm, onCancel }) {
   const { t } = useTranslation();
   const cancelButton = useRef(null);
-
-  useEffect(() => {
-    cancelButton.current?.focus();
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onCancel();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onCancel]);
+  useEffect(() => cancelButton.current?.focus(), []);
 
   return (
-    <div className="battle-overlay" onClick={onCancel}>
-      <div
-        className="battle-dialog"
-        role="alertdialog"
-        aria-modal="true"
-        aria-label={title}
-        onClick={(event) => event.stopPropagation()}
-      >
+    <Overlay onClose={onCancel}>
+      <div className="battle-dialog" role="alertdialog" aria-modal="true" aria-label={title}>
         <h2>{title}</h2>
         {children && <div className="battle-dialog-text">{children}</div>}
         <div className="battle-dialog-buttons">
@@ -39,7 +26,7 @@ function ConfirmDialog({ title, children, confirmLabel, isDanger = false, onConf
           </button>
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }
 

@@ -25,6 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 0.8rem 1.5rem;
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(12px);
@@ -195,8 +196,11 @@
 .racer-abacus-display-table {
   direction: ltr !important;
   unicode-bidi: isolate !important;
+  border: 0 !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 .racer-abacus-display-table tr {
@@ -351,7 +355,7 @@
   }
 
   .problem-container {
-    top: 54px !important; /* Positioned below mobile 46px navbar */
+    top: 8px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     right: auto !important;
@@ -684,10 +688,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  box-sizing: border-box;
+  padding: 1rem;
 }
 
 .loading-card-content {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2223,14 +2229,12 @@
     font-size: 14px;
     padding: 10px 20px;
   }
+  /* Below the bar with the exit button, the points and the time */
   .racer-gameplay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    min-height: 100vh;
-    z-index: 9999;
+    inset: 46px 0 0;
+    z-index: 999;
+    min-height: 0;
     border-radius: 0;
   }
 }
@@ -3071,4 +3075,121 @@
   100% { transform: scale(1) rotate(0deg); }
 }
 
+/* Traffic light before the start */
+.traffic-light-container {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  z-index: 150;
+  display: flex;
+  gap: 20px;
+  padding: 20px 30px;
+  border: 4px solid #334155;
+  border-radius: 40px;
+  background: #1e293b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 0, 0, 0.8);
+  transform: translateX(-50%);
+}
 
+.traffic-light {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  box-sizing: border-box;
+  border: 4px solid #0f172a;
+  border-radius: 50%;
+  background: #475569;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  opacity: 0.4;
+}
+
+.traffic-light.is-red {
+  background: #ef4444;
+  box-shadow: 0 0 40px #ef4444, inset 0 0 20px rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.traffic-light.is-green {
+  background: #10b981;
+  box-shadow: 0 0 40px #10b981, inset 0 0 20px rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+/* A host who only watches */
+.racer-spectator-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 23, 42, 0.85);
+  text-align: center;
+}
+
+.racer-spectator-panel h3,
+.racer-spectator-panel p {
+  margin: 0;
+  color: #cbd5e1;
+}
+
+.racer-spectator-panel h3 {
+  color: #38bdf8;
+  font-size: 20px;
+}
+
+.racer-spectator-facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.racer-spectator-facts > div {
+  padding: 10px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.racer-spectator-facts span {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.racer-spectator-facts strong {
+  color: #34d399;
+  font-size: 18px;
+}
+
+.racer-spectator-panel button {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.racer-notice {
+  margin: 0 0 16px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #fef3c7;
+  color: #78350f;
+  font-weight: 700;
+  text-align: center;
+}
+
+.btn-confirm-questions:disabled,
+.start-race-btn-glow:disabled,
+.copy-link-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

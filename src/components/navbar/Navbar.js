@@ -1,6 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Globe } from 'lucide-react';
 import logo from '../../logo.png'
 import soundEffects from '../../utils/soundEffects'
 import { safeLocalStorage } from '../../utils/safeStorage'
@@ -82,7 +83,9 @@ const Navbar = () => {
                 {/* Mobile Menu Toggle */}
                 {isAuth && (
                     <button 
-                        className="mobile-menu-toggle d-lg-none" 
+                        className="mobile-menu-toggle"
+                        aria-expanded={isMobileMenuOpen}
+                        aria-label="Menu"
                         onClick={() => {
                             soundEffects.playClick();
                             setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -93,8 +96,7 @@ const Navbar = () => {
                 )}
 
                 <div className={`nav-right-side d-flex align-items-center ${isAuth ? 'auth-menu' : 'unauth-menu'} ${isMobileMenuOpen ? 'mobile-open' : ''}`} onClick={() => setIsMobileMenuOpen(false)}>
-                    <div style={{ marginRight: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
-    
+                    <div className="nav-language">
                         <div 
                             className="nav-btn nav-btn-language"
                             onClick={(e) => {
@@ -103,7 +105,7 @@ const Navbar = () => {
                                 i18n.changeLanguage(i18n.language === 'ar' ? 'en' : 'ar');
                             }}
                         >
-                            🌐 {i18n.language === 'ar' ? 'English' : 'العربية'}
+                            <Globe size={16} /> {i18n.language === 'ar' ? 'English' : 'العربية'}
                         </div>
                     </div>
                     {(role === 'School' || role === 'Organization') ? <Link to={'/dashboard-school'} onClick={() => soundEffects.playClick()}><div className="homework-btn"><span className="text-desktop">{t('navbar.homework', 'HOMEWORK')}</span><span className="text-mobile">HW</span></div></Link> : null}

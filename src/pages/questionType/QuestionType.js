@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Circle, Gamepad2, Swords, BookOpen, Plus } from 'lucide-react'
@@ -22,6 +22,8 @@ function QuestionType() {
   const [showCreateCompetition, setShowCreateCompetition] = useState(false)
   const [showResourcesModal, setShowResourcesModal] = useState(false)
   const [showJoinBattleModal, setShowJoinBattleModal] = useState(false)
+  const closeJoin = useCallback(() => setShowJoinBattleModal(false), [])
+  const closeCreate = useCallback(() => setShowCreateCompetition(false), [])
 
   const isAuth = safeLocalStorage.getItem('O_authWEB') || hasFullAccess()
   
@@ -222,11 +224,11 @@ function QuestionType() {
       )}
 
       {showJoinBattleModal && (
-        <JoinCompetition onClose={() => setShowJoinBattleModal(false)} />
+        <JoinCompetition onClose={closeJoin} />
       )}
 
       {showCreateCompetition && (
-        <CreateCompetition onClose={() => setShowCreateCompetition(false)} />
+        <CreateCompetition onClose={closeCreate} />
       )}
 
       {showResourcesModal && (

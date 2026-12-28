@@ -83,9 +83,7 @@ const StudentBattle = lazyPage(() => import('./pages/competition/student/Student
 const MyCompetitions = lazyPage(() => import('./pages/competition/student/MyCompetitions'));
 const HostBattle = lazyPage(() => import('./pages/competition/host/HostBattle'));
 const HostCompetitions = lazyPage(() => import('./pages/competition/host/HostCompetitions'));
-const UpcomingCompetitionsHub = lazyPage(
-  () => import('./pages/teacherDashboard/UpcomingCompetitionsHub'),
-);
+const EventHub = lazyPage(() => import('./pages/competition/events/EventHub'));
 
 // Games
 const GamesMenu = lazyPage(() => import('./pages/studentDashboard/GamesMenu'));
@@ -223,10 +221,7 @@ function App() {
 
           <Route path="/teacher/competitions" element={only(HOSTS, <HostCompetitions />)} />
           <Route path="/teacher/competition/:competitionId" element={only(HOSTS, <HostBattle />)} />
-          <Route
-            path="/teacher/competitions-hub"
-            element={only(['Teacher', 'School', 'IT'], <UpcomingCompetitionsHub />)}
-          />
+          <Route path="/teacher/competitions-hub" element={only(HOSTS, <EventHub />)} />
           <Route
             path="/student/competition/:competitionId"
             element={isLoggedIn ? <StudentBattle /> : <LoginFirst />}

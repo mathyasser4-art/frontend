@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Check, Copy, Maximize, X } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
 import { copyText } from '../../../utils/copyText';
+import Overlay from '../shared/Overlay';
 
 const spaced = (code) => `${code.slice(0, 3)} ${code.slice(3)}`;
 
@@ -11,6 +12,7 @@ function InviteBox({ competitionId, code }) {
   const { t } = useTranslation();
   const [isCopied, setIsCopied] = useState(false);
   const [isBig, setIsBig] = useState(false);
+  const makeSmall = useCallback(() => setIsBig(false), []);
   const link = `${window.location.origin}/student/competition/${competitionId}`;
 
   const copy = async () => {
@@ -49,14 +51,19 @@ function InviteBox({ competitionId, code }) {
       </div>
 
       {isBig && (
-        <div className="battle-big-invite" onClick={() => setIsBig(false)}>
-          <button type="button" className="battle-icon-button" aria-label={t('battle.close')}>
+        <Overlay className="battle-theme battle-big-invite" onClose={makeSmall}>
+          <button
+            type="button"
+            className="battle-icon-button"
+            aria-label={t('battle.close')}
+            onClick={makeSmall}
+          >
             <X size={28} />
           </button>
           <QRCodeSVG value={link} size={420} marginSize={2} />
           {code && <strong className="battle-code">{spaced(code)}</strong>}
           <p>{t('battle.host.howToJoin')}</p>
-        </div>
+        </Overlay>
       )}
     </section>
   );

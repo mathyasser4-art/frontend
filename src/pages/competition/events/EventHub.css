@@ -1,0 +1,250 @@
+/* The school's competition cards, seen by its teachers */
+
+.event-hub {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  color: #f1f5f9;
+}
+
+.event-hub main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 32px 20px 100px;
+}
+
+.event-hub h1 {
+  margin: 0 0 8px;
+  color: #fbbf24;
+  font-size: 30px;
+  text-align: center;
+}
+
+.event-hub h1 + p {
+  margin: 0 auto 28px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.event-hub ul,
+.event-picker ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+}
+
+.event-cards li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 20px;
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.event-cards .is-over {
+  border-color: rgba(255, 255, 255, 0.1);
+  opacity: 0.7;
+}
+
+.event-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(251, 191, 36, 0.16);
+  color: #fbbf24;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.is-over .event-badge {
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.event-cards h2 {
+  margin: 0;
+  font-size: 21px;
+  overflow-wrap: anywhere;
+}
+
+.event-cards p {
+  color: #cbd5e1;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.event-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.event-facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.event-facts .is-mine {
+  color: #34d399;
+  font-weight: 700;
+}
+
+.event-main-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  margin-top: auto;
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbbf24, #d97706);
+  color: #1c1917;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.event-main-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.event-empty {
+  padding: 48px 16px;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+.event-notice,
+.event-error {
+  margin: 0 0 20px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #047857;
+  font-weight: 700;
+  text-align: center;
+}
+
+.event-error {
+  background: #b91c1c;
+  color: #fff;
+}
+
+.event-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.85);
+}
+
+.event-picker > div {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(640px, 100%);
+  max-height: calc(100vh - 32px);
+  margin: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 20px;
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.event-picker header,
+.event-picker footer,
+.event-picker-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.event-picker h2 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.event-picker p {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.event-picker header button,
+.event-picker-tools button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.event-picker-tools label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+}
+
+.event-picker-tools input {
+  width: 100%;
+  min-height: 42px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+}
+
+.event-picker ul {
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.event-picker li label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 14px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.event-picker li .is-selected {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+}
+
+.event-picker li input {
+  width: 20px;
+  height: 20px;
+  accent-color: #fbbf24;
+}

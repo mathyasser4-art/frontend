@@ -27,6 +27,9 @@ const FullscreenButton = ({ targetRef }) => {
         return () => document.removeEventListener('fullscreenchange', handleFullscreenChange);
     }, []);
 
+    // iPhones do not offer it
+    if (!document.fullscreenEnabled) return null;
+
     return (
         <button 
             className="fullscreen-toggle-btn" 

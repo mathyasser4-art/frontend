@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -9,6 +9,7 @@ import { translateCurriculumItem } from '../../../utils/itemTranslator';
 import { getRole } from '../../../utils/session';
 import soundEffects from '../../../utils/soundEffects';
 import { filterVisibleSystems, filterVisibleUnits } from '../../../utils/visibilityManager';
+import Overlay from '../shared/Overlay';
 import { GroupsStep, ListStep, SourceStep, TypeStep } from './ChooseSteps';
 import './CreateCompetition.css';
 import DetailsStep from './DetailsStep';
@@ -48,14 +49,6 @@ function CreateCompetition({ onClose }) {
   const [error, setError] = useState(null);
   const step = steps[steps.length - 1];
   const isLongWay = steps.length < 2 || steps[1].name === 'type';
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
 
   const nameOf = (text) => translateCurriculumItem(text, i18n.language === 'ar');
 
@@ -238,13 +231,7 @@ function CreateCompetition({ onClose }) {
   };
 
   return (
-    <div
-      className="comp-overlay"
-      // Not onClick: selecting text and letting go outside the window is no wish to close it
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
+    <Overlay className="comp-overlay" onClose={onClose}>
       <div
         className="comp-window"
         role="dialog"
@@ -290,7 +277,7 @@ function CreateCompetition({ onClose }) {
           )}
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }
 

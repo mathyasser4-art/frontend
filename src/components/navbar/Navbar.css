@@ -547,8 +547,15 @@ nav .nav-container img {
   display: none;
 }
 
-/* Dynamic Mobile Responsiveness for all 3D buttons */
-@media only screen and (max-width: 640px) {
+/* On the dark pages */
+.battle nav .mobile-menu-toggle,
+.event-hub nav .mobile-menu-toggle,
+.tanks-page nav .mobile-menu-toggle {
+  color: #e2e8f0;
+}
+
+/* Phones and tablets: the buttons do not fit next to each other, so they open as a list */
+@media only screen and (max-width: 1250px) {
   .mobile-menu-toggle {
     display: flex;
     align-items: center;
@@ -562,6 +569,72 @@ nav .nav-container img {
     margin-left: auto;
   }
 
+  .nav-right-side.auth-menu {
+    display: none !important;
+  }
+
+  .nav-right-side.mobile-open {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute;
+    top: 75px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border: 2px solid #f1f5f9;
+    gap: 0.8rem !important;
+    z-index: 1000;
+    align-items: stretch !important;
+    min-width: 200px;
+  }
+
+  .nav-right-side.mobile-open a {
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .nav-right-side.mobile-open .homework-btn, 
+  .nav-right-side.mobile-open .teachers-btn, 
+  .nav-right-side.mobile-open .games-btn, 
+  .nav-right-side.mobile-open .create-homework-nav-btn,
+  .nav-right-side.mobile-open .create-battle-nav-btn,
+  .nav-right-side.mobile-open .nav-btn,
+  .nav-right-side.mobile-open .nav-btn-profile {
+    box-sizing: border-box !important;
+    padding: 0.5rem 1rem !important;
+    width: 100% !important;
+    height: 45px !important;
+    min-width: unset !important;
+    margin-right: 0 !important;
+    border-radius: 8px !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  .nav-right-side.mobile-open .text-desktop {
+    display: inline !important;
+  }
+  .nav-right-side.mobile-open .text-mobile {
+    display: none !important;
+  }
+}
+
+/* Dynamic Mobile Responsiveness for all 3D buttons */
+@media only screen and (max-width: 640px) {
   nav .nav-container {
     padding: 0.4rem 0.6rem !important;
     height: auto !important;
@@ -571,10 +644,6 @@ nav .nav-container img {
   nav .nav-container img {
     width: 135px !important;
     max-height: 38px !important;
-  }
-
-  .nav-right-side.auth-menu {
-    display: none !important;
   }
 
   .nav-right-side.unauth-menu {
@@ -611,67 +680,6 @@ nav .nav-container img {
     justify-content: center !important;
     white-space: nowrap !important;
     flex-shrink: 0 !important;
-  }
-
-  .nav-right-side.mobile-open {
-    display: flex !important;
-    flex-direction: column !important;
-    position: absolute;
-    top: 75px;
-    right: 15px;
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 1.5rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-    border: 2px solid #f1f5f9;
-    gap: 0.8rem !important;
-    z-index: 1000;
-    align-items: stretch !important;
-    min-width: 200px;
-  }
-
-  /* Core fix to align buttons inside Link components perfectly with sibling div buttons */
-  .nav-right-side.mobile-open a {
-    display: flex !important;
-    align-items: stretch !important;
-    justify-content: center !important;
-    text-decoration: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    width: 100% !important;
-  }
-
-  /* Scale buttons to fit vertically perfectly */
-  .nav-right-side.mobile-open .homework-btn, 
-  .nav-right-side.mobile-open .teachers-btn, 
-  .nav-right-side.mobile-open .games-btn, 
-  .nav-right-side.mobile-open .create-homework-nav-btn,
-  .nav-right-side.mobile-open .create-battle-nav-btn,
-  .nav-right-side.mobile-open .nav-btn,
-  .nav-right-side.mobile-open .nav-btn-profile {
-    padding: 0.5rem 1rem !important;
-    width: 100% !important;
-    height: 45px !important;
-    min-width: unset !important;
-    margin-right: 0 !important;
-    border-radius: 8px !important;
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    white-space: nowrap !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* Show desktop text in mobile menu, hide mobile text */
-  .nav-right-side.mobile-open .text-desktop {
-    display: inline !important;
-  }
-  .nav-right-side.mobile-open .text-mobile {
-    display: none !important;
   }
 
   /* Proportional 3D shadow depths on small buttons */
@@ -891,14 +899,12 @@ nav .nav-container img {
 
 /* Student Centered Header Homework Button */
 .student-header-hw-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  z-index: 15;
+  min-width: 0;
 }
 
 .student-navbar-hw-btn {
@@ -950,22 +956,35 @@ nav .nav-container img {
   }
 }
 
-/* Phones: the logo, the two buttons and the menu share the row instead of lying on each other */
 @media only screen and (max-width: 640px) {
   nav .nav-container.has-center > a img {
     width: 84px !important;
   }
   .student-header-hw-center {
-    position: static;
-    flex: 1;
     gap: 6px;
-    min-width: 0;
-    transform: none;
   }
   .student-navbar-hw-btn {
     padding: 0.35rem 0.6rem !important;
     font-size: 11px !important;
   }
+}
+
+@media only screen and (max-width: 340px) {
+  nav .nav-container.has-center > a img {
+    width: 64px !important;
+  }
+  .student-navbar-hw-btn {
+    padding: 0.3rem 0.45rem !important;
+    font-size: 10px !important;
+  }
+}
+
+.nav-language {
+  margin-right: 15px;
+}
+
+.nav-right-side.mobile-open > .nav-language {
+  margin-right: 0;
 }
 
 .nav-btn-language {

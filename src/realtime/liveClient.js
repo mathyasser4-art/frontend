@@ -21,6 +21,8 @@ const PING_MS = 25 * 1000;
 const PONG_WAIT_MS = 8 * 1000;
 const CLOSE_WHEN_UNUSED_MS = 15 * 1000;
 const MY_CHANNEL = 'me';
+/** The server closes the connection of who sends more than 64 kB at once. */
+const MAX_MESSAGE_LENGTH = 60 * 1000;
 
 const liveUrl = () => `${API_BASE_URL.replace(/^http/, 'ws')}/live`;
 
@@ -199,7 +201,12 @@ export class LiveClient {
 
   send(message) {
     if (!this.socket || this.socket.readyState !== 1) return false;
-    this.socket.send(JSON.stringify(message));
+    const text = JSON.stringify(message);
+    if (text.length > MAX_MESSAGE_LENGTH) {
+      console.warn(`Not sent, the message is too big: ${message.ev || message.t}`);
+      return false;
+    }
+    this.socket.send(text);
     return true;
   }
 

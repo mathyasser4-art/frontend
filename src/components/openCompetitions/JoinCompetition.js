@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Swords, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { findCompetitionByCode } from '../../api/competition/competition.api';
+import Overlay from '../../pages/competition/shared/Overlay';
 import './JoinCompetition.css';
 import OpenCompetitions from './OpenCompetitions';
 
@@ -16,14 +17,6 @@ function JoinCompetition({ onClose }) {
   const [error, setError] = useState(null);
   const [isLooking, setIsLooking] = useState(false);
   const input = useRef(null);
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
 
   const join = async (event) => {
     event.preventDefault();
@@ -39,12 +32,7 @@ function JoinCompetition({ onClose }) {
   };
 
   return (
-    <div
-      className="join-competition"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
+    <Overlay className="join-competition" onClose={onClose}>
       <div role="dialog" aria-modal="true" aria-label={t('battle.join.title')}>
         <button type="button" className="join-close" onClick={onClose} aria-label={t('battle.close')}>
           <X size={20} />
@@ -79,7 +67,7 @@ function JoinCompetition({ onClose }) {
         )}
         <Link to="/student/competitions">{t('battle.myResults')}</Link>
       </div>
-    </div>
+    </Overlay>
   );
 }
 

@@ -795,3 +795,153 @@
   .opt-btn { padding: 0.8rem; font-size: 1.2rem; }
   .hud-stats { flex-wrap: wrap; }
 }
+
+.tanks-worksheet {
+  display: grid;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+}
+
+.tanks-worksheet p {
+  margin: 0;
+}
+
+.tanks-worksheet select,
+.tanks-worksheet button {
+  padding: 12px;
+  border: 2px solid #38bdf8;
+  border-radius: 12px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 16px;
+}
+
+.tanks-worksheet button {
+  padding: 6px 16px;
+  cursor: pointer;
+}
+
+.tanks-notice {
+  color: #fbbf24 !important;
+  font-weight: 700;
+}
+
+.stat-pill.is-on {
+  border-color: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+}
+
+.launch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.room-code-badge {
+  color: inherit;
+  font: inherit;
+}
+
+.tanks-leave {
+  padding: 10px 20px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tanks-container .tanks-game-wrapper {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  border: 0;
+  box-shadow: none;
+}
+
+/* The whole arena fits on the screen. The finger aims and fires, so it must not
+   scroll or zoom the page meanwhile. */
+.tanks-game-wrapper .tanks-canvas {
+  width: auto;
+  margin: 0 auto;
+  border: 2px solid rgba(56, 189, 248, 0.3);
+  border-radius: 16px;
+  max-width: 100%;
+  max-height: calc(100vh - 170px);
+  touch-action: none;
+}
+
+.tanks-help {
+  margin: 8px 0 0;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+/* Steering for phones and tablets */
+.tanks-pad {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .tanks-pad {
+    display: grid;
+    grid-template-areas: '. up .' 'left down right';
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tanks-pad button {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 54px;
+    border: 1px solid #38bdf8;
+    border-radius: 14px;
+    background: #1e293b;
+    color: #fff;
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .tanks-pad button:active {
+    background: #0284c7;
+  }
+
+  .tanks-pad .is-up {
+    grid-area: up;
+  }
+
+  .tanks-pad .is-left {
+    grid-area: left;
+  }
+
+  .tanks-pad .is-down {
+    grid-area: down;
+  }
+
+  .tanks-pad .is-right {
+    grid-area: right;
+  }
+}
+
+.tanks-sum {
+  margin: 0 auto;
+  border-collapse: collapse;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.tanks-sum .op-cell {
+  padding-right: 14px;
+  color: #38bdf8;
+}
+
+.tanks-option-btn img {
+  max-width: 100%;
+  max-height: 80px;
+}

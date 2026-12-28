@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { answeredCount, formatElapsed } from '../../../utils/competitionRanking';
+import Overlay from '../shared/Overlay';
 import { isPicture } from '../shared/questionText';
 import { reportRows } from './questionStats';
 
@@ -16,23 +17,9 @@ function StudentReport({ competition, player, onClose }) {
   const { questions, questionsCount, startedAt } = competition;
   const name = player.student?.userName || '';
 
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
-
   return (
-    <div className="battle-overlay" onClick={onClose}>
-      <div
-        className="battle-report"
-        role="dialog"
-        aria-modal="true"
-        aria-label={name}
-        onClick={(event) => event.stopPropagation()}
-      >
+    <Overlay onClose={onClose}>
+      <div className="battle-report" role="dialog" aria-modal="true" aria-label={name}>
         <header>
           <span className="battle-avatar">{name.charAt(0).toUpperCase()}</span>
           <h2 dir="auto">{name}</h2>
@@ -93,7 +80,7 @@ function StudentReport({ competition, player, onClose }) {
           </table>
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }
 

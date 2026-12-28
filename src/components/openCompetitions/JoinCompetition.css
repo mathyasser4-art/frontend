@@ -1,7 +1,7 @@
 .join-competition {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: 10050;
   display: flex;
   padding: 16px;
   overflow-y: auto;

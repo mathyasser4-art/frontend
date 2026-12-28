@@ -17,7 +17,7 @@ function DashboardLoading() {
       </div>
 
       <p className="loading-text-label">
-        {t('loading', 'جاري التحميل...')}
+        {t('common.loading')}
       </p>
     </div>
   );
