@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom';
 import { CheckCircle2, Circle, Gamepad2, Swords, BookOpen, Plus } from 'lucide-react'
 import soundEffects from '../../utils/soundEffects'
-import CreateCompetitionModal from '../../components/navbar/CreateCompetitionModal';
+import JoinCompetition from '../../components/openCompetitions/JoinCompetition'
+import CreateCompetition from '../competition/create/CreateCompetition'
+import { CHOOSE_QUESTIONS, COMPLETE_QUESTIONS } from '../../config/questionTypes'
 import { ENABLE_CUSTOM_QUESTION_BANK } from '../../config/api.config'
 import { safeLocalStorage } from '../../utils/safeStorage'
 import { hasFullAccess } from '../../utils/trialAccess'
@@ -19,12 +21,7 @@ function QuestionType() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false)
   const [showCreateCompetition, setShowCreateCompetition] = useState(false)
   const [showResourcesModal, setShowResourcesModal] = useState(false)
-  
-  // Battle arena join state
   const [showJoinBattleModal, setShowJoinBattleModal] = useState(false)
-  const [compIdInput, setCompIdInput] = useState('')
-  const [joinCompError, setJoinCompError] = useState(null)
-  const [joiningComp, setJoiningComp] = useState(false)
 
   const isAuth = safeLocalStorage.getItem('O_authWEB') || hasFullAccess()
   
@@ -225,74 +222,11 @@ function QuestionType() {
       )}
 
       {showJoinBattleModal && (
-        <div className="upgrade-overlay" onClick={() => { setShowJoinBattleModal(false); setJoinCompError(null); }}>
-          <div className="upgrade-modal-card battle-join-popup-card animate-comp-pop-in" onClick={(e) => e.stopPropagation()}>
-            <button className="upgrade-close-btn" onClick={() => { setShowJoinBattleModal(false); setJoinCompError(null); }}>×</button>
-            <div className="upgrade-modal-header">
-              <span className="lock-large-icon">⚔️</span>
-              <h2>{isArabic ? 'دخول ساحة التحدي والمنافسة' : 'Enter Battle Arena'}</h2>
-            </div>
-            <p className="upgrade-modal-text">
-              {isArabic 
-                ? 'بدأ معلمك مسابقة حية! أدخل رمز المسابقة بالأسفل للانضمام إلى التحدي المباشر فوراً:' 
-                : 'Your teacher started a live battle! Paste the Competition ID below to enter the arena and compete:'}
-            </p>
-            <div className="battle-join-input-box" style={{ margin: '1.5rem 0', width: '100%' }}>
-              <input
-                type="text"
-                className="battle-id-input-field"
-                placeholder={isArabic ? 'الصق رمز المسابقة هنا...' : 'Paste Competition ID here...'}
-                value={compIdInput}
-                onChange={e => { setCompIdInput(e.target.value); setJoinCompError(null); }}
-                style={{
-                  width: '100%',
-                  padding: '14px 20px',
-                  borderRadius: '12px',
-                  border: '2px solid rgba(0,0,0,0.1)',
-                  fontSize: '16px',
-                  textAlign: 'center',
-                  outline: 'none',
-                  boxSizing: 'border-box'
-                }}
-              />
-              {joinCompError && (
-                <p className="battle-error-message" style={{ color: '#ef4444', fontSize: '14px', marginTop: '8px', fontWeight: '600' }}>
-                  ⚠️ {joinCompError}
-                </p>
-              )}
-            </div>
-            <div className="upgrade-modal-actions" style={{ width: '100%', display: 'flex', gap: '12px' }}>
-              <button 
-                className="upgrade-btn-primary" 
-                disabled={joiningComp}
-                onClick={() => {
-                  const id = compIdInput.trim();
-                  if (!id) { setJoinCompError(isArabic ? 'يرجى لصق رمز مسابقة صالح من معلمك.' : 'Please paste a valid Competition ID from your teacher.'); return; }
-                  soundEffects.playClick();
-                  
-                  setJoiningComp(true);
-                  navigate(`/student/competition/${id}`);
-                }}
-                style={{ flex: 1 }}
-              >
-                {joiningComp ? (isArabic ? 'جارٍ الدخول...' : 'Entering Arena...') : (isArabic ? 'دخول التحدي! ⚔️' : 'Join Battle! ⚔️')}
-              </button>
-              <button 
-                className="upgrade-btn-secondary" 
-                onClick={() => { setShowJoinBattleModal(false); setJoinCompError(null); }}
-                style={{ flex: '0 0 auto' }}
-              >
-                {isArabic ? 'إلغاء' : 'Cancel'}
-              </button>
-            </div>
-          </div>
-        </div>
+        <JoinCompetition onClose={() => setShowJoinBattleModal(false)} />
       )}
 
       {showCreateCompetition && (
-        <CreateCompetitionModal
-          onClose={() => setShowCreateCompetition(false)}
-        />
+        <CreateCompetition onClose={() => setShowCreateCompetition(false)} />
       )}
 
       {showResourcesModal && (
@@ -312,7 +246,7 @@ function QuestionType() {
                 onClick={() => {
                   soundEffects.playClick();
                   setShowResourcesModal(false);
-                  navigate('/system/65a4963482dbaac16d820fc6');
+                  navigate(`/system/${CHOOSE_QUESTIONS}`);
                 }}
                 style={{
                   flex: 1,
@@ -340,7 +274,7 @@ function QuestionType() {
                 onClick={() => {
                   soundEffects.playClick();
                   setShowResourcesModal(false);
-                  navigate('/system/65a4964b82dbaac16d820fc8');
+                  navigate(`/system/${COMPLETE_QUESTIONS}`);
                 }}
                 style={{
                   flex: 1,

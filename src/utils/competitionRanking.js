@@ -1,65 +1,69 @@
-// Single source of truth for competition rankings on the frontend.
-// MUST stay in sync with rankParticipants() in the backend competition controller:
-//  1. more correct answers
-//  2. earlier finish time (students without a finish time come last)
-//  3. fewer wrong answers
-//  4. more questions answered
-//  5. joined the lobby earlier
-// Once a competition is finished the server freezes `rank` / `finalRank` on every
-// participant; those are used as-is so the podium, the table, certificates, badges
-// and the coins the server awarded always agree.
-
-const finishMs = (p) => (p && p.finishedAt ? new Date(p.finishedAt).getTime() : Number.POSITIVE_INFINITY);
-const answeredCount = (p) => Math.max(p?.totalAnswered || 0, p?.answers?.length || 0);
-const joinedMs = (p) => (p && p.joinedAt ? new Date(p.joinedAt).getTime() : 0);
-
-export const compareParticipants = (a, b) => {
-    if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
-    const ta = finishMs(a);
-    const tb = finishMs(b);
-    if (ta !== tb) return ta < tb ? -1 : 1;
-    if ((a.wrongAnswers || 0) !== (b.wrongAnswers || 0)) return (a.wrongAnswers || 0) - (b.wrongAnswers || 0);
-    if (answeredCount(b) !== answeredCount(a)) return answeredCount(b) - answeredCount(a);
-    return joinedMs(a) - joinedMs(b);
-};
-
-const serverRankOf = (p, useFinal) => {
-    if (useFinal && Number.isFinite(p?.finalRank)) return p.finalRank;
-    return Number.isFinite(p?.rank) ? p.rank : null;
-};
-
 /**
- * Returns a new array of participants in ranking order, each with a `displayRank`.
- * @param {Array} participants
- * @param {boolean} isFinished - when true, the server's frozen final ranks win
+ * Order of the players in a competition. The server's modules/competition/ranking.js
+ * has the same rules:
+ *
+ *  1. more correct answers
+ *  2. finished earlier (players without a finish time come last)
+ *  3. fewer wrong answers
+ *  4. more questions answered
+ *  5. reached the final score earlier
+ *  6. joined the lobby earlier
+ *
+ * Once a competition is over the ranks from the server are used as they are, so
+ * the podium, the table, the certificates and the coins always agree.
  */
-export const sortParticipants = (participants, isFinished = false) => {
-    const list = Array.isArray(participants) ? participants.filter(Boolean) : [];
-    const allHaveServerRank = isFinished && list.length > 0 && list.every(p => serverRankOf(p, true) !== null);
+const timeOf = (value, fallback) => (value ? new Date(value).getTime() : fallback);
+const NEVER = Number.MAX_SAFE_INTEGER;
 
-    const sorted = allHaveServerRank
-        ? [...list].sort((a, b) => serverRankOf(a, true) - serverRankOf(b, true))
-        : list.map((p, index) => ({ p, index }))
-            .sort((x, y) => compareParticipants(x.p, y.p) || x.index - y.index)
-            .map(entry => entry.p);
+/** Questions answered so far, whichever of the numbers arrived first. */
+export const answeredCount = (player) =>
+  Math.max(player?.totalAnswered || 0, player?.answers?.length || 0);
 
-    return sorted.map((p, idx) => ({ ...p, displayRank: allHaveServerRank ? serverRankOf(p, true) : idx + 1 }));
+export const comparePlayers = (a, b) => {
+  const steps = [
+    (b.score || 0) - (a.score || 0),
+    timeOf(a.finishedAt, NEVER) - timeOf(b.finishedAt, NEVER),
+    (a.wrongAnswers || 0) - (b.wrongAnswers || 0),
+    answeredCount(b) - answeredCount(a),
+    timeOf(a.scoredAt, NEVER) - timeOf(b.scoredAt, NEVER),
+    timeOf(a.joinedAt, 0) - timeOf(b.joinedAt, 0),
+  ];
+  return steps.find((step) => step !== 0) || 0;
 };
 
-// Podium spots / certificates / medals only go to students who actually scored
-// (the server awards coins the same way).
-export const isPodiumEligible = (p) => (p?.score || 0) > 0;
+const savedRank = (player) =>
+  [player?.finalRank, player?.rank].find((rank) => Number.isFinite(rank)) ?? null;
 
-export const formatElapsedMs = (finishedAt, startedAt, withRawMs = false) => {
-    if (!finishedAt || !startedAt) return "—";
-    const diffMs = new Date(finishedAt) - new Date(startedAt);
-    if (!Number.isFinite(diffMs) || diffMs < 0) return "—";
+/** The players in order, each with a `displayRank`. */
+export const rankPlayers = (players, isOver = false) => {
+  const list = (Array.isArray(players) ? players : []).filter(Boolean);
+  if (isOver && list.length > 0 && list.every((player) => savedRank(player) !== null)) {
+    return [...list]
+      .sort((a, b) => savedRank(a) - savedRank(b))
+      .map((player) => ({ ...player, displayRank: savedRank(player) }));
+  }
+  return list
+    .map((player, index) => ({ player, index }))
+    .sort((x, y) => comparePlayers(x.player, y.player) || x.index - y.index)
+    .map(({ player }, index) => ({ ...player, displayRank: index + 1 }));
+};
 
-    const mins = Math.floor(diffMs / 60000);
-    const secs = Math.floor((diffMs % 60000) / 1000);
-    const ms = diffMs % 1000;
+/** Podium, medals and certificates are for players who scored, like the coins. */
+export const hasScored = (player) => (player?.score || 0) > 0;
 
-    let formatted = mins > 0 ? `${mins}min ` : "";
-    formatted += `${secs}s ${ms}ms`;
-    return withRawMs ? `${formatted} (${diffMs.toLocaleString()} ms)` : formatted;
+export const podiumOf = (rankedPlayers) => rankedPlayers.filter(hasScored).slice(0, 3);
+
+const CERTIFICATE_PLACES = 10;
+export const getsCertificate = (player) =>
+  hasScored(player) && player.displayRank <= CERTIFICATE_PLACES;
+
+/** "1:05.320" from the start of the competition to the finish of a player. */
+export const formatElapsed = (finishedAt, startedAt) => {
+  if (!finishedAt || !startedAt) return '—';
+  const ms = new Date(finishedAt) - new Date(startedAt);
+  if (!Number.isFinite(ms) || ms < 0) return '—';
+  const minutes = Math.floor(ms / 60000);
+  const seconds = Math.floor((ms % 60000) / 1000);
+  const rest = `${seconds}s ${ms % 1000}ms`;
+  return minutes > 0 ? `${minutes}min ${rest}` : rest;
 };

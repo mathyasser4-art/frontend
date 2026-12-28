@@ -7,8 +7,11 @@
     "@capacitor/android": "^8.4.2",
     "@capacitor/cli": "^8.4.2",
     "@capacitor/core": "^8.4.2",
+    "@fontsource/cinzel": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/outfit": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "@react-oauth/google": "^0.12.1",
-
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
@@ -26,6 +29,7 @@
     "lucide-react": "1.11.0",
     "mathquill": "^0.10.1",
     "pusher-js": "^8.5.0",
+    "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
     "react-canvas-draw-annotations": "^1.2.9",
     "react-confetti": "^6.4.0",
@@ -37,7 +41,6 @@
     "react-router-dom": "^6.21.1",
     "react-scripts": "5.0.1",
     "react-timer-hook": "^4.0.5",
-
     "web-vitals": "^2.1.4"
   },
   "scripts": {

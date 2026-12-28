@@ -1,0 +1,111 @@
+.join-competition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  padding: 16px;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.82);
+}
+
+.join-competition > div {
+  position: relative;
+  width: min(520px, 100%);
+  margin: auto;
+  padding: 28px 24px;
+  box-sizing: border-box;
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #0f172a, #1e1b4b);
+  color: #f1f5f9;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  text-align: center;
+}
+
+.join-competition > div > svg {
+  color: #c4b5fd;
+}
+
+.join-competition h2,
+.join-competition p {
+  margin: 0 0 14px;
+}
+
+.join-competition p {
+  color: #cbd5e1;
+  line-height: 1.5;
+}
+
+.join-competition .join-none {
+  padding: 18px;
+  border: 1px dashed rgba(203, 213, 225, 0.35);
+  border-radius: 14px;
+}
+
+.join-competition form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.join-competition input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid rgba(139, 92, 246, 0.5);
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.join-competition input::placeholder {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.join-competition form button {
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(to right, #7c3aed, #db2777);
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.join-competition form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.join-competition .join-error {
+  color: #fecaca;
+  font-weight: 700;
+}
+
+.join-competition a:not(.open-competition) {
+  color: #7dd3fc;
+  font-weight: 700;
+}
+
+.join-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+}

@@ -8,6 +8,7 @@ import DashboardLoading from '../../components/dashboardLoading/DashboardLoading
 import getAllAttempts from '../../api/assignment/getAllAttempts.api'
 import TutorialVideoModal from '../../components/tutorialVideoModal/TutorialVideoModal'
 import AttemptHistory from '../../components/attemptHistory/AttemptHistory'
+import OpenCompetitions from '../../components/openCompetitions/OpenCompetitions'
 import API_BASE_URL from '../../config/api.config'
 import soundEffects from '../../utils/soundEffects'
 import '../../reusable.css'
@@ -205,6 +206,8 @@ function StudentDashboard() {
                             )}
                         </div>
 
+                        <OpenCompetitions />
+
                         {/* Live Classroom Quick Join Banner */}
                         <div 
                             className="student-live-class-promo"
@@ -223,11 +226,12 @@ function StudentDashboard() {
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
                                 cursor: 'pointer',
+                                flexWrap: 'wrap',
                                 gap: '1rem',
                                 color: '#f8fafc'
                             }}
                         >
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: '1 1 260px', minWidth: 0 }}>
                                 <div style={{
                                     width: '46px',
                                     height: '46px',

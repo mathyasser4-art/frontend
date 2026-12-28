@@ -1,246 +1,275 @@
-import React, { useEffect, Suspense, lazy } from 'react';
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
-import API_BASE_URL, { SHOW_PRICING, ENABLE_CUSTOM_QUESTION_BANK } from './config/api.config';
-import Footer from './components/footer/Footer';
-import LiveChatWidget from './components/liveChat/LiveChatWidget';
+import React, { Suspense, useEffect } from 'react';
+import { Analytics } from '@vercel/analytics/react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import BattleInvites from './components/battleInvites/BattleInvites';
 import DashboardLoading from './components/dashboardLoading/DashboardLoading';
 import ErrorBoundary from './components/errorBoundary/ErrorBoundary';
-import MobileAppDownloadPopup from './components/mobileAppPopup/MobileAppDownloadPopup';
-import SubscriptionLockModal from './components/subscriptionLockModal/SubscriptionLockModal';
+import Footer from './components/footer/Footer';
+import LiveChatWidget from './components/liveChat/LiveChatWidget';
 import ReferralLockModal from './components/referralLockModal/ReferralLockModal';
-import { Analytics } from '@vercel/analytics/react';
+import SubscriptionLockModal from './components/subscriptionLockModal/SubscriptionLockModal';
+import { ENABLE_CUSTOM_QUESTION_BANK, SHOW_PRICING } from './config/api.config';
+import lazyPage from './utils/lazyPage';
+import { rememberPage } from './utils/loginRedirect';
 import { safeLocalStorage, safeSessionStorage } from './utils/safeStorage';
+import { getRole, getToken } from './utils/session';
+import useHeartbeat from './utils/useHeartbeat';
 
-// Robust lazy import with exponential-backoff retry for chunk loading failures (common on mobile networks)
-// Retries the import() call itself up to 4 times before falling back to a cache-busting full page reload.
-const safeLazy = (importFn) => lazy(async () => {
-  const MAX_RETRIES = 4;
-  const isChunkError = (err) =>
-    /loading chunk|failed to fetch|load failed|dynamically imported module|unexpected token|loading css chunk/i.test(
-      String(err?.message || err)
-    );
+// Public pages
+const Home = lazyPage(() => import('./pages/Home/Home'));
+const About = lazyPage(() => import('./pages/about/About'));
+const Privacy = lazyPage(() => import('./pages/privacy/Privacy'));
+const Pricing = lazyPage(() => import('./pages/pricing/Pricing'));
+const ContactMobile = lazyPage(() => import('./pages/contactMobile/ContactMobile'));
+const NotFound = lazyPage(() => import('./pages/notFound/NotFound'));
 
-  for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
-    try {
-      const mod = await importFn();
-      // Import succeeded — clear any stale reload flags so future failures still auto-retry
-      safeSessionStorage.removeItem('chunk_reload_attempted');
-      return mod;
-    } catch (error) {
-      if (attempt < MAX_RETRIES - 1 && isChunkError(error)) {
-        // Exponential backoff: 500ms → 1s → 2s → 4s
-        await new Promise((r) => setTimeout(r, 500 * Math.pow(2, attempt)));
-        continue;
-      }
+// Accounts
+const Login = lazyPage(() => import('./pages/login/Login'));
+const Register = lazyPage(() => import('./pages/register/Register'));
+const VerifyAccount = lazyPage(() => import('./pages/verifyAccount/VerifyAccount'));
+const ResPasEmail = lazyPage(() => import('./pages/resPasEmail/ResPasEmail'));
+const ResPasCode = lazyPage(() => import('./pages/resPasCode/ResPasCode'));
+const ResetPassword = lazyPage(() => import('./pages/resetPassword/ResetPassword'));
+const User = lazyPage(() => import('./pages/user/User'));
+const Shop = lazyPage(() => import('./pages/shop/Shop'));
+const VipManager = lazyPage(() => import('./pages/vipManager/VipManager'));
 
-      // All retries exhausted — last resort: cache-busting full page reload (once)
-      if (isChunkError(error)) {
-        const hasReloaded = safeSessionStorage.getItem('chunk_reload_attempted');
-        if (!hasReloaded) {
-          safeSessionStorage.setItem('chunk_reload_attempted', 'true');
-          window.location.href =
-            window.location.origin + window.location.pathname + '?cb=' + Date.now();
-          // Return a never-resolving promise so React doesn't render while redirecting
-          return new Promise(() => {});
-        }
-      }
-      throw error;
-    }
-  }
-});
+// Worksheets
+const System = lazyPage(() => import('./pages/system/System'));
+const Unit = lazyPage(() => import('./pages/unit/Unit'));
+const Question = lazyPage(() => import('./pages/question/Question'));
 
-// Lazy-loaded route components for optimal bundle splitting
-const Home = safeLazy(() => import('./pages/Home/Home'));
-const About = safeLazy(() => import('./pages/about/About'));
-const Privacy = safeLazy(() => import('./pages/privacy/Privacy'));
-const Login = safeLazy(() => import('./pages/login/Login'));
-const Register = safeLazy(() => import('./pages/register/Register'));
-const System = safeLazy(() => import('./pages/system/System'));
-const User = safeLazy(() => import('./pages/user/User'));
-const ContactMobile = safeLazy(() => import('./pages/contactMobile/ContactMobile'));
-const Question = safeLazy(() => import('./pages/question/Question'));
-const VerifyAccount = safeLazy(() => import('./pages/verifyAccount/VerifyAccount'));
-const ResPasEmail = safeLazy(() => import('./pages/resPasEmail/ResPasEmail'));
-const ResPasCode = safeLazy(() => import('./pages/resPasCode/ResPasCode'));
-const ResetPassword = safeLazy(() => import('./pages/resetPassword/ResetPassword'));
-const Unit = safeLazy(() => import('./pages/unit/Unit'));
-const DashboardSchool = safeLazy(() => import('./pages/dashboardSchool/DashboardSchool'));
-const Student = safeLazy(() => import('./pages/student/Student'));
-const Class = safeLazy(() => import('./pages/class/Class'));
-const Subject = safeLazy(() => import('./pages/subject/Subject'));
-const Teacher = safeLazy(() => import('./pages/teacher/Teacher'));
-const StudentDashboard = safeLazy(() => import('./pages/studentDashboard/StudentDashboard'));
-const TeacherDashboard = safeLazy(() => import('./pages/teacherDashboard/TeacherDashboard'));
-const TeacherRegistrationPage = safeLazy(() => import('./pages/teacherRegistrationPage/TeacherRegistrationPage'));
-const Assignment = safeLazy(() => import('./pages/assignment/Assignment'));
-const AssignmentReport = safeLazy(() => import('./pages/assignmentReport/AssignmentReport'));
-const StudentReport = safeLazy(() => import('./pages/studentReport/StudentReport'));
-const IT = safeLazy(() => import('./pages/IT/IT'));
-const Supervisor = safeLazy(() => import('./pages/supervisor/Supervisor'));
-const SupervisorDashboard = safeLazy(() => import('./pages/supervisorDashboard/SupervisorDashboard'));
-const TeacherAssignmentReports = safeLazy(() => import('./components/teacherReports/TeacherAssignmentReports'));
-const StudentHistory = safeLazy(() => import('./components/studentHistory/StudentHistory'));
-const Pricing = safeLazy(() => import('./pages/pricing/Pricing'));
-const MathRacer = safeLazy(() => import('./pages/games/MathRacer'));
-const SuperMarioGame = safeLazy(() => import('./pages/games/SuperMarioGame'));
-const CaveRunner = safeLazy(() => import('./pages/games/CaveRunner'));
-const MazeGame = safeLazy(() => import('./pages/games/MazeGame'));
-const JetSkiGame = safeLazy(() => import('./pages/games/JetSkiGame'));
-const CartoonAirplanesGame = safeLazy(() => import('./pages/games/CartoonAirplanesGame'));
-const SudokuGame = safeLazy(() => import('./pages/games/SudokuGame'));
-const KenKenGame = safeLazy(() => import('./pages/games/KenKenGame'));
+// Schools
+const DashboardSchool = lazyPage(() => import('./pages/dashboardSchool/DashboardSchool'));
+const Student = lazyPage(() => import('./pages/student/Student'));
+const Class = lazyPage(() => import('./pages/class/Class'));
+const ClassHomework = lazyPage(() => import('./pages/classHomework/ClassHomework'));
+const Subject = lazyPage(() => import('./pages/subject/Subject'));
+const Teacher = lazyPage(() => import('./pages/teacher/Teacher'));
+const IT = lazyPage(() => import('./pages/IT/IT'));
+const Supervisor = lazyPage(() => import('./pages/supervisor/Supervisor'));
+const SupervisorDashboard = lazyPage(
+  () => import('./pages/supervisorDashboard/SupervisorDashboard'),
+);
+const ChatManagement = lazyPage(() => import('./pages/dashboardSchool/ChatManagement'));
+const ReportedQuestions = lazyPage(() => import('./pages/dashboardSchool/ReportedQuestions'));
+const LevelVisibilityManager = lazyPage(
+  () => import('./pages/dashboardSchool/LevelVisibilityManager'),
+);
+const LiveAdminDashboard = lazyPage(() => import('./pages/dashboardSchool/LiveAdminDashboard'));
 
-const TanksGame = safeLazy(() => import('./pages/games/TanksGame'));
-const MinigolfGame = safeLazy(() => import('./pages/games/MinigolfGame'));
-const GamesMenu = safeLazy(() => import('./pages/studentDashboard/GamesMenu'));
-const ChatManagement = safeLazy(() => import('./pages/dashboardSchool/ChatManagement'));
-const ReportedQuestions = safeLazy(() => import('./pages/dashboardSchool/ReportedQuestions'));
-const ClassHomework = safeLazy(() => import('./pages/classHomework/ClassHomework'));
-const TeacherCompetitionLobby = safeLazy(() => import('./pages/teacherDashboard/TeacherCompetitionLobby'));
-const UpcomingCompetitionsHub = safeLazy(() => import('./pages/teacherDashboard/UpcomingCompetitionsHub'));
-const StudentCompetition = safeLazy(() => import('./pages/studentDashboard/StudentCompetition'));
-const TeacherQuestionBank = safeLazy(() => import('./pages/teacherDashboard/TeacherQuestionBank'));
-const LevelVisibilityManager = safeLazy(() => import('./pages/dashboardSchool/LevelVisibilityManager'));
-const LiveAdminDashboard = safeLazy(() => import('./pages/dashboardSchool/LiveAdminDashboard'));
-const Shop = safeLazy(() => import('./pages/shop/Shop'));
-const LearningPath = safeLazy(() => import('./pages/learningPath/LearningPath'));
-const JourneyHub = safeLazy(() => import('./pages/learningPath/JourneyHub'));
-const VipManager = safeLazy(() => import('./pages/vipManager/VipManager'));
-const LiveClassroom = safeLazy(() => import('./pages/liveClassroom/LiveClassroom'));
+// Teachers
+const TeacherDashboard = lazyPage(() => import('./pages/teacherDashboard/TeacherDashboard'));
+const TeacherQuestionBank = lazyPage(() => import('./pages/teacherDashboard/TeacherQuestionBank'));
+const TeacherRegistrationPage = lazyPage(
+  () => import('./pages/teacherRegistrationPage/TeacherRegistrationPage'),
+);
+const TeacherAssignmentReports = lazyPage(
+  () => import('./components/teacherReports/TeacherAssignmentReports'),
+);
+const AssignmentReport = lazyPage(() => import('./pages/assignmentReport/AssignmentReport'));
+const StudentHistory = lazyPage(() => import('./components/studentHistory/StudentHistory'));
 
-// A logged-out student who opens a competition invite link is sent to login and
-// then brought back to that competition (instead of losing the link on the dashboard)
-function RememberAndLogin() {
-  const location = useLocation();
-  try {
-    safeLocalStorage.setItem('post_login_redirect', JSON.stringify({ path: location.pathname, at: Date.now() }));
-  } catch (e) { /* storage unavailable */ }
-  return <Navigate to='/auth/login' />;
+// Students
+const StudentDashboard = lazyPage(() => import('./pages/studentDashboard/StudentDashboard'));
+const Assignment = lazyPage(() => import('./pages/assignment/Assignment'));
+const StudentReport = lazyPage(() => import('./pages/studentReport/StudentReport'));
+const LearningPath = lazyPage(() => import('./pages/learningPath/LearningPath'));
+const JourneyHub = lazyPage(() => import('./pages/learningPath/JourneyHub'));
+const LiveClassroom = lazyPage(() => import('./pages/liveClassroom/LiveClassroom'));
+
+// Competitions
+const StudentBattle = lazyPage(() => import('./pages/competition/student/StudentBattle'));
+const MyCompetitions = lazyPage(() => import('./pages/competition/student/MyCompetitions'));
+const HostBattle = lazyPage(() => import('./pages/competition/host/HostBattle'));
+const HostCompetitions = lazyPage(() => import('./pages/competition/host/HostCompetitions'));
+const UpcomingCompetitionsHub = lazyPage(
+  () => import('./pages/teacherDashboard/UpcomingCompetitionsHub'),
+);
+
+// Games
+const GamesMenu = lazyPage(() => import('./pages/studentDashboard/GamesMenu'));
+const MathRacer = lazyPage(() => import('./pages/games/MathRacer'));
+const SuperMarioGame = lazyPage(() => import('./pages/games/SuperMarioGame'));
+const CaveRunner = lazyPage(() => import('./pages/games/CaveRunner'));
+const MazeGame = lazyPage(() => import('./pages/games/MazeGame'));
+const JetSkiGame = lazyPage(() => import('./pages/games/JetSkiGame'));
+const CartoonAirplanesGame = lazyPage(() => import('./pages/games/CartoonAirplanesGame'));
+const SudokuGame = lazyPage(() => import('./pages/games/SudokuGame'));
+const KenKenGame = lazyPage(() => import('./pages/games/KenKenGame'));
+const TanksGame = lazyPage(() => import('./pages/games/TanksGame'));
+const MinigolfGame = lazyPage(() => import('./pages/games/MinigolfGame'));
+
+const SCHOOL = ['School', 'IT', 'Organization'];
+const HOSTS = ['Teacher', 'Grade', ...SCHOOL];
+const PAGES_WITH_FOOTER = ['/', '/pricing', '/about', '/privacy', '/contact'];
+
+/** An old or shortened address: the same page, with everything after the "?". */
+function MovedTo({ to }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
+
+/** Who opens an invitation without being logged in comes back to it after the login. */
+function LoginFirst() {
+  rememberPage();
+  return <Navigate to="/auth/login" replace />;
 }
 
 function App() {
-  const isAuth = safeLocalStorage.getItem('O_authWEB');
-  const role = safeLocalStorage.getItem('auth_role');
-  const isSchoolOrOrg = role === 'School' || role === 'IT' || role === 'Organization';
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const isLoggedIn = Boolean(getToken());
+  const role = getRole();
+
+  useHeartbeat();
 
   useEffect(() => {
     safeLocalStorage.removeItem('cartona');
-    // App mounted successfully — clear stale error-recovery flags so future
-    // chunk failures and ErrorBoundary reloads still get their auto-retry attempts.
-    safeSessionStorage.removeItem('chunk_reload_attempted');
-    safeSessionStorage.removeItem('eb_auto_reloaded');
-    safeSessionStorage.removeItem('eb_chunk_auto_reloaded');
-    safeSessionStorage.removeItem('eb_chunk_retries');
+    // The site opened, so the next problem may be repaired by reloading again
+    ['chunk_reload_attempted', 'eb_auto_reloaded', 'eb_chunk_auto_reloaded', 'eb_chunk_retries'].forEach(
+      (flag) => safeSessionStorage.removeItem(flag),
+    );
   }, []);
 
-  // Heartbeat mechanism for live dashboard tracking
-  useEffect(() => {
-    let sessionId = safeLocalStorage.getItem('site_session_id');
-    if (!sessionId) {
-      sessionId = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-      safeLocalStorage.setItem('site_session_id', sessionId);
-    }
-
-    const pingHeartbeat = () => {
-      // Pause heartbeat ping when page is hidden to preserve resources on mobile
-      if (document.visibilityState === 'hidden') return;
-
-      fetch(`${API_BASE_URL}/heartbeat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sessionId,
-          userId: safeLocalStorage.getItem('pp_id') || null,
-          role: safeLocalStorage.getItem('auth_role') || 'Visitor',
-          userName: safeLocalStorage.getItem('pp_name') || 'Anonymous',
-          schoolId: safeLocalStorage.getItem('school_id') || safeLocalStorage.getItem('created_by') || null
-        })
-      }).catch(err => console.error("Heartbeat error", err));
-    };
-
-    // Delay first heartbeat by 5s to let chunk downloads complete on slow connections
-    const startupDelay = setTimeout(pingHeartbeat, 5000);
-    const interval = setInterval(pingHeartbeat, 30000);
-    return () => { clearTimeout(startupDelay); clearInterval(interval); };
-  }, []);
+  /** The page for these roles, everybody else goes to the login or the given page. */
+  const only = (roles, page, elsewhere = '/auth/login') =>
+    isLoggedIn && roles.includes(role) ? page : <Navigate to={elsewhere} />;
+  const loggedIn = (page, elsewhere = '/auth/login') =>
+    isLoggedIn ? page : <Navigate to={elsewhere} />;
+  const loggedOut = (page) => (isLoggedIn ? <Navigate to="/" /> : page);
 
   return (
     <ErrorBoundary>
       <Analytics />
       <Suspense fallback={<DashboardLoading />}>
         <Routes>
-          <Route path='/' element={<Home />} />
-          <Route path='/about' element={<About />} />
-          <Route path='/privacy' element={<Privacy />} />
-          <Route path='/auth/login' element={isAuth ? <Navigate to='/' /> : <Login />} />
-          <Route path='/auth/register' element={isAuth ? <Navigate to='/' /> : <Register />} />
-          <Route path='/verify/:email' element={isAuth ? <Navigate to='/' /> : <VerifyAccount />} />
-          <Route path='/resetPassword/email' element={isAuth ? <Navigate to='/' /> : <ResPasEmail />} />
-          <Route path='/resetPassword/code/:email' element={isAuth ? <Navigate to='/' /> : <ResPasCode />} />
-          <Route path='/resetPassword/:email' element={isAuth ? <Navigate to='/' /> : <ResetPassword />} />
-          <Route path='/system/:questionTypeID' element={<System />} />
-          <Route path='/Unit/:questionTypeID/:subjectID' element={<Unit />} />
-          <Route path='/user/info' element={<User />} />
-          <Route path='/contact' element={<ContactMobile />} />
-          <Route path='/question/:chapterID/:questionTypeID/:subjectID' element={<Question />} />
-          <Route path='/dashboard-school' element={isAuth && isSchoolOrOrg ? <DashboardSchool /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/student' element={isAuth && isSchoolOrOrg ? <Student /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/class' element={isAuth && (isSchoolOrOrg || role === 'Teacher') ? <Class /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/class/:classID/homework' element={isAuth && (isSchoolOrOrg || role === 'Teacher') ? <ClassHomework /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/subject' element={isAuth && isSchoolOrOrg ? <Subject /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/teacher' element={isAuth && isSchoolOrOrg ? <Teacher /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/it' element={isAuth && isSchoolOrOrg ? <IT /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/supervisor' element={isAuth && isSchoolOrOrg ? <Supervisor /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/chats' element={isAuth && isSchoolOrOrg ? <ChatManagement /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/reported-questions' element={isAuth && isSchoolOrOrg ? <ReportedQuestions /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/live' element={isAuth && isSchoolOrOrg ? <LiveAdminDashboard /> : <Navigate to='/' />} />
-          <Route path='/dashboard-school/visibility' element={isAuth && isSchoolOrOrg ? <LevelVisibilityManager /> : <Navigate to='/' />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/contact" element={<ContactMobile />} />
+          <Route path="/pricing" element={SHOW_PRICING ? <Pricing /> : <Navigate to="/contact" />} />
 
-          <Route path='/dashboard/student' element={isAuth && role === 'Student' ? <StudentDashboard /> : <Navigate to='/auth/login' />} />
-          <Route path='/student/assignment/:assignmentID' element={isAuth && role === 'Student' ? <Assignment /> : <Navigate to='/auth/login' />} />
-          <Route path='/student/competition/:competitionId' element={isAuth ? <StudentCompetition /> : <RememberAndLogin />} />
-          <Route path='/dashboard/teacher' element={isAuth && role === 'Teacher' ? <TeacherDashboard /> : <Navigate to='/auth/login' />} />
-          <Route path='/teacher/competition/:competitionId' element={isAuth && role === 'Teacher' ? <TeacherCompetitionLobby /> : <Navigate to='/auth/login' />} />
-          <Route path='/teacher/competitions-hub' element={isAuth && (role === 'Teacher' || role === 'School' || role === 'IT') ? <UpcomingCompetitionsHub /> : <Navigate to='/auth/login' />} />
-          <Route path='/teacher/question-bank' element={isAuth && role === 'Teacher' && ENABLE_CUSTOM_QUESTION_BANK ? <TeacherQuestionBank /> : <Navigate to='/auth/login' />} />
-          <Route path='/teacher/registration' element={isAuth && (role === 'Teacher' || role === 'School' || role === 'IT') ? <TeacherRegistrationPage /> : <Navigate to='/auth/login' />} />
-          <Route path='/dashboard/supervisor' element={isAuth && role === 'Supervisor' ? <SupervisorDashboard /> : <Navigate to='/auth/login' />} />
-          <Route path='/teacher/assignmentReport/:studentID/:assignmentID' element={isAuth && role === 'Teacher' ? <AssignmentReport /> : <Navigate to='/auth/login' />} />
-          <Route path='/student/myReport/:assignmentID' element={isAuth && role === 'Student' ? <StudentReport /> : <Navigate to='/auth/login' />} />
+          <Route path="/auth/login" element={loggedOut(<Login />)} />
+          <Route path="/auth/register" element={loggedOut(<Register />)} />
+          <Route path="/login" element={<MovedTo to="/auth/login" />} />
+          <Route path="/register" element={<MovedTo to="/auth/register" />} />
+          <Route path="/verify/:email" element={loggedOut(<VerifyAccount />)} />
+          <Route path="/resetPassword/email" element={loggedOut(<ResPasEmail />)} />
+          <Route path="/resetPassword/code/:email" element={loggedOut(<ResPasCode />)} />
+          <Route path="/resetPassword/:email" element={loggedOut(<ResetPassword />)} />
+          <Route path="/user/info" element={<User />} />
+          <Route path="/shop" element={loggedIn(<Shop />, '/')} />
+          <Route path="/vip" element={<VipManager />} />
+          <Route path="/vip-manager" element={<VipManager />} />
+
+          <Route path="/system/:questionTypeID" element={<System />} />
+          <Route path="/Unit/:questionTypeID/:subjectID" element={<Unit />} />
+          <Route path="/question/:chapterID/:questionTypeID/:subjectID" element={<Question />} />
+
+          <Route path="/dashboard-school" element={only(SCHOOL, <DashboardSchool />, '/')} />
+          <Route path="/dashboard-school/student" element={only(SCHOOL, <Student />, '/')} />
+          <Route
+            path="/dashboard-school/class"
+            element={only([...SCHOOL, 'Teacher'], <Class />, '/')}
+          />
+          <Route
+            path="/dashboard-school/class/:classID/homework"
+            element={only([...SCHOOL, 'Teacher'], <ClassHomework />, '/')}
+          />
+          <Route path="/dashboard-school/subject" element={only(SCHOOL, <Subject />, '/')} />
+          <Route path="/dashboard-school/teacher" element={only(SCHOOL, <Teacher />, '/')} />
+          <Route path="/dashboard-school/it" element={only(SCHOOL, <IT />, '/')} />
+          <Route path="/dashboard-school/supervisor" element={only(SCHOOL, <Supervisor />, '/')} />
+          <Route path="/dashboard-school/chats" element={only(SCHOOL, <ChatManagement />, '/')} />
+          <Route
+            path="/dashboard-school/reported-questions"
+            element={only(SCHOOL, <ReportedQuestions />, '/')}
+          />
+          <Route path="/dashboard-school/live" element={only(SCHOOL, <LiveAdminDashboard />, '/')} />
+          <Route
+            path="/dashboard-school/visibility"
+            element={only(SCHOOL, <LevelVisibilityManager />, '/')}
+          />
+          <Route
+            path="/dashboard/supervisor"
+            element={only(['Supervisor'], <SupervisorDashboard />)}
+          />
+
+          <Route path="/dashboard/teacher" element={only(['Teacher'], <TeacherDashboard />)} />
+          <Route
+            path="/teacher/question-bank"
+            element={
+              ENABLE_CUSTOM_QUESTION_BANK ? (
+                only(['Teacher'], <TeacherQuestionBank />)
+              ) : (
+                <Navigate to="/auth/login" />
+              )
+            }
+          />
+          <Route
+            path="/teacher/registration"
+            element={only(['Teacher', 'School', 'IT'], <TeacherRegistrationPage />)}
+          />
+          <Route
+            path="/teacher/assignmentReport/:studentID/:assignmentID"
+            element={only(['Teacher'], <AssignmentReport />)}
+          />
+          <Route
+            path="/teacher/student/:studentID/history"
+            element={loggedIn(<StudentHistory />, '/')}
+          />
           <Route path="/assignment/:assignmentID/reports" element={<TeacherAssignmentReports />} />
-          <Route path='/teacher/student/:studentID/history' element={isAuth ? <StudentHistory /> : <Navigate to='/' />} />
-          <Route path='/pricing' element={SHOW_PRICING ? <Pricing /> : <Navigate to='/contact' />} />
-          <Route path='/student/games/math-racer' element={<MathRacer />} />
-          <Route path='/student/games/super-mario' element={<SuperMarioGame />} />
-          <Route path='/student/games/cave-runner' element={<CaveRunner />} />
-          <Route path='/student/games/maze' element={<MazeGame />} />
-          <Route path='/student/games/jetski' element={<JetSkiGame />} />
-          <Route path='/student/games/airplanes' element={<CartoonAirplanesGame />} />
-          <Route path='/student/games/sudoku' element={<SudokuGame />} />
-          <Route path='/student/games/kenken' element={<KenKenGame />} />
+          <Route path="/teacher/live-class" element={loggedIn(<LiveClassroom />)} />
 
-          <Route path='/student/games/tanks' element={<TanksGame />} />
-          <Route path='/student/games/minigolf' element={<MinigolfGame />} />
-          <Route path='/student/games-menu' element={<GamesMenu />} />
-          <Route path='/student/learning-path' element={<LearningPath />} />
-          <Route path='/student/journey-hub' element={<JourneyHub />} />
-          <Route path='/shop' element={isAuth ? <Shop /> : <Navigate to='/' />} />
-          <Route path='/vip' element={<VipManager />} />
-          <Route path='/vip-manager' element={<VipManager />} />
-          <Route path='/live-classroom' element={<LiveClassroom />} />
-          <Route path='/teacher/live-class' element={isAuth ? <LiveClassroom /> : <Navigate to='/auth/login' />} />
-          <Route path='/student/live-class' element={isAuth ? <LiveClassroom /> : <Navigate to='/auth/login' />} />
+          <Route path="/teacher/competitions" element={only(HOSTS, <HostCompetitions />)} />
+          <Route path="/teacher/competition/:competitionId" element={only(HOSTS, <HostBattle />)} />
+          <Route
+            path="/teacher/competitions-hub"
+            element={only(['Teacher', 'School', 'IT'], <UpcomingCompetitionsHub />)}
+          />
+          <Route
+            path="/student/competition/:competitionId"
+            element={isLoggedIn ? <StudentBattle /> : <LoginFirst />}
+          />
+          <Route path="/student/competitions" element={only(['Student'], <MyCompetitions />)} />
+
+          <Route path="/dashboard/student" element={only(['Student'], <StudentDashboard />)} />
+          <Route path="/student/homework" element={<MovedTo to="/dashboard/student" />} />
+          <Route
+            path="/student/assignment/:assignmentID"
+            element={only(['Student'], <Assignment />)}
+          />
+          <Route
+            path="/student/myReport/:assignmentID"
+            element={only(['Student'], <StudentReport />)}
+          />
+          <Route path="/student/learning-path" element={<LearningPath />} />
+          <Route path="/student/journey-hub" element={<JourneyHub />} />
+          <Route path="/student/live-class" element={loggedIn(<LiveClassroom />)} />
+          <Route path="/live-classroom" element={<LiveClassroom />} />
+
+          <Route path="/student/games-menu" element={<GamesMenu />} />
+          <Route path="/student/games/math-racer" element={<MathRacer />} />
+          <Route path="/student/games/super-mario" element={<SuperMarioGame />} />
+          <Route path="/student/games/cave-runner" element={<CaveRunner />} />
+          <Route path="/student/games/maze" element={<MazeGame />} />
+          <Route path="/student/games/jetski" element={<JetSkiGame />} />
+          <Route path="/student/games/airplanes" element={<CartoonAirplanesGame />} />
+          <Route path="/student/games/sudoku" element={<SudokuGame />} />
+          <Route path="/student/games/kenken" element={<KenKenGame />} />
+          <Route path="/student/games/tanks" element={<TanksGame />} />
+          <Route path="/student/games/minigolf" element={<MinigolfGame />} />
+
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
-      {location.pathname === '/' && (!role || role === 'Student') && <LiveChatWidget />}
-      {['/', '/pricing', '/about', '/privacy', '/contact'].includes(location.pathname) && <Footer />}
+      {pathname === '/' && (!role || role === 'Student') && <LiveChatWidget />}
+      {PAGES_WITH_FOOTER.includes(pathname) && <Footer />}
       <SubscriptionLockModal />
       <ReferralLockModal />
-      <MobileAppDownloadPopup />
+      <BattleInvites />
     </ErrorBoundary>
   );
 }
 
 export default App;
-

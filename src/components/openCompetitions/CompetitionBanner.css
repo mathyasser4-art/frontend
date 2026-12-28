@@ -1,0 +1,90 @@
+.open-competitions {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.open-competition {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 2px solid #8b5cf6;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+  color: #f1f5f9;
+  font-family: 'Outfit', 'Inter', sans-serif;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(76, 29, 149, 0.28);
+  animation: open-competition-glow 2.4s infinite ease-in-out;
+}
+
+.open-competition.is-running {
+  border-color: #f59e0b;
+}
+
+.open-competition > svg {
+  flex-shrink: 0;
+  color: #c4b5fd;
+}
+
+.open-competition-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.open-competition-text strong {
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.open-competition-text small {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.open-competition-text small:first-child {
+  color: #c4b5fd;
+  font-weight: 800;
+}
+
+.open-competition-join {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: linear-gradient(to right, #8b5cf6, #ec4899);
+  font-weight: 800;
+}
+
+@keyframes open-competition-glow {
+  50% {
+    box-shadow: 0 10px 34px rgba(139, 92, 246, 0.55);
+  }
+}
+
+@media (max-width: 560px) {
+  .open-competition {
+    flex-wrap: wrap;
+    padding: 14px;
+  }
+
+  .open-competition-join {
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-competition {
+    animation: none;
+  }
+}

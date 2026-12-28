@@ -1,45 +1,27 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import logo from '../../logo.png'
-import profileImg from '../../img/avatar-profile.png'
-import school from '../../img/school-avatar.png'
 import soundEffects from '../../utils/soundEffects'
 import { safeLocalStorage } from '../../utils/safeStorage'
 import { getSchoolCompetitionEvents } from '../../api/competitionEvent/competitionEvent.api'
 import { fetchAndCacheTeacherScope } from '../../utils/teacherFilter'
-import { SHOW_PRICING, ENABLE_CUSTOM_QUESTION_BANK } from '../../config/api.config'
 import { isFeaturesUnlocked, openReferralLockModal } from '../../utils/featureLock'
 import '../../reusable.css'
 import './Navbar.css'
 
-const TeacherRegistration = lazy(() => import('../teacherRegistration/TeacherRegistration'));
-const TeacherHelpModal = lazy(() => import('../teacherHelpModal/TeacherHelpModal'));
-const StudentHelpModal = lazy(() => import('../studentHelpModal/StudentHelpModal'));
 const CreateHomeworkModal = lazy(() => import('./CreateHomeworkModal'));
-const CreateCompetitionModal = lazy(() => import('./CreateCompetitionModal'));
-const TutorialVideoModal = lazy(() => import('../tutorialVideoModal/TutorialVideoModal'));
+const CreateCompetition = lazy(() => import('../../pages/competition/create/CreateCompetition'));
 
 const Navbar = () => {
     const { t, i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
-    const navigate = useNavigate();
     const isAuth = safeLocalStorage.getItem('O_authWEB')
     const role = safeLocalStorage.getItem('auth_role')
-    const schoolName = safeLocalStorage.getItem('school_name') || '';
-    const userName = safeLocalStorage.getItem('pp_name') || '';
-    const userRole = safeLocalStorage.getItem('auth_role') || '';
 
-    const [showTeacherForm, setShowTeacherForm] = useState(false)
-    const [showTeacherHelp, setShowTeacherHelp] = useState(false)
-    const [showStudentHelp, setShowStudentHelp] = useState(false)
     const [showCreateHomework, setShowCreateHomework] = useState(false)
     const [showCreateCompetition, setShowCreateCompetition] = useState(false)
-    const [showCompetitionsDropdown, setShowCompetitionsDropdown] = useState(false)
     const [hasUnreadEvents, setHasUnreadEvents] = useState(false)
-    const [showTutorialVideo, setShowTutorialVideo] = useState(false)
-    const [tutorialRole, setTutorialRole] = useState('Teacher')
-    const [activeBattleNotification, setActiveBattleNotification] = useState(null)
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
     const [featuresUnlocked, setFeaturesUnlocked] = useState(isFeaturesUnlocked())
 
@@ -54,8 +36,6 @@ const Navbar = () => {
             window.removeEventListener('storage', handleUnlocked);
         };
     }, []);
-
-    const checkTeacherUnlocked = () => featuresUnlocked;
 
     // Check for unread competition events published by school for teacher accounts
     useEffect(() => {
@@ -76,153 +56,24 @@ const Navbar = () => {
         }
     }, [isAuth, role]);
 
-    // Cleanup and heartbeat listeners for live battle creations (exclusive to logged-in students)
-    useEffect(() => {
-        // Not on the battle page itself: it has its own real-time connection, and a
-        // second one per student doubles Pusher connection usage for big classes.
-        const onCompetitionPage = typeof window !== 'undefined' && window.location.pathname.startsWith('/student/competition/');
-        if (isAuth && role && role.toLowerCase() === 'student' && !onCompetitionPage) {
-            let isCancelled = false;
-            let pusher = null;
-            let channel = null;
-            let dismissTimer = null;
-            let handleVisibilityChange = null;
-
-            import('pusher-js').then(({ default: Pusher }) => {
-                if (isCancelled) return;
-
-                pusher = new Pusher('06df370fb33f1263ec1f', {
-                    cluster: 'eu',
-                });
-
-                channel = pusher.subscribe('global-battle-arena');
-                
-                const handleBattleCreated = (data) => {
-                    if (typeof data === 'string') { try { data = JSON.parse(data); } catch (e) {} }
-                    console.log('[NOTIFICATION] Global live battle event received:', data);
-                    
-                    const myTeacherId = safeLocalStorage.getItem('teacher_id') || safeLocalStorage.getItem('school_id') || safeLocalStorage.getItem('created_by') || safeLocalStorage.getItem('teacher');
-                    if (myTeacherId && (data.teacherId || data.schoolId)) {
-                        const matchesTeacher = data.teacherId && String(myTeacherId) === String(data.teacherId);
-                        const matchesSchool = data.schoolId && String(myTeacherId) === String(data.schoolId);
-                        
-                        if (!matchesTeacher && !matchesSchool) {
-                            console.log('[NOTIFICATION] Ignoring battle created by a different teacher:', data.teacherId);
-                            return;
-                        }
-                    }
-
-                    // Set the notification details in state
-                    setActiveBattleNotification({
-                        competitionId: data.competitionId,
-                        title: data.title,
-                        teacherName: data.teacherName || "Your Teacher"
-                    });
-
-                    // Play a click sound to notify student
-                    try {
-                        soundEffects.playClick();
-                    } catch (e) {}
-
-                    // Auto-dismiss after 60 seconds
-                    if (dismissTimer) clearTimeout(dismissTimer);
-                    dismissTimer = setTimeout(() => {
-                        setActiveBattleNotification(null);
-                    }, 60000);
-                };
-
-                channel.bind('battle-created', handleBattleCreated);
-
-                channel.bind('force-join-student', (data) => {
-                    if (typeof data === 'string') { try { data = JSON.parse(data); } catch (e) {} }
-                    console.log('[NOTIFICATION] Force join event received:', data);
-                    const myStudentId = safeLocalStorage.getItem('pp_id') || safeLocalStorage.getItem('user_id') || safeLocalStorage.getItem('guest_id');
-                    if (data && data.studentId && myStudentId && String(data.studentId) === String(myStudentId)) {
-                        navigate(`/student/competition/${data.competitionId}`);
-                    }
-                });
-
-                // Reconnect Pusher on mobile when tab becomes visible after backgrounding
-                handleVisibilityChange = () => {
-                    if (document.visibilityState === 'visible') {
-                        try {
-                            if (pusher && (pusher.connection.state === 'disconnected' || pusher.connection.state === 'unavailable')) {
-                                pusher.connect();
-                            }
-                        } catch (e) {}
-                    }
-                };
-                document.addEventListener('visibilitychange', handleVisibilityChange);
-            }).catch(err => console.error("Error loading Pusher in navbar", err));
-
-            return () => {
-                isCancelled = true;
-                if (handleVisibilityChange) {
-                    document.removeEventListener('visibilitychange', handleVisibilityChange);
-                }
-                if (dismissTimer) clearTimeout(dismissTimer);
-                if (channel) {
-                    channel.unbind_all();
-                    channel.unsubscribe();
-                }
-                if (pusher) {
-                    pusher.disconnect();
-                }
-            };
-        }
-    }, [isAuth, role, navigate]);
-
-    const openTeacherForm = () => {
-        soundEffects.playClick()
-        setShowTeacherForm(true)
-    }
-
-    const closeTeacherForm = () => {
-        setShowTeacherForm(false)
-    }
-
-    const handleSaveTeacher = (data) => {
-        // Save to school account with teacher attribution
-        // Append teacher ID to identify which teacher submitted the data
-        const teacherID = safeLocalStorage.getItem('pp_id')
-        const dataWithTeacherId = {
-            ...data,
-            submittedByTeacherId: teacherID,
-            submittedByTeacherName: safeLocalStorage.getItem('pp_name'),
-            status: 'under_construction'
-        }
-        
-        // Store in a combined key that includes teacher data
-        const existingTeachers = JSON.parse(safeLocalStorage.getItem('school_teachers') || '[]')
-        existingTeachers.push(dataWithTeacherId)
-        safeLocalStorage.setItem('school_teachers', JSON.stringify(existingTeachers))
-        
-        soundEffects.playClick()
-        setShowTeacherForm(false)
-        // Dispatch both events so both teacher and school dashboards update
-        window.dispatchEvent(new CustomEvent('teachersUpdated'))
-        window.dispatchEvent(new CustomEvent('teacherDataUpdated'))
-    }
-
     return (
-
         <nav>
-            <div className='nav-container d-flex justify-content-space-between align-items-center'>
+            <div className={`nav-container d-flex justify-content-space-between align-items-center ${role === 'Student' ? 'has-center' : ''}`}>
                 <Link to={'/'} onClick={() => soundEffects.playClick()}><img src={logo} alt="Egypt Schools" /></Link>
                 
                 {/* Desktop Center Links removed */}
 
                 {/* Student Centered Header Homework Button */}
                 {role === 'Student' && (
-                    <div className="student-header-hw-center" style={{ display: 'flex', gap: '10px' }}>
+                    <div className="student-header-hw-center">
                         <Link to={'/dashboard/student'} onClick={() => soundEffects.playClick()}>
                             <div className="student-navbar-hw-btn">
                                 <span>📝 {t('navbar.homework', 'HOMEWORK')}</span>
                             </div>
                         </Link>
                         <Link to={'/student/learning-path'} onClick={() => soundEffects.playClick()}>
-                            <div className="student-navbar-hw-btn" style={{ backgroundColor: '#f59e0b', borderColor: '#d97706' }}>
-                                <span>🗺️ {t('navbar.journey', 'Journey (الرحلة)')}</span>
+                            <div className="student-navbar-hw-btn">
+                                <span>🗺️ {t('navbar.journey')}</span>
                             </div>
                         </Link>
                     </div>
@@ -245,8 +96,7 @@ const Navbar = () => {
                     <div style={{ marginRight: '15px', display: 'flex', alignItems: 'center', gap: '10px' }}>
     
                         <div 
-                            className="nav-btn" 
-                            style={{ backgroundColor: '#10b981', color: '#fff', border: 'none', display: 'flex', alignItems: 'center', gap: '5px' }}
+                            className="nav-btn nav-btn-language"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 soundEffects.playClick();
@@ -526,28 +376,6 @@ const Navbar = () => {
                     )}
                 </div>
             </div>
-            {showTeacherForm && (
-                <Suspense fallback={null}>
-                    <TeacherRegistration
-                        onClose={closeTeacherForm}
-                        onSave={handleSaveTeacher}
-                    />
-                </Suspense>
-            )}
-            {showTeacherHelp && (
-    <Suspense fallback={null}>
-        <TeacherHelpModal
-            onClose={() => setShowTeacherHelp(false)}
-        />
-    </Suspense>
-)}
-            {showStudentHelp && (
-    <Suspense fallback={null}>
-        <StudentHelpModal
-            onClose={() => setShowStudentHelp(false)}
-        />
-    </Suspense>
-)}
             {showCreateHomework && (
                 <Suspense fallback={null}>
                     <CreateHomeworkModal
@@ -556,58 +384,11 @@ const Navbar = () => {
                 </Suspense>
             )}
             {showCreateCompetition && (
-                <CreateCompetitionModal
-                    onClose={() => setShowCreateCompetition(false)}
-                />
+                <Suspense fallback={null}>
+                    <CreateCompetition onClose={() => setShowCreateCompetition(false)} />
+                </Suspense>
             )}
-            {showTutorialVideo && (
-                <TutorialVideoModal
-                    isOpen={showTutorialVideo}
-                    onClose={() => setShowTutorialVideo(false)}
-                    role={tutorialRole}
-                />
-            )}
-
-            {/* Premium real-time student overlay battle thinking bubble notification */}
-            {activeBattleNotification && (
-                <div className="battle-notification-bubble-overlay animate-bubble-pop-in">
-                    <div className="bubble-content">
-                        <button 
-                            className="bubble-close-x" 
-                            onClick={() => setActiveBattleNotification(null)}
-                            title="Dismiss Notification"
-                        >
-                            ×
-                        </button>
-                        <div className="bubble-header-row">
-                            <span className="bubble-icon-battle">⚔️</span>
-                            <span className="bubble-title-text">Competition Arena Calling!</span>
-                        </div>
-                        <p className="bubble-message-text">
-                            Teacher <strong>{activeBattleNotification.teacherName}</strong> started a competition:<br/>
-                            <span className="bubble-battle-title">"{activeBattleNotification.title}"</span>
-                        </p>
-                        <button 
-                            className="bubble-join-action-btn"
-                            onClick={() => {
-                                const compId = activeBattleNotification.competitionId;
-                                setActiveBattleNotification(null);
-                                
-                                // Route directly to the competition page
-                                navigate(`/student/competition/${compId}`);
-                            }}
-                        >
-                            Join the Competition Now! ⚔️
-                        </button>
-                    </div>
-                    <div className="bubble-thinking-dots">
-                        <span className="dot dot-1"></span>
-                        <span className="dot dot-2"></span>
-                        <span className="dot dot-3"></span>
-                    </div>
-                </div>
-            )}
-        </nav >
+        </nav>
     );
 }
 

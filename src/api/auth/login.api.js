@@ -1,4 +1,5 @@
 import API_BASE_URL from '../../config/api.config';
+import { takeRememberedPage } from '../../utils/loginRedirect';
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 const URL = `${API_BASE_URL}/auth/login`;
@@ -106,15 +107,9 @@ const login = (userData, setError, setLoading, navigate, showAlert) => {
                     }
                 }
                 let route = ROLE_ROUTES[responseJson.role] || '/';
-                // Return to the competition invite link that sent the student to login
-                try {
-                    const saved = JSON.parse(safeLocalStorage.getItem('post_login_redirect') || 'null');
-                    safeLocalStorage.removeItem('post_login_redirect');
-                    const isFresh = saved && saved.at && (Date.now() - saved.at) < 6 * 60 * 60 * 1000;
-                    if (isFresh && typeof saved.path === 'string' && /^\/student\/competition\/[a-zA-Z0-9]+$/.test(saved.path) && responseJson.role !== 'Teacher') {
-                        route = saved.path;
-                    }
-                } catch (e) { /* ignore malformed value */ }
+                // Back to the invitation link that sent the student to login
+                const rememberedPage = takeRememberedPage();
+                if (rememberedPage && responseJson.role !== 'Teacher') route = rememberedPage;
                 window.location.href = route;
             } else {
                 let errorMsg = responseJson.message;

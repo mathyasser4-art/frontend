@@ -4,17 +4,15 @@ import MobileNav from '../../components/mobileNav/MobileNav'
 import TrialBanner from '../../components/trialBanner/TrialBanner';
 import UpgradePrompt from '../../components/upgradePrompt/UpgradePrompt';
 import { Link, useNavigate } from 'react-router-dom'
-import MathInput from "react-math-keyboard";
-import { X, Swords, Trophy, ChevronRight } from 'lucide-react'
+import { History, X } from 'lucide-react'
 import getAssignment from '../../api/teacher/getAssignment.api'
 import getClass from '../../api/teacher/getClass.api';
 import duplicateAssignment from '../../api/assignment/duplicateAssignment.api';
 import removeAssignment from '../../api/assignment/removeAssignment.api';
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
-import { History } from 'lucide-react'
 import soundEffects from '../../utils/soundEffects'
-import { getTeacherCompetitions } from '../../api/competition/competition.api';
-import CreateCompetitionModal from '../../components/navbar/CreateCompetitionModal';
+import CompetitionList from '../competition/host/CompetitionList';
+import RunningCompetitions from '../competition/host/RunningCompetitions';
 import tipStudent from '../../api/user/tipStudent.api';
 import { useTranslation } from 'react-i18next'
 import '../../reusable.css'
@@ -22,7 +20,7 @@ import './TeacherDashboard.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function TeacherDashboard() {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const navigate = useNavigate();
     const [studentList, setStudentList] = useState([])
@@ -48,11 +46,6 @@ function TeacherDashboard() {
     const isTrialActive = trialEndsAt && new Date(trialEndsAt).getTime() > Date.now();
     const isTrialMode = !isTrialActive && safeLocalStorage.getItem('isTrialMode') === 'true';
 
-    // Competition states
-    const [myCompetitions, setMyCompetitions] = useState([])
-    const [compLoading, setCompLoading] = useState(true)
-    const [showCreateComp, setShowCreateComp] = useState(false)
-
     useEffect(() => {
         const handleGetAssignment = () => {
             getAssignment(setLoading, setAllAsignment, setError)
@@ -62,29 +55,6 @@ function TeacherDashboard() {
             handleGetAssignment()
         }
     }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-    // Fetch teacher's competitions
-    useEffect(() => {
-        const fetchCompetitions = async () => {
-            try {
-                const res = await getTeacherCompetitions();
-                if (res.message === 'success') {
-                    setMyCompetitions(res.competitions || []);
-                }
-            } catch (e) {
-                console.error('Could not load competitions:', e);
-            } finally {
-                setCompLoading(false);
-            }
-        };
-        if (isAuth) fetchCompetitions();
-    }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-    const handleCreateCompetition = (newComp) => {
-        // Called after CreateCompetitionModal successfully creates a competition
-        // The modal navigates to the lobby itself, but we refresh the list
-        setMyCompetitions(prev => [newComp, ...prev]);
-    };
 
     const openStudentListPopup = (assignmentID) => {
         const findAssignment = allAsignment.filter(e => e._id === assignmentID)[0]
@@ -282,6 +252,7 @@ function TeacherDashboard() {
             <Navbar />
 
             <div className="teacher-dashboard-container">
+                <RunningCompetitions />
                 {/* Live Classroom Quick Launch Banner */}
                 <div 
                     className="teacher-live-class-promo"
@@ -300,11 +271,12 @@ function TeacherDashboard() {
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer',
+                        flexWrap: 'wrap',
                         gap: '1.25rem',
                         color: '#f8fafc'
                     }}
                 >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flex: '1 1 260px', minWidth: 0 }}>
                         <div style={{
                             width: '54px',
                             height: '54px',
@@ -389,67 +361,14 @@ function TeacherDashboard() {
                         </div>
                     )
                 })}
+                {!loading && !error && allAsignment?.length === 0 && (
+                    <p className="teacher-no-homework">
+                        {isArabic ? 'لا توجد واجبات بعد. أنشئ أول واجب من زر «إنشاء واجب» في الأعلى.' : 'No homework yet. Make your first one with the "Create HW" button at the top.'}
+                    </p>
+                )}
+
+                <CompetitionList />
             </div>
-
-            {/* ========== LIVE COMPETITION PANEL ========== */}
-            <div className="competition-dashboard-panel">
-                <div className="comp-panel-header">
-                    <div className="comp-panel-title">
-                        <Swords size={22} className="comp-sword-icon" />
-                        <h2>{isArabic ? 'المسابقات والتحديات الحية' : 'Create a competition'}</h2>
-                    </div>
-                    <button
-                        id="create-competition-btn"
-                        className="comp-create-btn"
-                        onClick={() => { soundEffects.playClick(); setShowCreateComp(true); }}
-                    >
-                        ⚔️ {isArabic ? 'إنشاء مسابقة حية' : 'Create a competition'}
-                    </button>
-                </div>
-
-                {/* My Competitions List */}
-                <div className="comp-list-wrapper">
-                    <h3 className="comp-list-title">{isArabic ? 'مسابقاتك السابقة' : 'Your Past Competitions'}</h3>
-                    {compLoading ? (
-                        <div className="comp-loading-msg">{isArabic ? 'جارٍ تحميل المسابقات...' : 'Loading competitions...'}</div>
-                    ) : myCompetitions.length === 0 ? (
-                        <div className="comp-empty-state">
-                            <Trophy size={40} className="comp-empty-icon" />
-                            <p>{isArabic ? 'لا توجد مسابقات بعد. أنشئ أول مسابقة الآن بالضغط في الأعلى!' : 'No competitions yet. Create your first one above!'}</p>
-                        </div>
-                    ) : (
-                        <div className="comp-items-grid">
-                            {myCompetitions.map(comp => (
-                                <Link
-                                    key={comp._id}
-                                    to={`/teacher/competition/${comp._id}`}
-                                    className={`comp-item-card status-${comp.status}`}
-                                    onClick={soundEffects.playClick}
-                                >
-                                    <div className="comp-item-info">
-                                        <span className={`comp-status-dot dot-${comp.status}`}></span>
-                                        <div>
-                                            <h4 className="comp-item-title">{comp.title}</h4>
-                                            <p className="comp-item-meta">
-                                                {comp.participants?.length || 0} {isArabic ? 'لاعبين' : 'players'} • {comp.timer / 60} {isArabic ? 'دقيقة' : 'min'}
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <ChevronRight size={20} className="comp-arrow" />
-                                </Link>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </div>
-            {/* ========== LIVE COMPETITION PANEL END ========== */}
-
-            {/* Create Competition Modal */}
-            {showCreateComp && (
-                <CreateCompetitionModal
-                    onClose={() => setShowCreateComp(false)}
-                />
-            )}
 
             {/*student list popup start */}
             <div className="add-to-class-popup student-list-popup class-popup-hide d-none justify-content-center align-items-center">

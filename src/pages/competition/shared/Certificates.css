@@ -1,0 +1,358 @@
+/* Certificates for the winners. All sizes are parts of the sheet's width (cqw),
+   so a certificate looks the same on a phone, on a projector and on paper. */
+
+@import '@fontsource/outfit/latin-400.css';
+@import '@fontsource/outfit/latin-600.css';
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/cinzel/latin-800.css';
+@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/playfair-display/latin-500-italic.css';
+@import '@fontsource/playfair-display/latin-700.css';
+
+@font-face {
+  font-family: Amiri;
+  font-display: swap;
+  src: url('../../../fonts/Amiri-Regular.ttf') format('truetype');
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF;
+}
+
+body.has-certificates {
+  overflow: hidden;
+}
+
+.certificates {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  overflow-y: auto;
+  background: #0b1120;
+  color: #f1f5f9;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+.certificates-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1e293b;
+}
+
+.certificates-bar strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.certificates-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.certificates-bar .is-quiet {
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.certificate-page {
+  width: min(960px, calc(100vw - 24px));
+  margin: 24px auto;
+  container-type: inline-size;
+}
+
+/* --- One sheet --------------------------------------------------------------- */
+
+.certificate {
+  --main: #4f46e5;
+  --dark: #312e81;
+  --paper: linear-gradient(135deg, #fafaff, #f1f1fc);
+
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 297 / 210;
+  padding: 3cqw;
+  overflow: hidden;
+  background: var(--paper);
+  color: #1e293b;
+  font-size: 1.6cqw;
+  line-height: 1.5;
+  text-align: center;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.certificate.is-gold {
+  --main: #d4af37;
+  --dark: #7a5505;
+  --paper: linear-gradient(135deg, #fffef9, #f9f3e0);
+}
+
+.certificate.is-silver {
+  --main: #94a3b8;
+  --dark: #334155;
+  --paper: linear-gradient(135deg, #fff, #eef2f7);
+}
+
+.certificate.is-bronze {
+  --main: #c2571a;
+  --dark: #7c2d12;
+  --paper: linear-gradient(135deg, #fffaf6, #fbeee3);
+}
+
+.certificate * {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.certificate-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 2.6cqw 3.4cqw 3.4cqw;
+  border: 0.45cqw double var(--main);
+  outline: 0.1cqw solid var(--main);
+  outline-offset: -1cqw;
+}
+
+.certificate-corner {
+  position: absolute;
+  width: 5cqw;
+  height: 5cqw;
+  border: 0 solid var(--main);
+}
+
+.certificate-corner:nth-child(1) {
+  top: 1.6cqw;
+  left: 1.6cqw;
+  border-width: 0.4cqw 0 0 0.4cqw;
+}
+
+.certificate-corner:nth-child(2) {
+  top: 1.6cqw;
+  right: 1.6cqw;
+  border-width: 0.4cqw 0.4cqw 0 0;
+}
+
+.certificate-corner:nth-child(3) {
+  bottom: 1.6cqw;
+  left: 1.6cqw;
+  border-width: 0 0 0.4cqw 0.4cqw;
+}
+
+.certificate-corner:nth-child(4) {
+  right: 1.6cqw;
+  bottom: 1.6cqw;
+  border-width: 0 0.4cqw 0.4cqw 0;
+}
+
+.certificate header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2cqw;
+  color: #475569;
+  font-family: Cinzel, Amiri, serif;
+  font-size: 1.5cqw;
+  font-weight: 700;
+  letter-spacing: 0.35cqw;
+}
+
+/* Arabic letters are joined, so there must be no space between them */
+.certificate[dir='rtl'] * {
+  letter-spacing: normal !important;
+}
+
+.certificate header img,
+.certificate header i {
+  width: 14cqw;
+  height: 7cqw;
+  object-fit: contain;
+}
+
+.certificate section {
+  display: grid;
+  justify-items: center;
+}
+
+.certificate-place {
+  padding: 0.5cqw 2.2cqw;
+  border-radius: 2cqw;
+  background: var(--main);
+  color: #fff;
+  font-weight: 600;
+}
+
+.certificate.is-silver .certificate-place {
+  background: #64748b;
+}
+
+.certificate.is-gold .certificate-place {
+  background: #b7791f;
+}
+
+.certificate h1 {
+  margin: 1.4cqw 0 1cqw;
+  color: #0f172a;
+  font-family: Cinzel, Amiri, serif;
+  font-size: 3.3cqw;
+  font-weight: 800;
+  letter-spacing: 0.25cqw;
+  line-height: 1.25;
+}
+
+.certificate-presented,
+.certificate-praise {
+  color: #475569;
+  font-family: 'Playfair Display', Amiri, serif;
+  font-size: 1.8cqw;
+  font-style: italic;
+}
+
+.certificate[dir='rtl'] p {
+  font-style: normal;
+}
+
+.certificate h2 {
+  max-width: 86cqw;
+  overflow: hidden;
+  color: var(--dark);
+  font-family: 'Playfair Display', Amiri, serif;
+  font-size: 5cqw;
+  font-weight: 700;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.certificate h2.is-long {
+  font-size: 3.8cqw;
+}
+
+.certificate h2.is-very-long {
+  font-size: 2.7cqw;
+}
+
+.certificate hr {
+  width: 32cqw;
+  height: 0.2cqw;
+  margin: 0.4cqw 0 1.2cqw;
+  border: 0;
+  background: linear-gradient(to right, transparent, var(--main), transparent);
+}
+
+.certificate-praise {
+  max-width: 70cqw;
+}
+
+.certificate-facts {
+  max-width: 78cqw;
+  margin-top: 1cqw !important;
+  color: #475569;
+  font-size: 1.5cqw;
+}
+
+.certificate footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 4cqw;
+  padding: 0 3cqw;
+}
+
+.certificate-signature {
+  display: block;
+  overflow: hidden;
+  border-bottom: 0.15cqw solid var(--main);
+  color: var(--dark);
+  font-family: 'Great Vibes', Amiri, cursive;
+  font-size: 3cqw;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.certificate small {
+  display: block;
+  margin-top: 0.6cqw;
+  color: #475569;
+  font-size: 1.25cqw;
+  font-weight: 600;
+}
+
+.certificate-seal {
+  display: grid;
+  place-items: center;
+  width: 8cqw;
+  height: 8cqw;
+  border: 0.5cqw double #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--main), var(--dark));
+  font-size: 3.4cqw;
+  line-height: 1;
+}
+
+.certificate time {
+  position: absolute;
+  right: 0;
+  bottom: 1.3cqw;
+  left: 0;
+  color: #64748b;
+  font-size: 1.15cqw;
+}
+
+/* --- On paper ------------------------------------------------------------------ */
+
+@media print {
+  body.has-certificates {
+    overflow: visible;
+  }
+
+  body.has-certificates > :not(.certificates) {
+    display: none !important;
+  }
+
+  .certificates {
+    position: static;
+    overflow: visible;
+    background: none;
+  }
+
+  .certificates-bar {
+    display: none;
+  }
+
+  .certificate-page {
+    width: 297mm;
+    height: 209.5mm; /* a hair less than the paper: no empty page in between */
+    margin: 0;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+
+  .certificate-page + .certificate-page {
+    break-before: page;
+  }
+
+  .certificate {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
