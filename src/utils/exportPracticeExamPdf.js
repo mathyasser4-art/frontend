@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 import { renderLatexInHtml } from './latexRenderer';
+import { readableQuestion } from './questionText';
 
 /**
  * Helper to determine MCQ answer letter (A, B, C, D) and formatted answer text
@@ -233,7 +234,7 @@ export const exportPracticeExamPdf = async ({
           ${diagramHtml}
 
           <div class="question-html-clean" style="font-size: 14.5px; line-height: 1.6; color: #0f172a; margin-bottom: 12px;">
-            ${renderLatexInHtml(q.question || '')}
+            ${renderLatexInHtml(readableQuestion(q.question))}
           </div>
 
           ${responseSectionHtml}

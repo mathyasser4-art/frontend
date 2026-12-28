@@ -8,7 +8,6 @@ const getResult = (setResult, setResultLoading, setResultError, assignmentID, op
 
     setResultLoading(true)
     
-    console.log('Sending time to backend:', time);
     
     fetch(`${URL}/${assignmentID}?time=${encodeURIComponent(time)}`, {
         method: 'GET',
@@ -19,7 +18,6 @@ const getResult = (setResult, setResultLoading, setResultError, assignmentID, op
     })
         .then((response) => response.json())
         .then((responseJson) => {
-            console.log('getResult API response:', responseJson);
             if (responseJson.message === 'success') {
                 setResult(responseJson.result)
                 setTotalSummation(responseJson.totalSummation)

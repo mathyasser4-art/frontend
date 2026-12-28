@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
-import { Link } from 'react-router-dom'
 import addSubject from '../../api/subject/addSubject.api'
 import getSubject from '../../api/subject/getSubject.api'
 import updateSubject from '../../api/subject/updateSubject.api'

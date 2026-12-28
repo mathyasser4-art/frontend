@@ -1,6 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
 import googlePlay from '../../img/google-play.png'
@@ -12,7 +10,6 @@ import '../../reusable.css'
 import './ContactMobile.css'
 
 function ContactMobile() {
-    const { t } = useTranslation();
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
     const [message, setMessage] = useState('');

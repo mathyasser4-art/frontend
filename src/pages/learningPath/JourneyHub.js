@@ -5,7 +5,7 @@ import { ArrowLeft, Sparkles, BookOpen, Layers, X, CheckCircle, Flame, Compass }
 import getSystem from '../../api/system/getSystem.api';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import soundEffects from '../../utils/soundEffects';
-import { fetchStudentJourneyOverview, getProgress } from '../../utils/learningPathProgress';
+import { getProgress } from '../../utils/learningPathProgress';
 import Navbar from '../../components/navbar/Navbar';
 import './JourneyHub.css';
 import adventureMapBg from '../../img/adventure_map_bg.jpg';
@@ -113,7 +113,7 @@ const getAdventureWorld = (systemName, index) => {
 };
 
 const JourneyHub = () => {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const navigate = useNavigate();
     const userId = safeLocalStorage.getItem('pp_id') || 'guest';
@@ -121,7 +121,6 @@ const JourneyHub = () => {
     const [systemData, setSystemData] = useState([]);
     const [loading, setLoading] = useState(true);
     const [activeSystemModal, setActiveSystemModal] = useState(null);
-    const [overviewStats, setOverviewStats] = useState({});
 
     const questionTypeID = '65a4963482dbaac16d820fc6';
 
@@ -130,28 +129,10 @@ const JourneyHub = () => {
             const valid = (data || []).filter(s => s.systemName && s.systemName.trim().length > 0);
             setSystemData(valid);
         }, questionTypeID);
-
-        if (userId && userId !== 'guest') {
-            fetchStudentJourneyOverview(userId).then((overview) => {
-                if (overview && Array.isArray(overview)) {
-                    const statsMap = {};
-                    overview.forEach(item => {
-                        statsMap[String(item.systemId)] = item;
-                    });
-                    setOverviewStats(statsMap);
-                }
-            });
-        }
-    }, [userId]);
+    }, []);
 
     // Live completion percentage calculation based on actual questions/chapters score
     const getSystemPercentage = (sys) => {
-        const sysId = String(sys._id);
-        if (overviewStats[sysId] !== undefined) {
-            return overviewStats[sysId].completionPercentage || 0;
-        }
-
-        // Local storage calculation based on actual question score %
         const subjects = sys.subjects || [];
         if (subjects.length === 0) return 0;
 
@@ -176,17 +157,7 @@ const JourneyHub = () => {
     };
 
     // Subject score inside modal
-    const getSubjectPercentage = (sys, sub) => {
-        const sysId = String(sys._id);
-        const subId = String(sub._id);
-
-        if (overviewStats[sysId]?.subjects) {
-            const match = overviewStats[sysId].subjects.find(s => String(s.subjectId) === subId);
-            if (match && match.completionPercentage !== undefined) {
-                return match.completionPercentage;
-            }
-        }
-
+    const getSubjectPercentage = (sub) => {
         const prog = getProgress(userId, sub._id);
         const scoreValues = Object.values(prog.scores || {});
         if (scoreValues.length > 0) {
@@ -231,7 +202,7 @@ const JourneyHub = () => {
                             className="hub-back-btn wumpa-wood-btn"
                             onClick={() => {
                                 soundEffects.playClick();
-                                navigate('/student/homework');
+                                navigate('/dashboard/student');
                             }}
                         >
                             <ArrowLeft size={18} />
@@ -386,7 +357,7 @@ const JourneyHub = () => {
 
                         <div className="wumpa-topic-list">
                             {(activeSystemModal.subjects || []).map((sub, sIdx) => {
-                                const subPct = getSubjectPercentage(activeSystemModal, sub);
+                                const subPct = getSubjectPercentage(sub);
                                 const isSubDone = subPct >= 70;
 
                                 return (

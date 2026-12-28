@@ -21,7 +21,7 @@ import './Teacher.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function Teacher() {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const [teacherName, setTeacherName] = useState('')
     const [teacherEmail, setTeacherEmail] = useState('')

@@ -3,6 +3,7 @@ import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { renderLatexInHtml } from '../../utils/latexRenderer';
 import './QuestionPdfNoter.css';
+import { readableQuestion } from '../../utils/questionText';
 
 const PALETTE_COLORS = [
   { name: 'Red', hex: '#dc2626' },
@@ -66,6 +67,7 @@ const QuestionPdfNoterModal = ({
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.scale(dpr, dpr);
     redrawStrokes(strokes, ctx);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [strokes]);
 
   useEffect(() => {
@@ -622,7 +624,7 @@ const QuestionPdfNoterModal = ({
               {/* Question Text */}
               <div
                 className="pdf-noter-q-text question-html-clean"
-                dangerouslySetInnerHTML={{ __html: renderLatexInHtml(question?.question || '') }}
+                dangerouslySetInnerHTML={{ __html: renderLatexInHtml(readableQuestion(question?.question)) }}
               />
 
               {/* Question Picture */}

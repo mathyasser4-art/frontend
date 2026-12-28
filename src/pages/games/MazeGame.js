@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import soundEffects from '../../utils/soundEffects';
-import { ChevronLeft, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, RefreshCcw, Loader2, Volume2, VolumeX, Trophy, Clock, Key, Compass, Snowflake, Gem, Sparkles } from 'lucide-react';
+import { ChevronLeft, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, RefreshCcw, Loader2, Volume2, VolumeX, Trophy, Clock, Key, Snowflake, Gem } from 'lucide-react';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
 import getSystem from '../../api/system/getSystem.api';
@@ -13,62 +13,10 @@ import { adjustQuestionOrderAndShuffleMCQ } from '../../utils/questionShuffle';
 import './MazeGame.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { translateCurriculumItem } from '../../utils/itemTranslator';
+import { asColumn, getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
 
 const CHARACTER_URL = 'https://api.dicebear.com/7.x/bottts/svg?seed=toothpaste&backgroundColor=b6e3f4';
 
-const parseGridRows = (questionText) => {
-  if (!questionText) return null;
-  const trimmed = String(questionText).trim();
-  if (!trimmed.startsWith('[')) return null;
-  try {
-    const rows = JSON.parse(trimmed);
-    if (!Array.isArray(rows) || rows.length === 0) return null;
-    const first = rows[0];
-    if (
-      first.op !== undefined || first.OP !== undefined ||
-      first.val !== undefined || first.VAL !== undefined
-    ) return rows;
-  } catch (e) {}
-  return null;
-};
-
-const getRowOp = (row) => {
-  const op = (row.op !== undefined ? row.op : (row.OP !== undefined ? row.OP : ''));
-  return (!op || op.trim() === '') ? '+' : op;
-};
-const getRowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
-
-const formatQuestionText = (text) => {
-  if (!text) return '';
-  const trimmed = String(text).trim();
-  if (trimmed.startsWith('[')) return text;
-  
-  if (trimmed.includes('\n')) {
-    return trimmed.split('\n').map(line => line.trim()).join('\n');
-  }
-
-  // Format horizontal math expression "22 + 7 + 11 - 3" into vertical stacked lines (+22 \n +7 \n +11 \n -3)
-  const tokens = trimmed.replace(/=\s*\?$/, '').trim().split(/\s+/);
-  if (tokens.length >= 3 && tokens.some(t => t === '+' || t === '-')) {
-    let resultLines = [];
-    let currentOp = '+';
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i];
-      if (tok === '+' || tok === '-') {
-        currentOp = tok;
-      } else if (!isNaN(tok) || /^[\d٠-٩]+$/.test(tok)) {
-        resultLines.push((currentOp === '+' && resultLines.length > 0 ? '+' : (currentOp === '-' ? '-' : '')) + tok);
-      } else {
-        resultLines.push(tok);
-      }
-    }
-    if (resultLines.length > 1) {
-      return resultLines.join('\n');
-    }
-  }
-
-  return text;
-};
 
 const generateDoorQuestionData = (index, customQs, diff) => {
   if (customQs && customQs.length > 0) {
@@ -78,7 +26,7 @@ const generateDoorQuestionData = (index, customQs, diff) => {
     if (gridRows) {
       text = 'ABACUS_GRID';
     } else {
-      text = formatQuestionText(q.question || '');
+      text = asColumn(q.question || '');
     }
 
     let opts = [];
@@ -99,7 +47,7 @@ const generateDoorQuestionData = (index, customQs, diff) => {
   // Fallback arithmetic
   const q = generateArithmeticMcq(diff, 4);
   return {
-    text: formatQuestionText(q.text),
+    text: asColumn(q.text),
     gridRows: null,
     options: q.options,
     answer: q.answer,
@@ -216,7 +164,7 @@ function MazeGame() {
   const [powerKeys, setPowerKeys] = useState(1);
   const [powerTimeFreeze, setPowerTimeFreeze] = useState(1);
   const [isTimeFrozen, setIsTimeFrozen] = useState(false);
-  const [showPathHelper, setShowPathHelper] = useState(false);
+  const [, setShowPathHelper] = useState(false);
 
   // Website Question Bank States
   const [customQuestions, setCustomQuestions] = useState(location.state?.customQuestions || null);
@@ -379,6 +327,7 @@ function MazeGame() {
 
     setPlayerPos({ x: newX, y: newY });
     if (isSoundEnabled) soundEffects.playClick();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [gameState, playerPos, grid, isSoundEnabled, level, difficulty]);
 
   // Touch Swipe Gesture Handlers for Mobile

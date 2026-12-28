@@ -6,8 +6,6 @@ import { useNavigate } from 'react-router-dom'
 import getClass from '../../api/student/getClass.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import getAllAttempts from '../../api/assignment/getAllAttempts.api'
-import TutorialVideoModal from '../../components/tutorialVideoModal/TutorialVideoModal'
-import AttemptHistory from '../../components/attemptHistory/AttemptHistory'
 import OpenCompetitions from '../../components/openCompetitions/OpenCompetitions'
 import API_BASE_URL from '../../config/api.config'
 import soundEffects from '../../utils/soundEffects'
@@ -24,28 +22,13 @@ function StudentDashboard() {
     const [className, setClassName] = useState('')
     const [loading, setLoading] = useState(true)
     const [assignmentsLoading, setAssignmentsLoading] = useState(true)
-    const [totalAssignments, setTotalAssignments] = useState(0)
-    const [unsolvedAssignments, setUnsolvedAssignments] = useState(0)
-    const [showTutorialModal, setShowTutorialModal] = useState(false)
-    const [showAttemptHistory, setShowAttemptHistory] = useState(false)
-    const [selectedAssignmentId, setSelectedAssignmentId] = useState(null)
+    const [, setTotalAssignments] = useState(0)
+    const [, setUnsolvedAssignments] = useState(0)
     const [countdownActive, setCountdownActive] = useState(false)
     const [countdownNum, setCountdownNum] = useState(null)
     const [resultsCache, setResultsCache] = useState({}) // {assignmentId: {score, total}}
     const isAuth = safeLocalStorage.getItem('O_authWEB')
     const userID = safeLocalStorage.getItem('pp_id') || 'unknown'
-
-    // Close modals on Escape key
-    useEffect(() => {
-        const handleKeyDown = (e) => {
-            if (e.key === 'Escape') {
-                setShowTutorialModal(false);
-                setShowAttemptHistory(false);
-            }
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
 
     // Check if an assignment has saved progress in localStorage
     const hasInProgress = (assignmentId) => {
@@ -381,24 +364,6 @@ function StudentDashboard() {
                     </div>
                 )}
             </div>
-
-            {/* Tutorial Video Modal */}
-            <TutorialVideoModal 
-                isOpen={showTutorialModal} 
-                onClose={() => setShowTutorialModal(false)}
-                role="Student"
-            />
-
-            {/* Attempt History Modal */}
-            {showAttemptHistory && selectedAssignmentId && (
-                <AttemptHistory 
-                    assignmentID={selectedAssignmentId}
-                    onClose={() => {
-                        setShowAttemptHistory(false);
-                        setSelectedAssignmentId(null);
-                    }}
-                />
-            )}
 
             {/* Full-page 3-2-1 Countdown Overlay */}
             {countdownActive && (

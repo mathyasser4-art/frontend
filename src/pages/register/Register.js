@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import logo from '../../logo.png';
 import register from '../../api/auth/register.api';
@@ -7,14 +7,14 @@ import './Register.css';
 import { useTranslation } from 'react-i18next';
 
 function Register() {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const [searchParams] = useSearchParams();
     const initialRef = searchParams.get('ref') || searchParams.get('referral') || '';
     const initialRole = searchParams.get('role');
 
     const [accountType, setAccountType] = useState(initialRole === 'Teacher' || initialRef ? 'Teacher' : 'Student');
-    const [referralCode, setReferralCode] = useState(initialRef);
+    const referralCode = initialRef;
     const [userName, setUserName] = useState('');
     const [phone, setPhone] = useState('');
     const [password, setPassword] = useState('');

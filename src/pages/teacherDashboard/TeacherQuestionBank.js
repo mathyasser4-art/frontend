@@ -10,6 +10,7 @@ import API_BASE_URL from '../../config/api.config';
 import soundEffects from '../../utils/soundEffects';
 import './TeacherQuestionBank.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { readableQuestion } from '../../utils/questionText';
 
 function TeacherQuestionBank() {
     const { t } = useTranslation();
@@ -695,7 +696,7 @@ function TeacherQuestionBank() {
                                                                 <img src={q.questionPic} alt="Question visual" />
                                                             </div>
                                                         )}
-                                                        <pre className="q-text">{q.question}</pre>
+                                                        <pre className="q-text">{readableQuestion(q.question)}</pre>
                                                     </div>
 
                                                     <div className="qb-card-footer">

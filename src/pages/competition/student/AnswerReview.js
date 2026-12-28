@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check, Minus, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { isPicture, questionLine } from '../shared/questionText';
+import { isPicture, questionLine } from '../../../utils/questionText';
 
 function Answer({ value }) {
   const { t } = useTranslation();

@@ -2,10 +2,6 @@
    .battle-theme gives colours and resets, .battle is a whole page. Nothing in
    here changes other pages. */
 
-@import '@fontsource/outfit/400.css';
-@import '@fontsource/outfit/600.css';
-@import '@fontsource/outfit/800.css';
-
 .battle-theme {
   --bg: linear-gradient(135deg, #090d16 0%, #110e2d 100%);
   --card: rgba(22, 28, 45, 0.82);

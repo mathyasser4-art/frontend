@@ -16,8 +16,6 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
         safeLocalStorage.removeItem("time");
     }
     
-    console.log('Fetching assignment details for:', assignmentID)
-    console.log('Navigate function available:', !!navigate)
     
     fetch(`${URL}/${assignmentID}`, {
         method: 'get',
@@ -28,7 +26,6 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
     })
         .then((response) => response.json())
         .then((responseJson) => {
-            console.log('Assignment details response:', responseJson)
             if (responseJson.message === 'success') {
                 setTimeout(() => {
                     setLoading(false)
@@ -56,22 +53,14 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
                     setLoading(true)
                 
                 // Set force flash mode if the assignment requires it
-                console.log('🔍 Backend forceFlashMode:', responseJson.assignment.forceFlashMode);
-                console.log('🔍 Backend flashSpeed:', responseJson.assignment.flashSpeed);
                 
                 if (setForceFlashMode && responseJson.assignment.forceFlashMode) {
-                    console.log('✅ Setting force flash mode to TRUE');
                     setForceFlashMode(true);
-                } else {
-                    console.log('❌ Force flash mode NOT set (backend value:', responseJson.assignment.forceFlashMode, ')');
                 }
                 
                 // Set flash speed if provided
                 if (setFlashSpeed && responseJson.assignment.flashSpeed) {
-                    console.log('✅ Setting flash speed to:', responseJson.assignment.flashSpeed);
                     setFlashSpeed(responseJson.assignment.flashSpeed);
-                } else {
-                    console.log('⚠️ Flash speed not provided or using default');
                 }
                 
                 // Set attempt information
@@ -97,7 +86,7 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
                 }
             } else {
                 // Assignment already completed, expired, or other error
-                console.log('Assignment status:', responseJson.message);
+                console.error('Assignment status:', responseJson.message);
                 
                 // Check if attempts are expired (assignment already completed)
                 // The exact message from backend is: "Oops!!You can't open this assignment, your number of attempts has expired."
@@ -106,7 +95,6 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
                     responseJson.message.includes("can't open this assignment")
                 )) {
                     // Show message that assignment is already completed
-                    console.log('Assignment already completed. Showing message...');
                     setLoading(false);
                     setOperationError('This assignment has been completed. You have used all your attempts.');
 
@@ -133,7 +121,6 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
                                 const isZeroTime = timeStr === '0:00' || timeStr === '0:01' || timeStr === '0:02' || timeStr === '0:03' || timeStr === '0:05';
                                 
                                 if (questionsAns === 0 || totalScore === 0 || isZeroTime || hadSavedProgress) {
-                                    console.log('🔄 Glitch attempt detected (0 questions/instant exit/interrupted). Enabling auto-retry!');
                                     setAllowGlitchRetry(true);
                                 } else {
                                     setAllowGlitchRetry(false);
@@ -159,7 +146,7 @@ const assignmentDetails = (setLoading, setOperationError, setQuestionData, setTh
             }
         })
         .catch((error) => {
-            console.log('Error fetching assignment:', error.message);
+            console.error('Error fetching assignment:', error.message);
             setLoading(false);
             setOperationError('Unable to load assignment. Please check your internet connection and try again.');
         });

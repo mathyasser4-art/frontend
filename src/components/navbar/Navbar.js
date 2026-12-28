@@ -6,7 +6,6 @@ import logo from '../../logo.png'
 import soundEffects from '../../utils/soundEffects'
 import { safeLocalStorage } from '../../utils/safeStorage'
 import { getSchoolCompetitionEvents } from '../../api/competitionEvent/competitionEvent.api'
-import { fetchAndCacheTeacherScope } from '../../utils/teacherFilter'
 import { isFeaturesUnlocked, openReferralLockModal } from '../../utils/featureLock'
 import '../../reusable.css'
 import './Navbar.css'
@@ -41,7 +40,6 @@ const Navbar = () => {
     // Check for unread competition events published by school for teacher accounts
     useEffect(() => {
         if (isAuth && role === 'Teacher') {
-            fetchAndCacheTeacherScope();
             getSchoolCompetitionEvents().then(res => {
                 if (res.message === 'success' && Array.isArray(res.events) && res.events.length > 0) {
                     const lastView = safeLocalStorage.getItem('teacher_last_competitions_view');

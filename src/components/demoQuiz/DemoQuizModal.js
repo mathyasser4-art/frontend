@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
 import { X, Award, Sparkles } from 'lucide-react';
 import AbacusSimulator from '../abacus/AbacusSimulator';
 import soundEffects from '../../utils/soundEffects';
@@ -42,7 +41,6 @@ const DEMO_QUESTIONS = [
 ];
 
 function DemoQuizModal({ onClose }) {
-    const navigate = useNavigate();
     const [currentIdx, setCurrentIdx] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState(null);
     const [showAbacus, setShowAbacus] = useState(true);

@@ -12,7 +12,7 @@ const isLaTeX = (text) => {
     if (!text) return false;
     const s = String(text);
     return /\\(frac|sqrt|sum|int|prod|lim|infty|alpha|beta|gamma|delta|theta|pi|times|div|pm|leq|geq|neq|approx|cdot|left|right|begin|end|overline|underline|hat|bar|vec|text|mathrm|mathbf|mathit|binom|dbinom)/.test(s) ||
-           /[\^_{}]/.test(s) && /\\/.test(s);
+           (/[\^_{}]/.test(s) && /\\/.test(s));
 };
 
 // Lightweight KaTeX-like renderer using CSS

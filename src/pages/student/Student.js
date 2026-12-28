@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
-import { Link } from 'react-router-dom'
 import student from '../../img/avatar-profile.png'
 import addStudent from '../../api/student/addStudent.api'
 import getStudent from '../../api/student/getStudent.api'
@@ -16,10 +15,10 @@ import './Student.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function Student() {
-    const { t, i18n } = useTranslation();
+    const { i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const [studentName, setStudentName] = useState('')
-    const [studentEmail, setStudentEmail] = useState('')
+    const [, setStudentEmail] = useState('')
     const [studentPassword, setStudentPassword] = useState('')
     const [studentClass, setStudentClass] = useState('')
     const [searchValue, setSearchValue] = useState('')

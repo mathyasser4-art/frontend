@@ -59,6 +59,7 @@ function SubscriptionLockModal() {
 
     useEffect(() => {
         setIsLocked(evaluateLockStatus());
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     }, [location.pathname, isAuth, role]);
 
     // Live background sync with backend in case admin enabled subscription or trial

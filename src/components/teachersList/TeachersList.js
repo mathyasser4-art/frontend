@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Trash2, ChevronDown, ChevronUp, Clock, CheckCircle2 } from 'lucide-react';
+import { Trash2, ChevronDown, ChevronUp } from 'lucide-react';
 import soundEffects from '../../utils/soundEffects';
 import './TeachersList.css';
 import { safeLocalStorage } from '../../utils/safeStorage';

@@ -9,28 +9,8 @@ import '../../reusable.css'
 import '../assignmentReport/AssignmentReport.css'
 import AIAssignmentInsights from '../../components/aiInsights/AIAssignmentInsights'
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
 
-const parseGridRows = (questionText) => {
-  if (!questionText) return null;
-  const trimmed = String(questionText).trim();
-  if (!trimmed.startsWith('[')) return null;
-  try {
-    const rows = JSON.parse(trimmed);
-    if (!Array.isArray(rows) || rows.length === 0) return null;
-    const first = rows[0];
-    if (
-      first.op !== undefined || first.OP !== undefined ||
-      first.val !== undefined || first.VAL !== undefined
-    ) return rows;
-  } catch (e) {}
-  return null;
-};
-
-const getRowOp = (row) => {
-  const op = (row.op !== undefined ? row.op : (row.OP !== undefined ? row.OP : ''));
-  return (!op || op.trim() === '') ? '+' : op;
-};
-const getRowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
 
 const renderReportQuestion = (questionText) => {
   const gridRows = parseGridRows(questionText);
@@ -72,7 +52,6 @@ function StudentReport() {
       }
       
       try {
-        console.log('Fetching report for assignment:', assignmentID)
         const response = await fetch(`${API_BASE_URL}/answer/getMyReport/${assignmentID}`, {
           method: 'GET',
           headers: {
@@ -81,8 +60,6 @@ function StudentReport() {
           },
         })
         
-        console.log('Response status:', response.status)
-        console.log('Response headers:', response.headers.get('content-type'))
         
         if (!response.ok) {
           if (response.status === 404) {
@@ -102,7 +79,6 @@ function StudentReport() {
         }
         
         const responseJson = await response.json()
-        console.log('API Response:', responseJson)
         
         if (responseJson.message === 'success') {
           if (!responseJson.report || !responseJson.report.questions) {

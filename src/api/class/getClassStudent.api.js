@@ -20,13 +20,12 @@ const getClassStudent = (setStudentLoading, setClassStudent, classID, setNoStude
                 setNoStudent(false)
                 setClassStudent(responseJson.allStudent)
             } else {
-                console.log(responseJson.message)
                 setStudentLoading(false)
                 setNoStudent(true)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setStudentLoading(false)
             setNoStudent(true)
         });

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { X, ArrowLeft, ChevronRight, ChevronDown, ChevronUp, Circle, CheckCircle2, BookOpen, Layers, Plus, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import getSystem from '../../api/system/getSystem.api';
@@ -9,10 +8,10 @@ import API_BASE_URL, { ENABLE_CUSTOM_QUESTION_BANK } from '../../config/api.conf
 import soundEffects from '../../utils/soundEffects';
 import './CreateHomeworkModal.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { readableQuestion } from '../../utils/questionText';
 
 function CreateHomeworkModal({ onClose }) {
     const { t } = useTranslation();
-    const navigate = useNavigate();
 
     const [step, setStep] = useState('type'); // 'type' | 'system' | 'unit' | 'details'
     const [questionTypeID, setQuestionTypeID] = useState('');
@@ -638,7 +637,7 @@ function CreateHomeworkModal({ onClose }) {
                                                 </div>
                                                 <div className="preview-question-body">
                                                     {q.questionPic && <img src={q.questionPic} alt="Question visual" className="preview-q-img" />}
-                                                    <pre>{q.question}</pre>
+                                                    <pre>{readableQuestion(q.question)}</pre>
                                                 </div>
                                             </div>
                                         ))}

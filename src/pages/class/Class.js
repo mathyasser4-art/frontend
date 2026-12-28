@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
-import { Link } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import addClass from '../../api/class/addClass.api'
 import addMultipleClasses from '../../api/class/addMultipleClasses.api'

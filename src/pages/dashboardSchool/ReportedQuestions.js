@@ -1,46 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, CheckCircle, Trash2, AlertTriangle, Cpu } from 'lucide-react';
+import { ArrowLeft, CheckCircle, Trash2, Cpu } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/navbar/Navbar';
 import API_BASE_URL from '../../config/api.config';
 import './ReportedQuestions.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { getRowOp, getRowVal, parseGridRows, withPlusSigns } from '../../utils/questionText';
 
-const parseGridRows = (questionText) => {
-    if (!questionText) return null;
-    const trimmed = String(questionText).trim();
-    if (!trimmed.startsWith('[')) return null;
-    try {
-        const rows = JSON.parse(trimmed);
-        if (!Array.isArray(rows) || rows.length === 0) return null;
-        const first = rows[0];
-        if (
-            first.op !== undefined || first.OP !== undefined ||
-            first.val !== undefined || first.VAL !== undefined
-        ) return rows;
-    } catch (e) {}
-    return null;
-};
-
-const getRowOp  = (row) => {
-    const op = (row.op  !== undefined ? row.op  : (row.OP  !== undefined ? row.OP  : ''));
-    return (!op || op.trim() === '') ? '+' : op;
-};
-const getRowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
-
-const formatQuestionText = (text) => {
-    if (!text) return '';
-    const trimmed = String(text).trim();
-    if (trimmed.startsWith('[')) return text;
-    
-    return String(text).split('\n').map(line => {
-        const trimmedLine = line.trim();
-        if (/^[\d٠-٩]+(?:[.,][\d٠-٩]+)?$/.test(trimmedLine)) {
-            return '+' + trimmedLine;
-        }
-        return line;
-    }).join('\n');
-};
 
 const renderQuestionText = (questionText) => {
     const gridRows = parseGridRows(questionText);
@@ -60,7 +26,7 @@ const renderQuestionText = (questionText) => {
             </div>
         );
     }
-    return <pre className="raw-text-mini">{formatQuestionText(questionText)}</pre>;
+    return <pre className="raw-text-mini">{withPlusSigns(questionText)}</pre>;
 };
 
 const ReportedQuestions = () => {

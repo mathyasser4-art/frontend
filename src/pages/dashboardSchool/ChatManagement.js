@@ -13,6 +13,7 @@ const ChatManagement = () => {
     fetchChats();
     const interval = setInterval(fetchChats, 10000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when it appears
   }, []);
 
   const fetchChats = async () => {

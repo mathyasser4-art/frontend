@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
-import { Link } from 'react-router-dom'
 import supervisorDeatails from '../../api/supervisor/supervisorDetails.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import book from '../../img/book.png'

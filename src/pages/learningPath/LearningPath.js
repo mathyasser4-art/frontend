@@ -11,10 +11,9 @@ import {
   getOverallStats,
   resetProgress,
   getScore,
-  fetchBackendJourneyProgress,
 } from '../../utils/learningPathProgress';
 import { safeLocalStorage } from '../../utils/safeStorage';
-import { hasFullAccess } from '../../utils/trialAccess';
+import { getToken } from '../../utils/session';
 import soundEffects from '../../utils/soundEffects';
 import adventureMapBg from '../../img/adventure_map_bg.jpg';
 import scienceMapBg from '../../img/science_map_bg.jpg';
@@ -338,9 +337,8 @@ const LearningPath = () => {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const isArabic = i18n?.language === 'ar';
-  const token = safeLocalStorage.getItem('token');
   const userId = safeLocalStorage.getItem('pp_id') || 'guest';
-  const isAuth = Boolean(token && userId && userId !== 'guest');
+  const isAuth = Boolean(getToken()) && userId !== 'guest';
   const questionTypeID = '65a4963482dbaac16d820fc6';
 
   // Map state
@@ -446,19 +444,10 @@ const LearningPath = () => {
     );
   }, [savedSubjectId]);
 
-  // ── 4. Load progress with backend cloud sync ──
+  // ── 4. Load progress ──
   useEffect(() => {
-    if (savedSubjectId) {
-      setProgress(getProgress(userId, savedSubjectId));
-      if (userId && userId !== 'guest') {
-        fetchBackendJourneyProgress(userId, savedSubjectId).then((cloudProg) => {
-          if (cloudProg) setProgress(cloudProg);
-        });
-      }
-    }
+    if (savedSubjectId) setProgress(getProgress(userId, savedSubjectId));
   }, [savedSubjectId, userId]);
-
-
 
   // Automatically detect world based on subject name (Option A)
   const activeWorld = useMemo(() => {
@@ -501,6 +490,7 @@ const LearningPath = () => {
         isUnitFirstStage,
       };
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [allChapters, progress, activeWorld, isAuth]);
 
   // Auto-pan camera to follow character on mobile or narrow viewports
@@ -638,6 +628,7 @@ const LearningPath = () => {
 
     const timer = setTimeout(centerCamera, 120);
     return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [characterIndex, currentStage?.x]);
 
   // Active stage score tier calculation for floating beacon & HUD
@@ -1429,7 +1420,7 @@ const LearningPath = () => {
                 className="guest-modal-btn-trial"
                 onClick={() => {
                   soundEffects.playClick();
-                  navigate('/register');
+                  navigate('/auth/register');
                 }}
               >
                 ⭐ {t('learningPath.startTrialBtn', 'Start 3-Day Free Trial')}
@@ -1438,7 +1429,7 @@ const LearningPath = () => {
                 className="guest-modal-btn-login"
                 onClick={() => {
                   soundEffects.playClick();
-                  navigate('/login');
+                  navigate('/auth/login');
                 }}
               >
                 🔑 {t('navbar.login', 'Log In')}

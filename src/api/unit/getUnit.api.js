@@ -17,12 +17,11 @@ const getUnit = (setLoading, setUnitData, questionTypeID, subjectID, includeHidd
                 const finalUnits = includeHidden ? allUnits : filterVisibleUnits(allUnits);
                 setUnitData(finalUnits);
             } else {
-                console.log(responseJson.message);
                 setLoading(false);
             }
         })
         .catch((error) => {
-            console.log(error.message);
+            console.error(error.message);
             setLoading(false);
         });
 };

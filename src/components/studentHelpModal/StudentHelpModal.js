@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { X, GraduationCap, Gamepad2, BookOpen } from 'lucide-react';
 import soundEffects from '../../utils/soundEffects';
 import './StudentHelpModal.css';
-import { safeLocalStorage } from '../../utils/safeStorage';
+import { getRole, getToken } from '../../utils/session';
 
 const StudentHelpModal = ({ onClose }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
-    const isAuth = !!safeLocalStorage.getItem('token');
-    const role = safeLocalStorage.getItem('auth_role');
+    const isAuth = Boolean(getToken());
+    const role = getRole();
 
     const handleHomeworkClick = () => {
         soundEffects.playClick();

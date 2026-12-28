@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatClock } from '../../../utils/serverClock';
 import { getUserName } from '../../../utils/session';
 import soundEffects from '../../../utils/soundEffects';
-import { parseSum } from '../shared/questionText';
+import { parseSum } from '../../../utils/questionText';
 import QuestionView from '../shared/QuestionView';
 import AnswerChoices from './AnswerChoices';
 import AnswerKeypad from './AnswerKeypad';

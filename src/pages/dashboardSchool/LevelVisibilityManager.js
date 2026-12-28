@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Eye, EyeOff, CheckCircle2, RotateCcw, Sliders, Layers, Search, Sparkles, BookOpen, Globe, Power } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, CheckCircle2, Sliders, Layers, Search, BookOpen, Globe } from 'lucide-react';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import soundEffects from '../../utils/soundEffects';
@@ -14,7 +14,7 @@ import { translateCurriculumItem } from '../../utils/itemTranslator';
 
 const LevelVisibilityManager = () => {
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation();
+  const { i18n } = useTranslation();
   const role = safeLocalStorage.getItem('auth_role');
   const isArabic = i18n.language === 'ar';
 

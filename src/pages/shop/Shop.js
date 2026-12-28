@@ -23,6 +23,7 @@ const Shop = () => {
   useEffect(() => {
     fetchUserData();
     fetchShopItems();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when it appears
   }, []);
 
   const fetchUserData = async () => {

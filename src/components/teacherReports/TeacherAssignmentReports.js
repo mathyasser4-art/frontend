@@ -41,7 +41,6 @@ function TeacherAssignmentReports() {
   const fetchStudentResults = async (isManual = false) => {
     if (isManual) setIsSyncing(true);
     try {
-      console.log('📊 Fetching student results for assignment:', assignmentID);
 
       const token = safeLocalStorage.getItem('O_authWEB');
       if (!token) {
@@ -60,9 +59,7 @@ function TeacherAssignmentReports() {
         }
       });
 
-      console.log('📡 Response status:', response.status);
       const data = await response.json();
-      console.log('📦 Full API response:', data);
       
       if (response.status === 502 || response.status === 401 || response.status === 403) {
         setError({
@@ -76,7 +73,6 @@ function TeacherAssignmentReports() {
       }
 
       if (data.message === 'success') {
-        console.log('✅ Real API data loaded:', data.students?.length, 'students');
         
         // Include all students who have started/answered
         const studentList = (data.students || []).filter(student => 
@@ -115,12 +111,13 @@ function TeacherAssignmentReports() {
       fetchStudentResults(false);
     }, 25000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [assignmentID]);
 
   // Handle logout and clear authentication
   const handleLogout = () => {
     safeLocalStorage.clear();
-    navigate('/login');
+    navigate('/auth/login');
   };
 
   const toggleStudentSelection = (studentId) => {
@@ -203,7 +200,6 @@ function TeacherAssignmentReports() {
   const generateStudentPDF = async (student) => {
     try {
       const studentName = student.userName || 'Unknown Student';
-      console.log('📄 Generating PDF for student:', studentName);
       
       // Show loading message
       const singleLoadingDiv = document.createElement('div');
@@ -339,7 +335,6 @@ function TeacherAssignmentReports() {
     }
 
     try {
-      console.log('📄 Generating combined PDF for', selectedStudents.length, 'students');
       
       const combinedLoadingDiv = document.createElement('div');
       combinedLoadingDiv.id = 'pdf-loading-combined';

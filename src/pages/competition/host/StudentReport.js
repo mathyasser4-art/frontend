@@ -3,7 +3,7 @@ import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { answeredCount, formatElapsed } from '../../../utils/competitionRanking';
 import Overlay from '../shared/Overlay';
-import { isPicture } from '../shared/questionText';
+import { isPicture } from '../../../utils/questionText';
 import { reportRows } from './questionStats';
 
 function Value({ value }) {

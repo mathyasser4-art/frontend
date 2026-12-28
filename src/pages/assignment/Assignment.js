@@ -2,21 +2,16 @@ import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import logo from '../../logo.png'
 import avatarExam from '../../img/avatar-exam.png'
-import profileImg from '../../img/avatar-profile.png'
-import MathInput from "react-math-keyboard";
 import QuestionLoading from '../../components/questionLoading/QuestionLoading';
 import NotLogin from '../../components/notLogin/NotLogin';
 import Navbar from '../../components/navbar/Navbar';
 import assignmentDetails from '../../api/student/assignmentDetails.api';
 import getResult from '../../api/assignment/getResult.api';
-import checkAnswer from '../../api/assignment/checkAnswer.api';
 import API_BASE_URL from '../../config/api.config';
-import CanvasDraw from "react-canvas-draw-annotations";
-import alerm from '../../img/alerm.PNG'
 import MyTimer from '../../components/timer/Timer';
 import AbacusSimulator from '../../components/abacus/AbacusSimulator';
 import soundEffects from '../../utils/soundEffects';
-import { Calculator, CircleCheck, ArrowRight, Maximize2, Minimize2, X, Printer, FileText } from 'lucide-react';
+import { ArrowRight, Maximize2, Minimize2, X, Printer, FileText } from 'lucide-react';
 import '../../reusable.css'
 import './Assignment.css'
 import html2canvas from 'html2canvas';
@@ -43,26 +38,19 @@ function Assignment() {
   const [questionData, setQuestionData] = useState()
   const [thisQuestion, setThisQuestion] = useState()
   const [numberOfQuestion, setNumberOfQuestion] = useState([])
-  const [firstAnswer, setFirstAnswer] = useState([])
-  const [secondAnswer, setSecondAnswer] = useState([])
   const [thisQuestionNumber, setThisQuestionNumber] = useState()
   const [loading, setLoading] = useState(true)
-  const [checkLoading, setCheckLoading] = useState(false)
-  const [resultLoading, setResultLoading] = useState(false)
-  const [isCorrect, setIsCorrect] = useState(false)
+  const [, setResultLoading] = useState(false)
   const [stopTimer, setStopTimer] = useState(false)
-  const [isCheckingAnswers, setIsCheckingAnswers] = useState(false)
+  const [, setIsCheckingAnswers] = useState(false)
   const [showCheckingOverlay, setShowCheckingOverlay] = useState(false)
   const [totalSummation, setTotalSummation] = useState(0)
   const [answer, setAnswer] = useState('')
   const [error, setError] = useState(null)
   const [operationError, setOperationError] = useState(null)
-  const [answerError, setAnswerError] = useState(null)
   const [resultError, setResultError] = useState(null)
-  const [currentTime, setCurrentTime] = useState(0);
   const [result, setResult] = useState()
-  const [image, setImage] = useState('')
-  let [color, setColor] = useState('black')
+  const [, setImage] = useState('')
   const { assignmentID } = useParams()
 
   // Store the formatted finish time (mm:ss)
@@ -135,8 +123,6 @@ function Assignment() {
   const [time, setTime] = useState(0);
   const [totalTime, setTotalTime] = useState(0);
   const navigate = useNavigate();
-  const mf = useRef();
-  let modify = useRef();
   const startTimeRef = useRef(null);
 
   // Helper to calculate exact active elapsed time (Date.now() - startTimeRef)
@@ -156,7 +142,7 @@ function Assignment() {
     const audio = audioRef.current;
     if (!audio) return;
     const handleUserInteraction = () => {
-      audio.play().catch(error => console.log('Background audio playback failed:', error));
+      audio.play().catch(error => console.error('Background audio playback failed:', error));
       document.removeEventListener('click', handleUserInteraction);
       document.removeEventListener('keydown', handleUserInteraction);
     };
@@ -238,6 +224,7 @@ function Assignment() {
     } catch (e) {
       console.warn('Failed to save assignment progress:', e);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [questionData, thisQuestionNumber, answer, examCompleted, assignmentID, time, totalTime, totalSummation, forceFlashMode, flashSpeed, currentAttempt, totalAttempts, remainingAttempts]);
 
   // ============================================================
@@ -287,30 +274,12 @@ function Assignment() {
       }
     };
 
-    const handlePageHide = (e) => {
-      if (!examCompleted && questionData) {
-        // Use sendBeacon for reliable submission on page close
-        const hasAnswers = questionData.some(q => q.questionAnswer && q.questionAnswer !== '');
-        if (hasAnswers && navigator.sendBeacon) {
-          // Calculate time using getRealElapsedTime() if timeSpent hasn't been set yet
-          let emergencyTime = (timeSpent && timeSpent !== '0:00') ? timeSpent : getRealElapsedTime();
-          const data = JSON.stringify({
-            assignmentID,
-            time: emergencyTime,
-            answeredCount: questionData.filter(q => q.questionAnswer).length
-          });
-          navigator.sendBeacon(`${API_BASE_URL}/answer/emergencySubmit`, new Blob([data], { type: 'application/json' }));
-        }
-      }
-    };
-
     document.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('pagehide', handlePageHide);
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('pagehide', handlePageHide);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [examCompleted, questionData, thisQuestionNumber, answer, assignmentID, time, totalTime, timeSpent, getRealElapsedTime]);
 
   // Fullscreen state
@@ -659,7 +628,7 @@ function Assignment() {
   const toggleFullscreen = () => {
     soundEffects.playClick();
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(err => console.log('Fullscreen error:', err));
+      document.documentElement.requestFullscreen?.().catch(err => console.error('Fullscreen error:', err));
     } else {
       document.exitFullscreen?.();
     }
@@ -722,6 +691,7 @@ function Assignment() {
         setIsFlashing(false);
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [flashMode, isFlashing, currentFlashLine, flashSpeed]);
 
   // Reset flash animation when question changes, auto-start if already flashed once or force flash mode
@@ -738,10 +708,9 @@ function Assignment() {
     }
   }, [thisQuestion?._id, flashMode, hasFlashedOnce, forceFlashMode]);
 
-  const [allowGlitchRetry, setAllowGlitchRetry] = useState(false);
+  const [, setAllowGlitchRetry] = useState(false);
 
   const handleGetQuestion = () => {
-    console.log('📡 Fetching assignment details for assignment ID:', assignmentID);
     assignmentDetails(setLoading, setOperationError, setQuestionData, setThisQuestion, setNumberOfQuestion, setThisQuestionNumber, setTotalSummation, assignmentID, timerCount, setTime, setTotalTime, setAnswer, handleGetResult, navigate, setForceFlashMode, setCurrentAttempt, setTotalAttempts, setRemainingAttempts, setFlashSpeed, setAllowGlitchRetry)
   }
 
@@ -761,7 +730,7 @@ function Assignment() {
         }
       });
     } catch (err) {
-      console.log('Reset glitch attempt:', err);
+      console.error('Reset glitch attempt:', err);
     }
 
     setOperationError(null);
@@ -795,42 +764,25 @@ function Assignment() {
 
   // Debug: Track forceFlashMode state changes
   useEffect(() => {
-    console.log('🔔 forceFlashMode STATE CHANGED:', forceFlashMode);
   }, [forceFlashMode]);
 
   // Apply force flash mode when assignment data is loaded
   // IMPORTANT: Wait for both forceFlashMode AND thisQuestion to be set
   // Also enforce flash mode stays on when forced
   useEffect(() => {
-    console.log('═══════════════════════════════════════');
-    console.log('🔥 Force Flash Mode Check');
-    console.log('forceFlashMode:', forceFlashMode);
-    console.log('thisQuestion loaded:', !!thisQuestion);
-    console.log('thisQuestion._id:', thisQuestion?._id);
-    console.log('flashMode currently:', flashMode);
-    console.log('flashSpeed:', flashSpeed);
-    console.log('═══════════════════════════════════════');
     
     // If flash mode is forced and question is loaded, ensure flash mode is ALWAYS on
     if (forceFlashMode && thisQuestion) {
       if (!flashMode) {
-        console.log('✅✅✅ AUTO-ACTIVATING FLASH MODE ✅✅✅');
-        console.log('Question ID:', thisQuestion._id);
-        console.log('Flash Speed:', flashSpeed);
         
         setFlashMode(true);
         setIsFlashing(true);
         setCurrentFlashLine(0);
         setHasFlashedOnce(true);
         
-        console.log('✅ Flash mode state updated - should be active now');
-      } else {
-        console.log('ℹ️ Flash mode already active (forced mode)');
       }
     } else if (forceFlashMode && !thisQuestion) {
-      console.log('⏳ Force flash mode is TRUE but waiting for question to load...');
     } else if (!forceFlashMode) {
-      console.log('❌ Force flash mode is FALSE - flash mode is optional');
     }
   }, [forceFlashMode, thisQuestion, flashSpeed, flashMode]);
 
@@ -968,13 +920,6 @@ function Assignment() {
     setLoading(false);
   };
 
-  const discardProgress = () => {
-    soundEffects.playClick();
-    safeLocalStorage.removeItem(progressKey);
-    setShowResumeDialog(false);
-    setSavedProgressData(null);
-    handleGetQuestion();
-  };
 
   const clearSavedProgress = () => {
     try {
@@ -985,31 +930,6 @@ function Assignment() {
     }
   };
 
-  const base64ToFile = (url) => {
-    let arr = url.split(',');
-    let mime = arr[0].match(/:(.*?);/)[1];
-    let data = arr[1];
-    let dataStr = atob(data);
-    let n = dataStr.length;
-    let dataArr = new Uint8Array(n);
-    while (n--) dataArr[n] = dataStr.charCodeAt(n);
-    let file = new File([dataArr], 'File.jpeg', { type: mime });
-    return file;
-  };
-
-  const takeScreenShot = () => {
-    soundEffects.playClick();
-    const element = document.querySelector('.whiteboard')
-    if (!element) return;
-    html2canvas(element).then((canvas) => {
-      let image = canvas.toDataURL("image/jpeg")
-      setImage(base64ToFile(image))
-      document.querySelector('.whiteboard-modify-assignment div').classList.replace('d-none', 'd-flex')
-      setTimeout(() => {
-        document.querySelector('.whiteboard-modify-assignment div').classList.replace('d-flex', 'd-none')
-      }, 2000);
-    }).catch(console.log)
-  }
 
   const nextQuestion = () => {
     if (isNavigatingRef.current) return;
@@ -1044,39 +964,8 @@ function Assignment() {
     setAnswer(question?.questionAnswer || '');
     setError('');
     setImage('');
-    clearWhiteboard();
   }
 
-  const previousQuestion = () => {
-    if (isNavigatingRef.current) return;
-    isNavigatingRef.current = true;
-    setTimeout(() => { isNavigatingRef.current = false; }, 250);
-
-    soundEffects.playClick();
-    const activeNumber = thisQuestionNumber;
-    if (activeNumber !== 1) {
-      const newNumber = activeNumber - 1;
-      
-      // Update DOM only if question numbers are visible (desktop)
-      const numbers = document.querySelectorAll(".question-number p");
-      if (numbers.length > 0) {
-        let newActive = '';
-        for (let i = 0; i < numbers.length; i++) {
-          numbers[i].classList.remove('active-question');
-          if (numbers[i].innerText === String(newNumber)) newActive = numbers[i];
-        }
-        if (newActive) newActive.classList.add("active-question");
-      }
-      
-      const question = questionData[newNumber - 1];
-      setThisQuestion(question);
-      setThisQuestionNumber(newNumber);
-      setAnswer(question?.questionAnswer || '');
-      setError('');
-      setImage('');
-      clearWhiteboard();
-    }
-  }
 
   const putQuestion = (e) => {
     soundEffects.playClick();
@@ -1101,57 +990,8 @@ function Assignment() {
     setAnswer(question?.questionAnswer || '')
     setError('')
     setImage('')
-    clearWhiteboard()
   }
 
-  const showAlert = () => {
-    audioRefWrong.current?.play?.().catch(e => console.log(e));
-    const el = document.querySelector('.alert-question');
-    if (el) {
-      el.classList.add('alert-active');
-      setTimeout(() => { el.classList.remove('alert-active') }, 3500);
-    }
-  }
-
-  const showAlertSuccess = () => {
-    audioRefCorrect.current?.play?.().catch(e => console.log(e));
-    const el = document.querySelector('.alert');
-    if (el) {
-      el.classList.add('alert-active');
-      setTimeout(() => { el.classList.remove('alert-active') }, 3500);
-    }
-  }
-
-  const openModelAnswer = () => {
-    document.querySelector('.model-answer-popup').classList.replace('d-none', 'd-flex')
-    setTimeout(() => {
-      document.querySelector('.model-answer-popup').classList.remove('answer-popup-hide')
-      document.querySelector('.popup-container').classList.remove('popup-top')
-    }, 50);
-  }
-
-  const closeModelAnswer = () => {
-    document.querySelector('.model-answer-popup').classList.add('answer-popup-hide')
-    document.querySelector('.popup-container').classList.add('popup-top')
-    setTimeout(() => {
-      document.querySelector('.model-answer-popup').classList.replace('d-flex', 'd-none')
-    }, 300);
-  }
-
-  const openRepotAnswer = () => {
-    document.querySelector('.report-popup').classList.replace('d-none', 'd-flex')
-    setTimeout(() => {
-      document.querySelector('.report-popup').classList.remove('answer-popup-hide')
-      document.querySelector('.report-popup-container').classList.remove('popup-top')
-    }, 50);
-  }
-  const closeRepotAnswer = () => {
-    document.querySelector('.report-popup').classList.add('answer-popup-hide')
-    document.querySelector('.report-popup-container').classList.add('popup-top')
-    setTimeout(() => {
-      document.querySelector('.report-popup').classList.replace('d-flex', 'd-none')
-    }, 300);
-  }
 
   const handleChecked = (value) => {
     if (isNavigatingRef.current) return;
@@ -1243,9 +1083,6 @@ function Assignment() {
     // Clear saved progress on completion
     clearSavedProgress();
     
-    console.log('handleGetResult - Received time from timer:', mmssFromTimer);
-    console.log('handleGetResult - Real elapsed time calculated:', realTime);
-    console.log('handleGetResult - Final time to save:', finalTime);
     
     // Start checking all answers
     setIsCheckingAnswers(true);
@@ -1261,7 +1098,6 @@ function Assignment() {
     // Calculate active elapsed time directly via timestamp subtraction (Date.now() - startTimeRef)
     const elapsedTime = getRealElapsedTime();
     
-    console.log('Manual end exam - Real elapsed time calculated:', elapsedTime);
     
     setTimeSpent(elapsedTime);
     setExamCompleted(true);
@@ -1277,22 +1113,16 @@ function Assignment() {
   // Check all answers including unanswered ones
   const checkAllAnswers = async (finalTime) => {
     if (hasSubmittedRef.current) {
-      console.log('=== checkAllAnswers IGNORED - already submitted ===');
       return;
     }
     hasSubmittedRef.current = true;
 
-    console.log('=== checkAllAnswers START ===');
-    console.log('Final time:', finalTime);
-    console.log('Assignment ID:', assignmentID);
     
     // Show checking overlay
     setShowCheckingOverlay(true);
     
     // Safety check: if questionData is not available, just call getResult
     if (!questionData || !Array.isArray(questionData) || questionData.length === 0) {
-      console.log('⚠️ WARNING: No question data available, calling getResult directly');
-      console.log('questionData:', questionData);
       setIsCheckingAnswers(false);
       setShowCheckingOverlay(false);
       setResultLoading(true);
@@ -1313,9 +1143,6 @@ function Assignment() {
     // CRITICAL FIX: Save the current answer before checking all answers
     // This ensures that the answer the student is currently working on gets saved
     if (thisQuestion && answer && answer.trim() !== '') {
-      console.log('💾 Saving current answer before final submission');
-      console.log('Current question ID:', thisQuestion._id);
-      console.log('Current answer:', answer);
       
       const currentQuestionIndex = questionData.findIndex(
         q => q._id === thisQuestion._id
@@ -1323,11 +1150,9 @@ function Assignment() {
       
       if (currentQuestionIndex !== -1) {
         questionData[currentQuestionIndex].questionAnswer = answer;
-        console.log('✓ Current answer saved to questionData');
       }
     }
 
-    console.log('Total questions to check:', questionData.length);
 
     // Create a copy of questionData to update
     const updatedQuestionData = [...questionData];
@@ -1337,7 +1162,6 @@ function Assignment() {
       .map((q, i) => ({ q, i }))
       .filter(({ q }) => q.questionAnswer && q.questionAnswer !== '' && !q.checked);
 
-    console.log('Already synced in background:', questionData.length - needsCheck.length, '| Still need checking:', needsCheck.length);
 
     // Run remaining unchecked questions in parallel (not sequential)
     await Promise.all(needsCheck.map(async ({ q, i }) => {
@@ -1354,10 +1178,8 @@ function Assignment() {
         const result = await response.json();
         if (result.message === 'success' && result.isCorrect === true) {
           updatedQuestionData[i].correct = true;
-          console.log(`✓ Q${i + 1} CORRECT (safety check)`);
         } else {
           updatedQuestionData[i].correct = false;
-          console.log(`✗ Q${i + 1} WRONG (safety check)`);
         }
       } catch (error) {
         console.error(`❌ Error checking Q${i + 1}:`, error.message);
@@ -1372,12 +1194,6 @@ function Assignment() {
       }
     });
 
-    const totalAnswered = updatedQuestionData.filter(q => q.questionAnswer && q.questionAnswer !== '').length;
-    const totalCorrect = updatedQuestionData.filter(q => q.correct === true).length;
-    console.log('\n=== Summary ===');
-    console.log('Total questions:', questionData.length);
-    console.log('Total answered:', totalAnswered);
-    console.log('Total correct:', totalCorrect);
     
     // Update state with results
     setQuestionData(updatedQuestionData);
@@ -1390,8 +1206,6 @@ function Assignment() {
     
     // Now get the final result from backend
     setResultLoading(true);
-    console.log('\nCalling getResult API with time:', finalTime);
-    console.log('=== checkAllAnswers END ===\n');
     
     getResult(
       setResult, 
@@ -1406,31 +1220,6 @@ function Assignment() {
     );
   }
 
-  const clearWhiteboard = () => { if (modify !== null) { modify.clear() } }
-  const undoWhiteboard = () => { modify.undo() }
-  const openWhiteboard = () => {
-    document.querySelector('.whiteboard-color').classList.remove('d-none')
-    document.querySelector('.whiteboard-modify').classList.remove('d-none')
-    document.querySelector('.close-whiteboard').classList.remove('d-none')
-    document.querySelector('.whiteboard').classList.remove('close')
-  }
-  const closeWhiteboard = () => {
-    document.querySelector('.whiteboard-color').classList.add('d-none')
-    document.querySelector('.whiteboard-modify').classList.add('d-none')
-    document.querySelector('.close-whiteboard').classList.add('d-none')
-    document.querySelector('.whiteboard').classList.add('close')
-    if (thisQuestion?.questionPic)
-      document.querySelector('.whiteboard-img-container').classList.add('close-whiteboard-img')
-  }
-  const openImg = () => {
-    if (thisQuestion?.questionPic) {
-      document.querySelector('.whiteboard-img-container').classList.remove('close-whiteboard-img')
-    }
-  }
-  const closeImg = () => {
-    if (thisQuestion?.questionPic)
-      document.querySelector('.whiteboard-img-container').classList.add('close-whiteboard-img')
-  }
 
   // Handle exit attempt on mobile
   const handleExitAttempt = () => {
@@ -1642,7 +1431,6 @@ function Assignment() {
                 </div>
 
 
-
                 {time !== 0 && !examCompleted ? (
                   <div className="timer notranslate" translate="no">
                     <MyTimer
@@ -1717,7 +1505,7 @@ function Assignment() {
                       <div ref={keyboardRef} className="keyboard-container">
                         {renderDigits()}
                         <button type="submit" className='question-form-btn keyboard-next-btn digit-next'>
-                          {checkLoading ? <span className="loader"></span> : <ArrowRight size={24} />}
+                          <ArrowRight size={24} />
                         </button>
                       </div>
                     )}
@@ -1779,50 +1567,6 @@ function Assignment() {
         </div>
       }
 
-      {/* model answer popup start */}
-      <div className="model-answer-popup answer-popup-hide d-none justify-content-center align-items-center">
-        <div className='popup-container popup-top'>
-          <div className="popup-head">
-            {isCorrect ? <p>Correct Answer</p> : <p className='text-error'>Wrong Answer</p>}
-          </div>
-          <div className="popup-body">
-            <p>Model Answer</p>
-            <div className="d-flex justify-content-center align-items-center"><img src={thisQuestion?.answerPic} alt="" /></div>
-          </div>
-          <button className='button popup-btn' onClick={closeModelAnswer}>Close</button>
-        </div>
-      </div>
-      {/* model answer popup end */}
-
-      {/* assignment report popup start */}
-      <div className="model-answer-popup report-popup answer-popup-hide d-none justify-content-center align-items-center">
-        <div className='popup-container report-popup-container popup-top'>
-          <div className="popup-head report-head">
-            <p>Assignment Report</p>
-          </div>
-          <div className="popup-body">
-            <div className="assignment-popup-head d-flex align-items-center">
-              <div><img src={alerm} alt="" /></div>
-              <div><p>{answerError}</p></div>
-            </div>
-            <div className="first-ans d-flex align-items-center">
-              <p>Your answer:</p>
-              {firstAnswer.length !== 0 ? firstAnswer.map(item => (
-                <div key={item} className="mcq-answer">
-                  <div className="mcq-answer-layout">
-                    <input className='d-none' type="radio" id="berries_1" value={item} name="berries" />
-                    <MathInput size="small" initialLatex={item} />
-                    <div className="answer-layout"></div>
-                  </div>
-                </div>
-              )) : <span className='answer-line'>____</span>}
-            </div>
-          </div>
-          <button className='button popup-btn' onClick={closeRepotAnswer}>Close</button>
-        </div>
-      </div>
-      {/* assignment report popup end */}
-
       {/* result popup start - UPDATED WITH DOWNLOAD BUTTON */}
       <div className="result-popup result-popup-hide d-none justify-content-center align-items-center">
         <div className='result-popup-container popup-top'>
@@ -1861,36 +1605,6 @@ function Assignment() {
         </div>
       </div>
       {/* result popup end */}
-
-      {/* whiteboard start */}
-      <div className="whiteboard-container">
-        <div className='whiteboard close'>
-          <CanvasDraw ref={(canvasDraw) => (modify = canvasDraw)} loadTimeOffset={1} lazyRadius={1} brushColor={color} brushRadius={1.5} canvasWidth={'100%'} canvasHeight={'100%'} />
-        </div>
-        <div className="whiteboard-color d-none">
-          <div className='black' onClick={() => setColor('black')}></div>
-          <div className='blue' onClick={() => setColor('blue')}></div>
-          <div className='red' onClick={() => setColor('red')}></div>
-        </div>
-        <div className="whiteboard-modify whiteboard-modify-assignment d-flex justify-content-center align-items-center d-none">
-          <div className='justify-content-center align-items-center d-none'><p>✔</p></div>
-          <i onClick={openImg} className="fa fa-picture-o img-icon" aria-hidden="true"></i>
-          <i onClick={clearWhiteboard} className="clear fa fa-eraser" aria-hidden="true"></i>
-          <i onClick={undoWhiteboard} className="fa fa-undo" aria-hidden="true"></i>
-        </div>
-        <div className="close-whiteboard d-none">
-          <p onClick={closeWhiteboard}>x</p>
-        </div>
-        {thisQuestion?.questionPic ? (
-          <div className="whiteboard-img-container close-whiteboard-img">
-            <div className="whiteboard-img d-flex justify-content-center align-items-center">
-              <img src={thisQuestion?.questionPic} alt="" />
-            </div>
-            <div onClick={closeImg} className="x-img d-flex justify-content-center align-items-center"><p>x</p></div>
-          </div>
-        ) : null}
-      </div>
-      {/* whiteboard end */}
 
       {/* Checking Answers Overlay */}
       {showCheckingOverlay && (

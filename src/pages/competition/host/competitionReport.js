@@ -1,6 +1,6 @@
 import { answeredCount, formatElapsed } from '../../../utils/competitionRanking';
 import { COLORS, MARGIN, createPdf, fileName, loadArabicFont } from '../../../utils/pdfPrinter';
-import { isPicture } from '../shared/questionText';
+import { isPicture } from '../../../utils/questionText';
 import { reportRows } from './questionStats';
 
 /**

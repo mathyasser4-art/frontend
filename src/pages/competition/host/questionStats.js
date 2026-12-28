@@ -1,4 +1,4 @@
-import { isPicture, questionLine } from '../shared/questionText';
+import { isPicture, questionLine } from '../../../utils/questionText';
 
 /** The right answer of a question the way a teacher reads it. */
 export const rightAnswerOf = (question) => {

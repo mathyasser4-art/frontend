@@ -1,23 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import logo from '../../logo.png';
 import avatarExam from '../../img/avatar-exam.png';
-import profileImg from '../../img/avatar-profile.png';
 import QuestionLoading from '../../components/questionLoading/QuestionLoading';
-import Navbar from '../../components/navbar/Navbar';
 
 import getQuestion from '../../api/question/getQuestion.api';
 import createAssignment from '../../api/assignment/createAssignment.api';
 import getClass from '../../api/teacher/getClass.api';
-import checked from '../../api/question/checkedAnswer.api';
 import API_BASE_URL from '../../config/api.config';
 import { MathQuillRenderer } from '../../components/mathquill/MathQuillEditor';
 import soundEffects from '../../utils/soundEffects';
-import { ArrowRight, Maximize2, Minimize2, Printer, FileText } from 'lucide-react';
+import { ArrowRight, Maximize2, Minimize2, FileText } from 'lucide-react';
 import '../../reusable.css';
 import './Question.css';
-import jsPDF from 'jspdf';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { markChapterComplete, calculateStars } from '../../utils/learningPathProgress';
 import QuestionPdfNoterModal from '../../components/pdfNoter/QuestionPdfNoterModal';
@@ -25,46 +20,12 @@ import SavedNotesBoxModal from '../../components/pdfNoter/SavedNotesBoxModal';
 import exportPracticeExamPdf from '../../utils/exportPracticeExamPdf';
 import { renderLatexInHtml } from '../../utils/latexRenderer';
 import 'katex/dist/katex.min.css';
+import { getRowOp, getRowVal, parseGridRows, readableQuestion, withPlusSigns } from '../../utils/questionText';
 
 // ── Abacus grid helpers ───────────────────────────────────────────────────────
 
 // Accepts both lowercase (op/val) and uppercase (OP/VAL) key formats.
-// Robust: trims whitespace, handles parse errors gracefully.
-const parseGridRows = (questionText) => {
-    if (!questionText) return null;
-    const trimmed = String(questionText).trim();
-    if (!trimmed.startsWith('[')) return null;
-    try {
-        const rows = JSON.parse(trimmed);
-        if (!Array.isArray(rows) || rows.length === 0) return null;
-        const first = rows[0];
-        if (
-            first.op !== undefined || first.OP !== undefined ||
-            first.val !== undefined || first.VAL !== undefined
-        ) return rows;
-    } catch (e) {}
-    return null;
-};
 
-const getRowOp  = (row) => {
-    const op = (row.op  !== undefined ? row.op  : (row.OP  !== undefined ? row.OP  : ''));
-    return (!op || op.trim() === '') ? '+' : op;
-};
-const getRowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
-
-const formatQuestionText = (text) => {
-    if (!text) return '';
-    const trimmed = String(text).trim();
-    if (trimmed.startsWith('[')) return text;
-    
-    return String(text).split('\n').map(line => {
-        const trimmedLine = line.trim();
-        if (/^[\d٠-٩]+(?:[.,][\d٠-٩]+)?$/.test(trimmedLine)) {
-            return '+' + trimmedLine;
-        }
-        return line;
-    }).join('\n');
-};
 
 const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
 
@@ -125,7 +86,7 @@ const renderQuestion = (question, useArabicNumerals) => {
     }
     
     // Plain text rendering
-    let lines = formatQuestionText(text).split('\n');
+    let lines = withPlusSigns(text).split('\n');
     return (
         <div className="question-plain-text">
             {lines.map((line, i) => {
@@ -138,34 +99,6 @@ const renderQuestion = (question, useArabicNumerals) => {
     );
 };
 
-// Helper functions for PDF worksheet generation
-const buildWorksheetLines = (question, index, pdf, maxWidth) => {
-    const rawLines = [`Q${index + 1}`];
-
-    const grid = parseGridRows(question?.question);
-    if (grid) {
-        rawLines.push(...grid.map(row => `${getRowOp(row)} ${getRowVal(row)}`.trim()));
-    } else if (question?.question) {
-        rawLines.push(...String(formatQuestionText(question.question)).split('\n').filter(line => line.trim()));
-    }
-
-    if (question?.typeOfAnswer === 'MCQ' && Array.isArray(question?.wrongAnswer)) {
-        rawLines.push('Options:');
-        question.wrongAnswer.forEach((choice, choiceIndex) => {
-            rawLines.push(`${String.fromCharCode(65 + choiceIndex)}. ${choice}`);
-        });
-    }
-
-    if (question?.typeOfAnswer === 'Graph') {
-        rawLines.push('Choose the correct graph option.');
-    }
-
-    if (question?.questionPic) {
-        rawLines.push('[This question includes an image in the app view.]');
-    }
-
-    return rawLines.flatMap(line => pdf.splitTextToSize(String(line), maxWidth));
-};
 
 // ── Arabic digit normaliser ───────────────────────────────────────────────────
 const normalizeToWesternDigits = (str) => {
@@ -184,9 +117,7 @@ function Question() {
     const isFromLearningPath = location.state?.fromLearningPath === true;
     const isNavigatingRef = useRef(false);
     
-    // State for Abacus visibility
-    const [showAbacus, setShowAbacus] = useState(false);
-    const [useArabicNumerals, setUseArabicNumerals] = useState(false);
+    const [useArabicNumerals] = useState(false);
 
     // State for Flash Mode
     const [flashMode, setFlashMode] = useState(false);
@@ -243,9 +174,7 @@ function Question() {
     const [numberOfQuestion, setNumberOfQuestion] = useState([]);
     const [thisQuestionNumber, setThisQuestionNumber] = useState();
     const [loading, setLoading] = useState(true);
-    const [checkLoading, setCheckLoading] = useState(false);
     const [loadingOperation, setLoadingOperation] = useState(false);
-    const [isCorrect, setIsCorrect] = useState(true);
     const [isCheckingAnswers, setIsCheckingAnswers] = useState(false);
     const audioRef = useRef(null);
     const [totalSummation, setTotalSummation] = useState(0);
@@ -267,28 +196,6 @@ function Question() {
         localStorage.setItem('savedQuestionNotes', JSON.stringify(savedQuestionNotes));
     }, [savedQuestionNotes]);
 
-    const [eliminatedOptions, setEliminatedOptions] = useState({});
-
-    const toggleEliminateOption = (qId, oIdx) => {
-        soundEffects.playClick();
-        setEliminatedOptions(prev => {
-            const currentList = prev[qId] || [];
-            const isEliminated = currentList.includes(oIdx);
-            const newList = isEliminated ? currentList.filter(i => i !== oIdx) : [...currentList, oIdx];
-            return { ...prev, [qId]: newList };
-        });
-    };
-
-    const renderChoiceText = (item) => {
-        if (!item) return '';
-        let str = String(item).trim();
-        str = str.replace(/^(\d+)\/(\d+)$/g, '\\frac{$1}{$2}');
-        if (/\\(frac|sqrt|pm|times|div|leq|geq|neq|approx|alpha|beta|theta|pi)/.test(str) && !str.includes('$')) {
-            str = `$${str}$`;
-        }
-        const translated = translateNumbers(str, useArabicNumerals);
-        return renderLatexInHtml(translated);
-    };
 
     const handleDownloadExamPdf = async () => {
         if (!questionData || questionData.length === 0) {
@@ -330,7 +237,7 @@ function Question() {
         const audio = audioRef.current;
         if (!audio) return;
         const handleUserInteraction = () => {
-            audio.play().catch(error => console.log('Audio playback failed:', error));
+            audio.play().catch(error => console.error('Audio playback failed:', error));
             document.removeEventListener('click', handleUserInteraction);
             document.removeEventListener('keydown', handleUserInteraction);
         };
@@ -348,7 +255,6 @@ function Question() {
 
     let [pocketNumber, setPocketNumber] = useState(0);
     let [timer, setTimer] = useState('');
-    let [attempts, setAttempts] = useState('');
 
     let [title, setTitle] = useState('');
     let [answeredQuestions, setAnsweredQuestions] = useState(0);
@@ -370,109 +276,6 @@ function Question() {
     const isAuth = safeLocalStorage.getItem('O_authWEB');
     const role = safeLocalStorage.getItem('auth_role');
 
-    // PDF download function for worksheet
-    const downloadWorksheetPDF = () => {
-        if (!Array.isArray(questionData) || questionData.length === 0) return;
-
-        soundEffects.playClick();
-
-        const pdf = new jsPDF('p', 'mm', 'a4');
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = pdf.internal.pageSize.getHeight();
-        const marginX = 14;
-        const maxWidth = pageWidth - (marginX * 2);
-
-        const schoolName = safeLocalStorage.getItem('school_name') || '';
-        const userName = safeLocalStorage.getItem('pp_name') || '';
-        const userRole = safeLocalStorage.getItem('auth_role') || '';
-        const isTopsoroban = (schoolName.toLowerCase() === 'topsoroban') || 
-                            (userRole === 'School' && userName.toLowerCase() === 'topsoroban');
-
-        const drawHeader = (pdfInstance, isFirstPage = false) => {
-            // Draw logo at top-right
-            const logoWidth = 28;
-            const logoHeight = 8;
-            const logoX = pageWidth - marginX - logoWidth;
-            const logoY = 12;
-            try {
-                pdfInstance.addImage(isTopsoroban ? '/img/topsoroban_abacusheroes_logo.png' : logo, 'PNG', logoX, logoY, logoWidth, logoHeight);
-            } catch (err) {
-                console.error("Failed to add logo to PDF", err);
-            }
-
-            if (isFirstPage) {
-                let headerY = 18;
-                pdfInstance.setFont('helvetica', 'bold');
-                pdfInstance.setFontSize(18);
-                pdfInstance.setTextColor(44, 62, 80);
-                pdfInstance.text('Question Worksheet', marginX, headerY);
-                headerY += 8;
-
-                pdfInstance.setFont('helvetica', 'normal');
-                pdfInstance.setFontSize(10);
-                pdfInstance.setTextColor(110, 110, 110);
-                pdfInstance.text(`Questions: ${questionData.length} | Chapter: ${chapterID}`, marginX, headerY);
-                
-                headerY += 6;
-                pdfInstance.setDrawColor(220, 225, 230);
-                pdfInstance.setLineWidth(0.5);
-                pdfInstance.line(marginX, headerY, pageWidth - marginX, headerY);
-                
-                return headerY + 8;
-            } else {
-                pdfInstance.setDrawColor(220, 225, 230);
-                pdfInstance.setLineWidth(0.5);
-                pdfInstance.line(marginX, 22, pageWidth - marginX, 22);
-                return 28;
-            }
-        };
-
-        let y = drawHeader(pdf, true);
-
-        // Group questions into rows of 5
-        const numCols = 5;
-        const colGap = 3;
-        const colWidth = (maxWidth - (colGap * (numCols - 1))) / numCols;
-
-        for (let i = 0; i < questionData.length; i += numCols) {
-            const chunk = questionData.slice(i, i + numCols);
-            
-            const chunkWithLines = chunk.map((q, chunkIdx) => {
-                const questionIndex = i + chunkIdx;
-                const lines = buildWorksheetLines(q, questionIndex, pdf, colWidth - 4);
-                const blockHeight = (lines.length * 5) + 8;
-                return { q, lines, blockHeight };
-            });
-
-            const maxRowHeight = Math.max(...chunkWithLines.map(item => item.blockHeight));
-
-            if (y + maxRowHeight > pageHeight - 14) {
-                pdf.addPage();
-                y = drawHeader(pdf, false);
-            }
-
-            chunkWithLines.forEach((item, colIdx) => {
-                const x = marginX + colIdx * (colWidth + colGap);
-                
-                pdf.setDrawColor(224, 224, 224);
-                pdf.setLineWidth(0.2);
-                pdf.roundedRect(x, y, colWidth, maxRowHeight, 3, 3);
-
-                pdf.setFont('helvetica', 'normal');
-                pdf.setFontSize(10);
-                pdf.setTextColor(55, 65, 81);
-                
-                item.lines.forEach((line, lineIdx) => {
-                    pdf.text(line, x + 2, y + 6 + (lineIdx * 5));
-                });
-            });
-
-            y += maxRowHeight + colGap;
-        }
-
-        const timestamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-        pdf.save(`question-worksheet-${chapterID}-${timestamp}.pdf`);
-    };
 
     useEffect(() => {
         const handleGetQuestion = () => {
@@ -565,7 +368,7 @@ function Question() {
                 </span>
             );
         });
-        return formatQuestionText(thisQuestion.question)
+        return withPlusSigns(thisQuestion.question)
             .split('\n')
             .filter(line => line.trim())
             .map((line, i) => {
@@ -583,7 +386,7 @@ function Question() {
     const toggleFullscreen = () => {
         soundEffects.playClick();
         if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen?.().catch(err => console.log('Fullscreen error:', err));
+            document.documentElement.requestFullscreen?.().catch(err => console.error('Fullscreen error:', err));
         } else {
             document.exitFullscreen?.();
         }
@@ -627,6 +430,7 @@ function Question() {
                 setIsFlashing(false);
             }
         }
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     }, [flashMode, isFlashing, currentFlashLine, flashSpeed]);
 
     // Reset flash animation when question changes, auto-start if already flashed once
@@ -710,28 +514,6 @@ function Question() {
         setError('');
     };
 
-    const previousQuestion = () => {
-        if (isNavigatingRef.current) return;
-        isNavigatingRef.current = true;
-        setTimeout(() => { isNavigatingRef.current = false; }, 250);
-
-        soundEffects.playClick();
-        const activeNumber = thisQuestionNumber;
-        if (activeNumber > 1) {
-            const newNumber = activeNumber - 1;
-            document.querySelectorAll('.question-number p').forEach(p => {
-                p.classList.remove('active-question');
-                if (parseInt(p.innerText) === newNumber) {
-                    p.classList.add('active-question');
-                }
-            });
-            const question = questionData[newNumber - 1];
-            setThisQuestion(question);
-            setThisQuestionNumber(newNumber);
-            setAnswer(question.questionAnswer || '');
-            setError('');
-        }
-    };
 
     const putQuestion = (e) => {
         soundEffects.playClick();
@@ -755,47 +537,6 @@ function Question() {
         setError('');
     };
 
-    const showAlert = () => {
-        audioRefWrong.current?.play?.().catch(e => console.log(e));
-        const alertEl = document.querySelector('.alert-question');
-        if (alertEl) {
-            alertEl.classList.add('alert-active');
-            setTimeout(() => alertEl.classList.remove('alert-active'), 3500);
-        }
-    };
-
-    const showeEndAlert = () => {
-        const alertEl = document.querySelector('.alert-question-end');
-        if (alertEl) {
-            alertEl.classList.add('alert-active');
-            setTimeout(() => alertEl.classList.remove('alert-active'), 3500);
-        }
-    };
-
-    const showAlertSuccess = () => {
-        audioRefCorrect.current?.play?.().catch(e => console.log(e));
-        const alertEl = document.querySelector('.alert');
-        if (alertEl) {
-            alertEl.classList.add('alert-active');
-            setTimeout(() => alertEl.classList.remove('alert-active'), 3500);
-        }
-    };
-
-    const openModelAnswer = () => {
-        const popup = document.querySelector('.model-answer-popup');
-        popup.classList.replace('d-none', 'd-flex');
-        setTimeout(() => {
-            popup.classList.remove('answer-popup-hide');
-            popup.querySelector('.popup-container').classList.remove('popup-top');
-        }, 50);
-    };
-
-    const closeModelAnswer = () => {
-        const popup = document.querySelector('.model-answer-popup');
-        popup.classList.add('answer-popup-hide');
-        popup.querySelector('.popup-container').classList.add('popup-top');
-        setTimeout(() => popup.classList.replace('d-flex', 'd-none'), 300);
-    };
 
     const handleChecked = (value) => {
         if (isNavigatingRef.current) return;
@@ -920,8 +661,7 @@ function Question() {
             const percentage = updatedQuestionData.length > 0
                 ? Math.round((correctAnswers / updatedQuestionData.length) * 100)
                 : 0;
-            const stars = calculateStars(percentage);
-            markChapterComplete(userId, subjectID, chapterID, stars);
+            markChapterComplete(userId, subjectID, chapterID, calculateStars(percentage), percentage);
         }
 
         soundEffects.playWinSound();
@@ -934,12 +674,6 @@ function Question() {
     };
 
 
-    const showPocketError = () => {
-        const alertEl = document.querySelector('.alert-question-error-pocket');
-        alertEl.classList.add('alert-active');
-        setTimeout(() => alertEl.classList.remove('alert-active'), 3500);
-    };
-
     const showPocketSucsses = () => {
         const alertEl = document.querySelector('.alert-question-success-pocket');
         alertEl.classList.add('alert-active');
@@ -950,17 +684,6 @@ function Question() {
         safeLocalStorage.setItem('cartona', JSON.stringify(questions));
     };
 
-    const addToPocket = () => {
-        if (questionList.some(q => q._id === thisQuestion._id)) {
-            showPocketError();
-        } else {
-            const newQuestionList = [...questionList, thisQuestion];
-            setQuestionList(newQuestionList);
-            setPocketNumber(newQuestionList.length);
-            storeAtCarton(newQuestionList);
-            showPocketSucsses();
-        }
-    };
 
     const addAllToPocket = () => {
         // Merge existing questions with new ones, filtering out duplicates
@@ -1283,7 +1006,7 @@ function Question() {
                                             <div ref={keyboardRef} className='keyboard-container'>
                                                 {renderDigits()}
                                                 <button type="submit" className='question-form-btn keyboard-next-btn digit-next'>
-                                                    {checkLoading ? <span className='loader'></span> : <ArrowRight size={24} />}
+                                                    <ArrowRight size={24} />
                                                 </button>
                                             </div>
                                         )}
@@ -1420,7 +1143,7 @@ function Question() {
                         {questionList.map(item => (
                             <div key={item._id} className='question-form-body form-body-list'>
                                 {item.questionPic && <div className='d-flex question-img'><img src={item.questionPic} alt="Pocket question" /></div>}
-                                <pre>{item.question}</pre>
+                                <pre>{readableQuestion(item.question)}</pre>
                                 <div onClick={() => removeFromPocket(item._id)} className='remove-question'><i className='fa fa-trash' aria-hidden='true'></i></div>
                             </div>
                         ))}

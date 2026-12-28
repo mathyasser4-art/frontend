@@ -19,12 +19,11 @@ const getClass = (setLoading, setAllClass) => {
                 setLoading(false)
                 setAllClass(responseJson.allClasses)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

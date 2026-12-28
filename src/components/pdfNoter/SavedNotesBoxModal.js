@@ -124,7 +124,7 @@ const SavedNotesBoxModal = ({
         return;
       }
     } catch (shareErr) {
-      console.log('Web Share not completed or not supported, falling back to direct link:', shareErr);
+      console.error('Web Share not completed or not supported, falling back to direct link:', shareErr);
     }
 
     // Fallback: Download file and open WhatsApp Web/App with message

@@ -57,9 +57,7 @@ class SoundEffects {
     const unlockAudio = () => {
       this.ensureInitialized();
       if (this.audioContext && this.audioContext.state === 'suspended') {
-        this.audioContext.resume().then(() => {
-          console.log('Audio context unlocked');
-        });
+        this.audioContext.resume();
       }
       // Remove listeners after first interaction
       document.removeEventListener('touchstart', unlockAudio);

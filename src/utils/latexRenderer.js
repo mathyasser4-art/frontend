@@ -109,7 +109,7 @@ function renderEmbeddedMath(text) {
   result = renderMath(result);
 
   // 2. Render expressions with carets (e.g. 13x^2 - 91 or x^2 or 13(x^2 - 7))
-  result = result.replace(/(\b[a-zA-Z0-9()\s+\-*\/=]+?\^[0-9a-zA-Z(){}]+[a-zA-Z0-9()\s+\-*\/=]*)/g, (match) => {
+  result = result.replace(/(\b[a-zA-Z0-9()\s+\-*/=]+?\^[0-9a-zA-Z(){}]+[a-zA-Z0-9()\s+\-*/=]*)/g, (match) => {
     if (match.includes('<') || match.includes('>')) return match;
     const katexOut = renderKatex(match.trim(), false);
     if (katexOut && katexOut.includes('class="katex"')) {

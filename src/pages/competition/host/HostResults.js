@@ -12,7 +12,7 @@ import {
 import { getUserName } from '../../../utils/session';
 import Certificates from '../shared/Certificates';
 import Podium from '../shared/Podium';
-import { isPicture } from '../shared/questionText';
+import { isPicture } from '../../../utils/questionText';
 import { questionStats } from './questionStats';
 
 function QuestionInsights({ questions, players }) {

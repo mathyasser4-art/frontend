@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { isPicture, questionLine } from '../../competition/shared/questionText';
+import { isPicture, questionLine } from '../../../utils/questionText';
 
 /** All questions of the worksheet with their answers, before the race. */
 function QuestionPreview({ worksheet, onClose }) {

@@ -110,6 +110,7 @@ const LiveChatWidget = () => {
     // Poll for new messages every 10 seconds
     const interval = setInterval(syncChat, 10000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only once, when it appears
   }, []);
 
   const syncChat = async () => {
@@ -136,6 +137,7 @@ const LiveChatWidget = () => {
       // Tell backend we read it by syncing while open
       syncChat();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [isOpen, messages]);
 
   const sendMessage = async (e) => {

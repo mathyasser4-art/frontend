@@ -8,6 +8,8 @@ import soundEffects from '../../utils/soundEffects';
 import './BattleInvites.css';
 
 const SHOW_MS = 60 * 1000;
+/** Next to homework only for a short time. The dashboard shows the competition as well. */
+const SHOW_WHEN_BUSY_MS = 15 * 1000;
 const isBattle = (path) => path.startsWith('/student/competition/');
 /** Being thrown out of homework would cost an attempt: there it is only an invitation. */
 const isBusy = (path) => path.startsWith('/student/assignment/');
@@ -23,6 +25,7 @@ function BattleInvites() {
   const [invitation, setInvitation] = useState(null);
   const isStudent = Boolean(getToken()) && getRole() === 'Student';
   const isInBattle = isBattle(pathname);
+  const isWorking = isBusy(pathname);
 
   useEffect(() => {
     if (!isStudent) return undefined;
@@ -46,13 +49,13 @@ function BattleInvites() {
 
   useEffect(() => {
     if (!invitation) return undefined;
-    const timer = setTimeout(() => setInvitation(null), SHOW_MS);
+    const timer = setTimeout(() => setInvitation(null), isWorking ? SHOW_WHEN_BUSY_MS : SHOW_MS);
     return () => clearTimeout(timer);
-  }, [invitation]);
+  }, [invitation, isWorking]);
 
   if (!invitation || isInBattle) return null;
   return (
-    <aside className="battle-invite" role="alert">
+    <aside className={`battle-invite ${isWorking ? 'is-slim' : ''}`} role="alert">
       <button
         type="button"
         className="battle-invite-close"

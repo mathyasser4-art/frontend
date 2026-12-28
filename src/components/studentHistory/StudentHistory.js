@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { History, ArrowLeft, FileText, Clock, Award, Calendar } from 'lucide-react';
-import getStudentHistory from '../../api/teacher/getStudentHistory.api';
 import API_BASE_URL from '../../config/api.config';
 import '../../reusable.css';
 import './StudentHistory.css';
@@ -19,7 +18,6 @@ function StudentHistory() {
     const fetchStudentHistory = async () => {
       try {
         setLoading(true);
-        console.log('📊 Fetching history for student:', studentID);
 
         const token = safeLocalStorage.getItem('O_authWEB');
         if (!token) {
@@ -38,7 +36,6 @@ function StudentHistory() {
         });
 
         const data = await response.json();
-        console.log('📦 Student history data:', data);
 
         if (response.status === 502 || response.status === 401 || response.status === 403) {
           setError({
@@ -77,7 +74,7 @@ function StudentHistory() {
 
   const handleLogout = () => {
     safeLocalStorage.clear();
-    navigate('/login');
+    navigate('/auth/login');
   };
 
   const formatDateTime = (dateString) => {
@@ -111,13 +108,6 @@ function StudentHistory() {
     return timeStr;
   };
 
-  const getGradeLetter = (percentage) => {
-    if (percentage >= 90) return 'A';
-    if (percentage >= 80) return 'B';
-    if (percentage >= 70) return 'C';
-    if (percentage >= 60) return 'D';
-    return 'F';
-  };
 
   const getGradeColor = (percentage) => {
     if (percentage >= 90) return '#28a745';
@@ -294,7 +284,6 @@ function StudentHistory() {
             <div className="assignments-list">
               {assignments.map((assignment, index) => {
                 const gradeColor = getGradeColor(assignment.percentage);
-                const gradeLetter = getGradeLetter(assignment.percentage);
                 
                 return (
                   <div key={assignment._id || index} className="assignment-history-card">

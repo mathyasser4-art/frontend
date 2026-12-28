@@ -1,4 +1,3 @@
-import { safeLocalStorage } from './safeStorage';
 
 /**
  * Checks if the current user has full unlocked platform access:

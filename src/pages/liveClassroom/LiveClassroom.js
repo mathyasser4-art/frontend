@@ -552,6 +552,7 @@ export default function LiveClassroom() {
       roomRef.current?.leave();
       roomRef.current = null;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [roomName]);
 
   // ============================================================================

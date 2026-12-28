@@ -8,19 +8,17 @@ function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
     seconds,
     minutes,
     pause,
-    isRunning,
-    start
+    isRunning
   } = useTimer({
     expiryTimestamp,
     autoStart: true,
     onExpire: () => {
-      console.log('Timer expired!');
       calculateAndStoreTime(true);
     }
   });
 
   const hasStoredTimeRef = useRef(false);
-  const startTimeRef = useRef(null); // Track when timer actually started
+// Track when timer actually started
 
   // CORRECTED: Calculate elapsed time properly
   // isExpired=true means timer naturally reached 0, so remaining is definitively 0
@@ -34,9 +32,6 @@ function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
     const remainingTimeInSeconds = isExpired ? 0 : ((minutes * 60) + seconds);
     const elapsedTimeInSeconds = totalDurationInSeconds - remainingTimeInSeconds;
     
-    console.log('Timer - Total duration:', totalDurationInSeconds, 'seconds');
-    console.log('Timer - Remaining time:', remainingTimeInSeconds, 'seconds (isExpired:', isExpired, ')');
-    console.log('Timer - Elapsed time:', elapsedTimeInSeconds, 'seconds');
     
     // Ensure we have at least 1 second
     const finalElapsedSeconds = Math.max(elapsedTimeInSeconds, 1);
@@ -45,7 +40,6 @@ function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
     const elapsedSecs = finalElapsedSeconds % 60;
     const result = `${elapsedMinutes}:${String(elapsedSecs).padStart(2, '0')}`;
 
-    console.log('Timer - Final time calculated:', result);
     
     // Pass to parent - let parent handle API call
     handleGetResult(result);
@@ -57,7 +51,6 @@ function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
     const shouldStop = stopTimer || hasExpired;
     
     if (shouldStop && isRunning) {
-      console.log('Stopping timer, stopTimer:', stopTimer, 'hasExpired:', hasExpired);
       pause();
       calculateAndStoreTime();
     }

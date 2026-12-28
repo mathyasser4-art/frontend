@@ -20,12 +20,11 @@ const searchStudent = (setLoading, setAllStudent, searchKey) => {
                 setLoading(false)
                 setAllStudent(responseJson.allStudent)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

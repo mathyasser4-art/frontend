@@ -1,28 +1,23 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import getAnswers from '../../api/assignment/getAnswers.api'
-import correctAnswer from '../../api/assignment/correctAnswer.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import MathInput from "react-math-keyboard";
 import '../../reusable.css'
 import './AssignmentReport.css'
 import AIAssignmentInsights from '../../components/aiInsights/AIAssignmentInsights'
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { readableQuestion } from '../../utils/questionText';
 
 function AssignmentReport() {
   const [allAnswers, setAllAnswers] = useState([])
-  const [imgURL, setImgURL] = useState('')
   const [result, setResult] = useState('')
   const [time, setTime] = useState('')
   const [assignmentData, setAssignmentData] = useState()
   const [loading, setLoading] = useState(true)
-  const [loadingProcess, setLoadingProcess] = useState(false)
-  const [errorOperation, setErrorOperation] = useState(null)
   const [error, setError] = useState(null)
-  const [questionId, setQuestionId] = useState()
-  const [grade, setGrade] = useState(0)
   const { studentID, assignmentID } = useParams()
   let number = 1
   const isAuth = safeLocalStorage.getItem('O_authWEB')
@@ -67,70 +62,6 @@ function AssignmentReport() {
     return timeStr;
   };
 
-  const openModelAnswer = (imgURL) => {
-    setImgURL(imgURL)
-    document.querySelector('.model-answer-popup').classList.replace('d-none', 'd-flex')
-    setTimeout(() => {
-      document.querySelector('.model-answer-popup').classList.remove('answer-popup-hide')
-      document.querySelector('.img-popup-container').classList.remove('popup-top')
-    }, 50);
-  }
-
-  const closeModelAnswer = () => {
-    document.querySelector('.model-answer-popup').classList.add('answer-popup-hide')
-    document.querySelector('.img-popup-container').classList.add('popup-top')
-    setTimeout(() => {
-      document.querySelector('.model-answer-popup').classList.replace('d-flex', 'd-none')
-    }, 300);
-  }
-
-  const showeEndAlert = () => {
-    document.querySelector('.alert-question-end').classList.add('alert-active')
-    setTimeout(() => {
-      document.querySelector('.alert-question-end').classList.remove('alert-active')
-    }, 3500);
-  }
-
-  const showAlertSuccess = () => {
-    document.querySelector('.alert').classList.add('alert-active')
-    setTimeout(() => {
-      document.querySelector('.alert').classList.remove('alert-active')
-    }, 3500);
-  }
-
-  const openUpdatePopup = (questionID) => {
-    setQuestionId(questionID);
-    document.querySelector('.update-grade-popup').classList.replace('d-none', 'd-flex')
-    setTimeout(() => {
-      document.querySelector('.update-grade-popup').classList.remove('answer-popup-hide')
-      document.querySelector('.update-grade').classList.remove('popup-top')
-    }, 50);
-    setGrade(0)
-  }
-
-  const closeUpdatePopup = () => {
-    document.querySelector('.update-grade-popup').classList.add('answer-popup-hide')
-    document.querySelector('.update-grade').classList.add('popup-top')
-    setTimeout(() => {
-      document.querySelector('.update-grade-popup').classList.replace('d-flex', 'd-none')
-    }, 300);
-  }
-
-  const handleCorrectAnswer = () => {
-    correctAnswer(
-      grade,
-      setLoadingProcess,
-      closeUpdatePopup,
-      setAllAnswers,
-      setErrorOperation,
-      studentID,
-      assignmentID,
-      questionId,
-      showAlertSuccess,
-      showeEndAlert,
-      setResult
-    )
-  }
 
   return (
     <>
@@ -163,10 +94,9 @@ function AssignmentReport() {
                   return (
                     <tr key={item._id}>
                       <td>{number++}</td>
-                      {/* {item?.question.questionPic ? <td onClick={() => openModelAnswer(item?.question.questionPic)}><img src={item?.question.questionPic} alt=''></img></td> : <td>-</td>} */}
                       <td>
                         <div className='d-flex justify-content-center'>
-                          <p className='question-assignment-title'>{item.question}</p>
+                          <p className='question-assignment-title' dir="auto">{readableQuestion(item.question)}</p>
                         </div>
                       </td>
                       <td>
@@ -221,37 +151,8 @@ function AssignmentReport() {
           </div>
         )}
 
-        <div className="d-flex justify-content-center">
-          <div className="alert">Congratulation! This answer is correct now</div>
-        </div>
-        <div className="d-flex justify-content-center">
-          <div className="alert alert-question-end">{errorOperation}</div>
-        </div>
       </div>
 
-      {/* Update the grade popup start */}
-      <div className="update-grade-popup answer-popup-hide d-none justify-content-center align-items-center">
-        <div className="update-grade popup-top">
-          <p>Enter the student's grade</p>
-          <input type="number" className='grade-input' value={grade} onChange={(e) => setGrade(e.target.value)} />
-          <button className='button' onClick={handleCorrectAnswer}>
-            {loadingProcess ? <span className="loader"></span> : 'Correct'}
-          </button>
-          <button className='button popup-btn' onClick={closeUpdatePopup}>Close</button>
-        </div>
-      </div>
-      {/* Update the grade popup end */}
-
-      {/* model answer popup start */}
-      <div className="model-answer-popup answer-popup-hide d-none justify-content-center align-items-center">
-        <div className='img-popup-container popup-top'>
-          <div className="popup-body">
-            <div className="d-flex justify-content-center align-items-center"><img src={imgURL} alt="" /></div>
-          </div>
-          <button className='button popup-btn' onClick={closeModelAnswer}>Close</button>
-        </div>
-      </div>
-      {/* model answer popup end */}
     </>
   )
 }

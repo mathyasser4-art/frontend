@@ -1,5 +1,5 @@
 import React from 'react';
-import { parseSum } from './questionText';
+import { parseSum } from '../../../utils/questionText';
 
 const LONG_TEXT = 60;
 const MANY_ROWS = 6;

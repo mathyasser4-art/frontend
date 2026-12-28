@@ -13,7 +13,6 @@ const QUESTIONS_TO_UNLOCK = 5;
 
 const JetSkiGame = () => {
   const navigate = useNavigate();
-  const iframeRef = useRef(null);
   const containerRef = useRef(null);
   const [gameState, setGameState] = useState('menu'); // 'menu', 'locked', 'playing', 'revive_locked', 'in_game_lock'
   const [difficulty, setDifficulty] = useState('0');

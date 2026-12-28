@@ -21,12 +21,11 @@ const supervisorDeatails = (setLoading, setSupervisorName, setTeacherList) => {
                 setSupervisorName(responseJson.supervisor?.userName)
                 setTeacherList(responseJson.supervisor?.teacherList)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

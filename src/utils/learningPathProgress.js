@@ -1,8 +1,7 @@
 /**
- * Learning Path Progress — localStorage + Cloud Backend sync tracker
+ * Learning path progress, kept in the browser
  */
 import { safeLocalStorage } from './safeStorage';
-import { API_BASE_URL } from '../config/api.config';
 
 const STORAGE_PREFIX = 'learning_path_progress';
 
@@ -33,7 +32,7 @@ export const getProgress = (userId, subjectId) => {
 /**
  * Mark a chapter as complete with a star rating and percentage score
  */
-export const markChapterComplete = (userId, subjectId, chapterId, stars = 1, percentage = 0, totalQuestions = 0) => {
+export const markChapterComplete = (userId, subjectId, chapterId, stars = 1, percentage = 0) => {
   try {
     const progress = getProgress(userId, subjectId);
 
@@ -55,104 +54,11 @@ export const markChapterComplete = (userId, subjectId, chapterId, stars = 1, per
     const key = getStorageKey(userId, subjectId);
     safeLocalStorage.setItem(key, JSON.stringify(progress));
 
-    // Cloud backend synchronization (non-blocking)
-    if (userId && userId !== 'guest') {
-      syncJourneyProgressWithBackend(userId, subjectId, chapterId, progress.stars[chapterId], progress.scores[chapterId], totalQuestions);
-    }
-
     return progress;
   } catch (e) {
     console.warn('Failed to save learning path progress:', e);
     return null;
   }
-};
-
-/**
- * Sync single chapter or batch progress to backend MongoDB
- */
-export const syncJourneyProgressWithBackend = async (userId, subjectId, chapterId, stars, percentage, totalQuestions = 0) => {
-  if (!userId || userId === 'guest' || !subjectId) return;
-  try {
-    const token = safeLocalStorage.getItem('O_authWEB');
-    const headers = { 'Content-Type': 'application/json' };
-    if (token) headers['Authorization'] = token;
-
-    await fetch(`${API_BASE_URL}/journey/saveProgress`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({
-        studentId: userId,
-        subjectId,
-        chapterId,
-        stars,
-        percentage,
-        totalQuestions
-      })
-    });
-  } catch (err) {
-    console.warn('Background sync to /journey/saveProgress failed:', err.message);
-  }
-};
-
-/**
- * Fetch progress from backend for a specific student + subject and merge into localStorage
- */
-export const fetchBackendJourneyProgress = async (userId, subjectId) => {
-  if (!userId || userId === 'guest' || !subjectId) return getProgress(userId, subjectId);
-  try {
-    const token = safeLocalStorage.getItem('O_authWEB');
-    const headers = { 'Content-Type': 'application/json' };
-    if (token) headers['Authorization'] = token;
-
-    const res = await fetch(`${API_BASE_URL}/journey/getProgress/${userId}/${subjectId}`, {
-      headers
-    });
-    const data = await res.json();
-
-    if (data && data.message === 'success' && data.progress) {
-      const local = getProgress(userId, subjectId);
-      const mergedCompleted = Array.from(new Set([...(local.completedChapters || []), ...(data.progress.completedChapters || [])]));
-      const mergedStars = { ...(local.stars || {}), ...(data.progress.stars || {}) };
-      const mergedScores = { ...(local.scores || {}), ...(data.progress.scores || {}) };
-
-      const merged = {
-        completedChapters: mergedCompleted,
-        stars: mergedStars,
-        scores: mergedScores,
-        lastUpdated: Math.max(local.lastUpdated || 0, new Date(data.progress.lastUpdated || 0).getTime())
-      };
-
-      const key = getStorageKey(userId, subjectId);
-      safeLocalStorage.setItem(key, JSON.stringify(merged));
-      return merged;
-    }
-  } catch (err) {
-    console.warn('fetchBackendJourneyProgress failed:', err.message);
-  }
-  return getProgress(userId, subjectId);
-};
-
-/**
- * Fetch student journey overview (all systems + completion percentages)
- */
-export const fetchStudentJourneyOverview = async (userId) => {
-  if (!userId || userId === 'guest') return null;
-  try {
-    const token = safeLocalStorage.getItem('O_authWEB');
-    const headers = { 'Content-Type': 'application/json' };
-    if (token) headers['Authorization'] = token;
-
-    const res = await fetch(`${API_BASE_URL}/journey/systemOverview/${userId}`, {
-      headers
-    });
-    const data = await res.json();
-    if (data && data.message === 'success') {
-      return data.overview || [];
-    }
-  } catch (err) {
-    console.warn('fetchStudentJourneyOverview failed:', err.message);
-  }
-  return null;
 };
 
 /**

@@ -18,11 +18,10 @@ const getTeacher = (setAllTecaher) => {
             if (responseJson.message === 'success') {
                 setAllTecaher(responseJson.allTeachers)
             } else {
-                console.log(responseJson.message)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
         });
 }
 

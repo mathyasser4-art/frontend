@@ -27,12 +27,11 @@ const getClass = (setLoading, setClassName, setTeacherList) => {
                     safeLocalStorage.setItem('school_name', responseJson.studentData.createdBy.userName)
                 }
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

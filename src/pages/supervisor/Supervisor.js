@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import Navbar from '../../components/navbar/Navbar'
 import MobileNav from '../../components/mobileNav/MobileNav'
-import { Link } from 'react-router-dom'
 import student from '../../img/avatar-profile.png'
 import addSupervisor from '../../api/supervisor/addSupervisor.api'
 import getSupervisor from '../../api/supervisor/getSupervisor.api'

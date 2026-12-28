@@ -21,12 +21,11 @@ const getIT = (setLoading, setAllIt, setItNumber) => {
                 setAllIt(responseJson.allIT)
                 setItNumber(responseJson.numberOfIt)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

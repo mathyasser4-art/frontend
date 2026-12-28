@@ -50,12 +50,11 @@ const userInfo = (userToken, setLoading, setUserData) => {
                     safeLocalStorage.setItem('is_features_unlocked', responseJson.userInfo.isFeaturesUnlocked ? 'true' : 'false');
                 }
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

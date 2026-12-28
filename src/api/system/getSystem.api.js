@@ -18,12 +18,11 @@ const getSystem = (setLoading, setSystemData, questionTypeID, includeHidden = fa
                 const finalSystems = includeHidden ? allSystems : filterVisibleSystems(allSystems);
                 setSystemData(finalSystems)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

@@ -3,7 +3,7 @@ import { Dices, Timer, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { safeLocalStorage } from '../../../utils/safeStorage';
 import soundEffects from '../../../utils/soundEffects';
-import { questionLine } from '../shared/questionText';
+import { questionLine } from '../../../utils/questionText';
 import { MAX_QUESTIONS, pickQuestions, sizesFor } from './pickQuestions';
 
 const MINUTES = [2, 3, 5, 10, 15];

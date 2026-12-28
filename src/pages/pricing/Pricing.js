@@ -2,18 +2,7 @@ import React from 'react';
 import Navbar from '../../components/navbar/Navbar';
 import './Pricing.css';
 import '../../reusable.css';
-import { 
-  CheckCircle2, 
-  Sparkles, 
-  School, 
-  Users, 
-  Zap, 
-  MessageSquare, 
-  ShieldCheck, 
-  CreditCard,
-  PhoneCall,
-  Crown
-} from 'lucide-react';
+import { CheckCircle2, Sparkles, School, Users, Zap, MessageSquare, CreditCard, Crown } from 'lucide-react';
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function Pricing() {

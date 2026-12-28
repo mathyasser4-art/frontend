@@ -1,4 +1,4 @@
-import { parseSum } from '../../competition/shared/questionText';
+import { parseSum } from '../../../utils/questionText';
 
 const same = (a, b) => String(a ?? '').trim() === String(b ?? '').trim();
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Brain, MessageSquare, AlertCircle, TrendingUp, Sparkles, Send, Award, Zap, HelpCircle } from 'lucide-react';
+import { Brain, MessageSquare, Sparkles, Send, Award, Zap } from 'lucide-react';
 import './AIAssignmentInsights.css';
 
 function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
@@ -104,7 +104,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
       const cleanQ = qStr.replace(/\s+/g, '').toLowerCase();
 
       // Extract operator and numbers
-      const operatorMatch = cleanQ.match(/[\+\-\*x×/÷:]/);
+      const operatorMatch = cleanQ.match(/[+\-*x×/÷:]/);
       const matchedOp = operatorMatch ? operatorMatch[0] : '';
       let operator = '';
       if (['+', '-'].includes(matchedOp)) operator = matchedOp;

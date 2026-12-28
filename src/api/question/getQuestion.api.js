@@ -41,12 +41,11 @@ const getQuestion = (setLoading, setQuestionData, setThisQuestion, setNumberOfQu
                 if (allQuestion.length === 0)
                     setLoading(true)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

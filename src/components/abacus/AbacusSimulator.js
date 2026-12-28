@@ -61,6 +61,7 @@ const AbacusSimulator = ({ onClose }) => {
       document.removeEventListener('touchmove', handleMouseMove);
       document.removeEventListener('touchend', handleMouseUp);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [isDragging]);
   
   useEffect(() => {

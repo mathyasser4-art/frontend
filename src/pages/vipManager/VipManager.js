@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import API_BASE_URL from '../../config/api.config';
-import { safeLocalStorage, safeSessionStorage } from '../../utils/safeStorage';
+import { safeSessionStorage } from '../../utils/safeStorage';
 import soundEffects from '../../utils/soundEffects';
 import { useTranslation } from 'react-i18next';
 import './VipManager.css';
@@ -42,7 +42,7 @@ function VipManager() {
 
     // Platform-wide Live Stats
     const [stats, setStats] = useState(null);
-    const [statsLoading, setStatsLoading] = useState(false);
+    const [, setStatsLoading] = useState(false);
 
     // Verify PIN on enter
     const handleLogin = (e) => {
@@ -73,6 +73,7 @@ function VipManager() {
                 fetchRecentUsers();
             }
         }
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     }, [isAuthenticated, activeTab]);
 
     const fetchStats = async () => {

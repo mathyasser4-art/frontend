@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Trophy, RotateCcw, Flag, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, Trophy, RotateCcw, Flag, Sparkles } from 'lucide-react';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import FullscreenButton from '../../components/fullscreenButton/FullscreenButton';
@@ -14,59 +14,8 @@ import { adjustQuestionOrderAndShuffleMCQ } from '../../utils/questionShuffle';
 import './MinigolfGame.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { translateCurriculumItem } from '../../utils/itemTranslator';
+import { asColumn, getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
 
-const parseGridRows = (questionText) => {
-  if (!questionText) return null;
-  const trimmed = String(questionText).trim();
-  if (!trimmed.startsWith('[')) return null;
-  try {
-    const rows = JSON.parse(trimmed);
-    if (!Array.isArray(rows) || rows.length === 0) return null;
-    const first = rows[0];
-    if (
-      first.op !== undefined || first.OP !== undefined ||
-      first.val !== undefined || first.VAL !== undefined
-    ) return rows;
-  } catch (e) {}
-  return null;
-};
-
-const getRowOp = (row) => {
-  const op = (row.op !== undefined ? row.op : (row.OP !== undefined ? row.OP : ''));
-  return (!op || op.trim() === '') ? '+' : op;
-};
-const getRowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
-
-const formatQuestionText = (text) => {
-  if (!text) return '';
-  const trimmed = String(text).trim();
-  if (trimmed.startsWith('[')) return text;
-  
-  if (trimmed.includes('\n')) {
-    return trimmed.split('\n').map(line => line.trim()).join('\n');
-  }
-
-  const tokens = trimmed.replace(/=\s*\?$/, '').trim().split(/\s+/);
-  if (tokens.length >= 3 && tokens.some(t => t === '+' || t === '-')) {
-    let resultLines = [];
-    let currentOp = '+';
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i];
-      if (tok === '+' || tok === '-') {
-        currentOp = tok;
-      } else if (!isNaN(tok) || /^[\d٠-٩]+$/.test(tok)) {
-        resultLines.push((currentOp === '+' && resultLines.length > 0 ? '+' : (currentOp === '-' ? '-' : '')) + tok);
-      } else {
-        resultLines.push(tok);
-      }
-    }
-    if (resultLines.length > 1) {
-      return resultLines.join('\n');
-    }
-  }
-
-  return text;
-};
 
 // Course Holes Definition (Coordinates in 800x600 canvas space)
 const HOLES = [
@@ -290,7 +239,7 @@ const MinigolfGame = () => {
       const grid = parseGridRows(q.question);
 
       setQuestion({
-        text: grid ? 'ABACUS_GRID' : formatQuestionText(q.question),
+        text: grid ? 'ABACUS_GRID' : asColumn(q.question),
         gridRows: grid,
         answer: String(correct),
         options: shuffledOptions.map(String),
@@ -299,7 +248,7 @@ const MinigolfGame = () => {
     } else {
       const q = generateArithmeticMcq('1', 4);
       setQuestion({
-        text: formatQuestionText(q.text),
+        text: asColumn(q.text),
         answer: String(q.answer),
         options: q.options.map(String)
       });
@@ -642,6 +591,7 @@ const MinigolfGame = () => {
 
     loop();
     return () => cancelAnimationFrame(animId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [gameState, currentHoleIdx, powerBoostActive]);
 
   // Helper point-to-segment distance

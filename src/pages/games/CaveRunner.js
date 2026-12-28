@@ -14,60 +14,8 @@ import { adjustQuestionOrderAndShuffleMCQ } from '../../utils/questionShuffle';
 import './CaveRunner.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { translateCurriculumItem } from '../../utils/itemTranslator';
+import { asColumn, getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
 
-const parseGridRows = (questionText) => {
-  if (!questionText) return null;
-  const trimmed = String(questionText).trim();
-  if (!trimmed.startsWith('[')) return null;
-  try {
-    const rows = JSON.parse(trimmed);
-    if (!Array.isArray(rows) || rows.length === 0) return null;
-    const first = rows[0];
-    if (
-      first.op !== undefined || first.OP !== undefined ||
-      first.val !== undefined || first.VAL !== undefined
-    ) return rows;
-  } catch (e) {}
-  return null;
-};
-
-const getRowOp = (row) => {
-  const op = (row.op !== undefined ? row.op : (row.OP !== undefined ? row.OP : ''));
-  return (!op || op.trim() === '') ? '+' : op;
-};
-const getRowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
-
-const formatQuestionText = (text) => {
-  if (!text) return '';
-  const trimmed = String(text).trim();
-  if (trimmed.startsWith('[')) return text;
-  
-  if (trimmed.includes('\n')) {
-    return trimmed.split('\n').map(line => line.trim()).join('\n');
-  }
-
-  // Format horizontal math expression "22 + 7 + 11 - 3" into vertical stacked lines (+22 \n +7 \n +11 \n -3)
-  const tokens = trimmed.replace(/=\s*\?$/, '').trim().split(/\s+/);
-  if (tokens.length >= 3 && tokens.some(t => t === '+' || t === '-')) {
-    let resultLines = [];
-    let currentOp = '+';
-    for (let i = 0; i < tokens.length; i++) {
-      const tok = tokens[i];
-      if (tok === '+' || tok === '-') {
-        currentOp = tok;
-      } else if (!isNaN(tok) || /^[\d٠-٩]+$/.test(tok)) {
-        resultLines.push((currentOp === '+' && resultLines.length > 0 ? '+' : (currentOp === '-' ? '-' : '')) + tok);
-      } else {
-        resultLines.push(tok);
-      }
-    }
-    if (resultLines.length > 1) {
-      return resultLines.join('\n');
-    }
-  }
-
-  return text;
-};
 
 const BunnyRun = () => {
   const navigate = useNavigate();
@@ -80,11 +28,11 @@ const BunnyRun = () => {
   const [lives, setLives] = useState(5);
   const [isJumping, setIsJumping] = useState(false);
   const isJumpingRef = useRef(false);
-  const [jumpStartTime, setJumpStartTime] = useState(0);
+  const [, setJumpStartTime] = useState(0);
   const jumpStartTimeRef = useRef(0);
   const [isFalling, setIsFalling] = useState(false);
   const isFallingRef = useRef(false);
-  const [fallStartTime, setFallStartTime] = useState(0);
+  const [, setFallStartTime] = useState(0);
   const [isWaitingForAnswer, setIsWaitingForAnswer] = useState(false);
   const isWaitingRef = useRef(false);
   const [obstaclePos, setObstaclePos] = useState(120);
@@ -192,7 +140,7 @@ const BunnyRun = () => {
       if (gridRows) {
         text = 'ABACUS_GRID';
       } else {
-        text = formatQuestionText(q.question || '');
+        text = asColumn(q.question || '');
       }
 
       let opts = [];
@@ -216,7 +164,7 @@ const BunnyRun = () => {
 
     // Fallback: generate arithmetic question locally
     const q = generateArithmeticMcq(level, 4);
-    setQuestion({ text: formatQuestionText(q.text) });
+    setQuestion({ text: asColumn(q.text) });
     setCorrectAnswer(q.answer);
     setOptions(q.options);
   };
@@ -286,6 +234,7 @@ const BunnyRun = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [gameState, jump]);
 
   const handleAnswer = (selectedAns) => {
@@ -409,6 +358,7 @@ const BunnyRun = () => {
 
     gameLoopRef.current = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(gameLoopRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [gameState, speed, handleGameOver, spawnCoins]);
 
   return (

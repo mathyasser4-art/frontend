@@ -4,7 +4,7 @@ import MobileNav from '../../components/mobileNav/MobileNav'
 import TrialBanner from '../../components/trialBanner/TrialBanner';
 import UpgradePrompt from '../../components/upgradePrompt/UpgradePrompt';
 import { Link, useNavigate } from 'react-router-dom'
-import { History, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import getAssignment from '../../api/teacher/getAssignment.api'
 import getClass from '../../api/teacher/getClass.api';
 import duplicateAssignment from '../../api/assignment/duplicateAssignment.api';
@@ -13,24 +13,22 @@ import DashboardLoading from '../../components/dashboardLoading/DashboardLoading
 import soundEffects from '../../utils/soundEffects'
 import CompetitionList from '../competition/host/CompetitionList';
 import RunningCompetitions from '../competition/host/RunningCompetitions';
-import tipStudent from '../../api/user/tipStudent.api';
 import { useTranslation } from 'react-i18next'
 import '../../reusable.css'
 import './TeacherDashboard.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
+import { readableQuestion } from '../../utils/questionText';
 
 function TeacherDashboard() {
     const { i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const navigate = useNavigate();
-    const [studentList, setStudentList] = useState([])
     const [allAsignment, setAllAsignment] = useState([])
     const [questionList, setQuestionList] = useState([])
     const [assignmentID, setAssignmentID] = useState('')
     let [pocketNumber, setPocketNumber] = useState(0)
     let [timer, setTimer] = useState('')
     let [title, setTitle] = useState('')
-    let [attempts, setAttempts] = useState('')
 
     let [classSelector, setClassSelector] = useState('')
     const [classesList, setClassesList] = useState([])
@@ -56,24 +54,6 @@ function TeacherDashboard() {
         }
     }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-    const openStudentListPopup = (assignmentID) => {
-        const findAssignment = allAsignment.filter(e => e._id === assignmentID)[0]
-        setStudentList(findAssignment.students)
-        setAssignmentID(assignmentID)
-        document.querySelector('.student-list-popup').classList.replace('d-none', 'd-flex')
-        setTimeout(() => {
-            document.querySelector('.student-list-popup').classList.remove('class-popup-hide')
-            document.querySelector('.student-list-container').classList.remove('class-top')
-        }, 50);
-    }
-
-    const closeStudentListPopup = () => {
-        document.querySelector('.student-list-popup').classList.add('class-popup-hide')
-        document.querySelector('.student-list-container').classList.add('class-top')
-        setTimeout(() => {
-            document.querySelector('.student-list-popup').classList.replace('d-flex', 'd-none')
-        }, 300);
-    }
 
     // NEW: Open re-assign popup instead of edit popup
     const openReassignPopup = (questionList, assignmentID) => {
@@ -224,23 +204,6 @@ function TeacherDashboard() {
     const userName = safeLocalStorage.getItem('pp_name') || '';
     const userRole = safeLocalStorage.getItem('auth_role') || '';
     
-    const handleTipStudent = async (studentId, studentName) => {
-        const amount = window.prompt(`How many coins do you want to gift to ${studentName}?`);
-        if (!amount || isNaN(amount) || amount <= 0) return;
-        
-        const confirmTip = window.confirm(`Are you sure you want to send ${amount} coins to ${studentName}? This will be deducted from your balance.`);
-        if (!confirmTip) return;
-
-        setLoadingOperation(true);
-        const res = await tipStudent(studentId, parseInt(amount));
-        setLoadingOperation(false);
-
-        if (res.message === 'success') {
-            window.alert(`Successfully gifted ${amount} coins to ${studentName}! Your new balance is ${res.coins} coins.`);
-        } else {
-            window.alert(`Failed to tip: ${res.message}`);
-        }
-    }
     
     const isTopsoroban = (schoolName.toLowerCase() === 'topsoroban') || 
                         (userRole === 'School' && userName.toLowerCase() === 'topsoroban');
@@ -370,48 +333,6 @@ function TeacherDashboard() {
                 <CompetitionList />
             </div>
 
-            {/*student list popup start */}
-            <div className="add-to-class-popup student-list-popup class-popup-hide d-none justify-content-center align-items-center">
-                <div className='add-to-class-container student-list-container class-top'>
-                    <div className="update-popup-head">
-                        <p>{isArabic ? 'قائمة الطلاب' : 'Students List'}</p>
-                    </div>
-                    <div className="add-to-popup-body">
-                        {studentList?.length === 0 ? <p>{isArabic ? 'لم يقم أي طالب بإكمال هذا الواجب بعد.' : 'Oops!! No student has passed this exam.'}</p> :
-                            studentList?.map(item => {
-                                return (
-                                    <div key={item.solveBy._id} className="student-item-wrapper">
-                                        <Link to={`/teacher/assignmentReport/${item.solveBy._id}/${assignmentID}`} className="student-item-link">
-                                            <div className="student-item">
-                                                <p>{item.solveBy.userName}</p>
-                                            </div>
-                                        </Link>
-                                        <Link 
-                                            to={`/teacher/student/${item.solveBy._id}/history`} 
-                                            className="student-history-icon"
-                                            title={isArabic ? "عرض سجل الواجبات الكامل" : "View Full Assignment History"}
-                                        >
-                                            <History size={20} />
-                                        </Link>
-                                        <div 
-                                            className="student-tip-icon" 
-                                            title={isArabic ? `إهداء كوينز لـ ${item.solveBy.userName}` : `Gift Coins to ${item.solveBy.userName}`}
-                                            onClick={() => handleTipStudent(item.solveBy._id, item.solveBy.userName)}
-                                            style={{ cursor: 'pointer', marginLeft: '10px', fontSize: '20px' }}
-                                        >
-                                            🪙
-                                        </div>
-                                    </div>
-                                )
-                            })}
-                    </div>
-                    <div className="update-popup-footer">
-                        <button className='button popup-btn' onClick={closeStudentListPopup}>{isArabic ? 'إغلاق' : 'Close'}</button>
-                    </div>
-                </div>
-            </div>
-            {/*student list popup end */}
-
             {/* remove Assignment popup start */}
             <div className="remove-class-popup class-popup-hide d-none justify-content-center align-items-center">
                 <div className='remove-class-container class-top'>
@@ -493,7 +414,7 @@ function TeacherDashboard() {
                                     {item?.questionPic ? <div className='d-flex question-img justify-content-center align-items-center'>
                                         <img src={item?.questionPic} alt="" />
                                     </div> : null}
-                                    <pre>{item?.question}</pre>
+                                    <pre>{readableQuestion(item?.question)}</pre>
                                     <div onClick={() => removeFromPocket(item._id)} className="remove-question">
                                         <i className="fa fa-trash" aria-hidden="true"></i>
                                     </div>
@@ -510,7 +431,6 @@ function TeacherDashboard() {
                                 <input type="number" value={timer} onChange={(e) => setTimer(e.target.value)} placeholder={isArabic ? 'وقت الواجب بالدقائق إن رغبت' : 'Assignment time in minute, if available'} />
                             </div>
                         </div>
-
 
 
                         {isTrialMode ? (

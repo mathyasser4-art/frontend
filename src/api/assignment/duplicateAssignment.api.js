@@ -8,8 +8,6 @@ const duplicateAssignment = (data, setError, assignmentID, setAllAsignment, setL
 
     setLoadingOperation(true)
     
-    console.log('Duplicating assignment:', assignmentID);
-    console.log('New assignment data:', data);
     
     fetch(`${URL}/${assignmentID}`, {
         method: 'POST',
@@ -21,7 +19,6 @@ const duplicateAssignment = (data, setError, assignmentID, setAllAsignment, setL
     })
         .then((response) => response.json())
         .then((responseJson) => {
-            console.log('Duplicate assignment response:', responseJson);
             
             if (responseJson.message === 'success') {
                 setLoadingOperation(false)

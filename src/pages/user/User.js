@@ -25,7 +25,7 @@ const HERO_AVATARS = [
 ]
 
 function User() {
-    const { t, i18n } = useTranslation()
+    const { i18n } = useTranslation()
     const [userData, setUserData] = useState()
     const [loading, setLoading] = useState(true)
     const [editUserName, setEditUserName] = useState('')

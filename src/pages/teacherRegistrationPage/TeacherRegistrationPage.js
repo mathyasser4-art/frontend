@@ -49,6 +49,7 @@ function TeacherRegistrationPage() {
     // Load direct students when page changes
     useEffect(() => {
         loadDirectStudents();
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     }, [directPageNumber]);
 
     // Load classes list when loaded

@@ -45,6 +45,7 @@ export default function ReferralLockModal() {
     useEffect(() => {
         setIsLocked(evaluateLock());
         if (storedCode) setReferralCode(storedCode);
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     }, [location.pathname, isAuth, role]);
 
     // Listen for custom trigger to open lock modal (e.g. clicked locked game card or locked navbar button)
@@ -94,6 +95,7 @@ export default function ReferralLockModal() {
         };
 
         fetchStatus();
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     }, [isAuth, role]);
 
     if (!isLocked) return null;

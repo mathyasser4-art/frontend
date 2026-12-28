@@ -21,12 +21,11 @@ const getSupervisor = (setLoading, setAllSupervisor, setSupervisorNumber) => {
                 setAllSupervisor(responseJson.allSupervisor)
                 setSupervisorNumber(responseJson.numberOfSupervisor)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

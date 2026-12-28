@@ -20,12 +20,11 @@ const getTeacherToClass = (setTeacherLoading, setAllTeacher) => {
                 setTeacherLoading(false)
                 setAllTeacher(responseJson.allTeachers)
             } else {
-                console.log(responseJson.message)
                 setTeacherLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setTeacherLoading(false)
         });
 }

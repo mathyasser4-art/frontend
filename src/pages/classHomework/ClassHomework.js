@@ -4,7 +4,7 @@ import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading';
 import getAssignmentByClass from '../../api/assignment/getAssignmentByClass.api';
-import { ArrowLeft, Clock, Calendar, CheckCircle2, HelpCircle } from 'lucide-react';
+import { ArrowLeft, Clock, CheckCircle2, HelpCircle } from 'lucide-react';
 import './ClassHomework.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 
@@ -19,10 +19,6 @@ function ClassHomework() {
         getAssignmentByClass(setLoading, setAllAssignment, setError, classID);
     }, [classID]);
 
-    const formatDate = (dateString) => {
-        if (!dateString) return 'Not set';
-        return new Date(dateString).toLocaleDateString();
-    };
 
     return (
         <>

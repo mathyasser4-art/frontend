@@ -19,12 +19,11 @@ const getSubject = (setLoading, setAllSubject) => {
                 setLoading(false)
                 setAllSubject(responseJson.allSubject)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

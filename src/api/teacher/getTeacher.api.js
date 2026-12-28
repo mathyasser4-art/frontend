@@ -21,12 +21,11 @@ const getTeacher = (setLoading, setAllTeacher, pageNumber, setTeacherNumber, set
                 setTeacherNumber(responseJson.numberOfTeacher)
                 setTotalPage(responseJson.totalPage)
             } else {
-                console.log(responseJson.message)
                 setLoading(false)
             }
         })
         .catch((error) => {
-            console.log(error.message)
+            console.error(error.message)
             setLoading(false)
         });
 }

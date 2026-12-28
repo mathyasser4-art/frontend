@@ -1,6 +1,6 @@
 {
-  "name": "abacusheroes-frontEnd",
-  "version": "0.3.0",
+  "name": "abacus-heroes-frontend",
+  "version": "1.0.0",
   "homepage": "https://abacusheroes.com/",
   "private": true,
   "dependencies": {
@@ -11,10 +11,7 @@
     "@fontsource/great-vibes": "^5.3.1",
     "@fontsource/outfit": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
-    "@react-oauth/google": "^0.12.1",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
+    "@fontsource/spicy-rice": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
     "canvas-confetti": "^1.9.4",
     "dompurify": "^3.4.15",
@@ -22,25 +19,18 @@
     "html2canvas": "^1.4.1",
     "html2pdf.js": "^0.14.0",
     "i18next": "^25.8.0",
-    "intro.js": "^8.3.2",
-    "intro.js-react": "^1.0.0",
     "jspdf": "^3.0.4",
     "katex": "^0.18.7",
     "lucide-react": "1.11.0",
-    "mathquill": "^0.10.1",
     "qrcode.react": "^4.2.0",
     "react": "^18.2.0",
-    "react-canvas-draw-annotations": "^1.2.9",
     "react-confetti": "^6.4.0",
     "react-dom": "^18.2.0",
-    "react-draggable": "^4.7.0",
     "react-i18next": "^16.5.3",
     "react-math-keyboard": "1.5.1",
-    "react-mathquill": "^1.0.3",
     "react-router-dom": "^6.21.1",
     "react-scripts": "5.0.1",
-    "react-timer-hook": "^4.0.5",
-    "web-vitals": "^2.1.4"
+    "react-timer-hook": "^4.0.5"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -53,7 +43,10 @@
     "extends": [
       "react-app",
       "react-app/jest"
-    ]
+    ],
+    "rules": {
+      "no-loop-func": "off"
+    }
   },
   "browserslist": {
     "production": [
@@ -68,6 +61,9 @@
     ]
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11"
+    "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0"
   }
 }
