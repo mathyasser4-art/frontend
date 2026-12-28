@@ -22,7 +22,6 @@ function AnswerReview({ items }) {
           const Icon = { right: Check, wrong: X, open: Minus }[state];
           return (
             // The list never changes, so the place is a safe key
-            // eslint-disable-next-line react/no-array-index-key
             <li key={index} className={`is-${state}`}>
               <span className="battle-review-mark">
                 <Icon size={18} aria-label={t(`battle.${state}`)} />

@@ -92,7 +92,7 @@ function Unit() {
       await getUnit(setLoading, setUnitData, questionTypeID, subjectID);
     };
     getAllUnit();
-  }, [questionTypeID, subjectID]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [questionTypeID, subjectID]);
 
   // Close modals on Escape key
   useEffect(() => {

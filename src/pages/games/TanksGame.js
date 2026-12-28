@@ -85,7 +85,6 @@ function ReloadCard({ problem, feedback, onAnswer }) {
               <tbody>
                 {problem.rows.map((row, index) => (
                   // Rows never move, their place is their identity
-                  // eslint-disable-next-line react/no-array-index-key
                   <tr key={index}>
                     <td className="op-cell">{row.sign}</td>
                     <td className="val-cell">{row.value}</td>

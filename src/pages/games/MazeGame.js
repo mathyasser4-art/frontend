@@ -301,8 +301,8 @@ function MazeGame() {
 
       setPlayerPos({ x: newX, y: newY });
       if (isSoundEnabled) soundEffects.playClick();
-      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
     [gameState, playerPos, grid, isSoundEnabled, level, difficulty],
   );
 

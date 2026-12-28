@@ -40,7 +40,7 @@
     "start": "react-scripts start",
     "build": "CI=false react-scripts build",
     "test": "react-scripts test",
-    "lint": "eslint src --max-warnings 0 && prettier --check .",
+    "lint": "eslint src --max-warnings 0 --report-unused-disable-directives && prettier --check .",
     "format": "prettier --write ."
   },
   "eslintConfig": {

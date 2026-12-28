@@ -19,7 +19,6 @@ function QuestionView({ question }) {
           <tbody>
             {rows.map((row, index) => (
               // Rows never move, their place is their identity
-              // eslint-disable-next-line react/no-array-index-key
               <tr key={index}>
                 <td className="battle-sum-sign">{row.sign}</td>
                 <td className="battle-sum-value">{row.value}</td>

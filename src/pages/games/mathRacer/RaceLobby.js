@@ -86,7 +86,6 @@ function RaceLobby({
               <div className="code-digits-display">
                 {code.split('').map((digit, index) => (
                   // Digits have no identity but their place
-                  // eslint-disable-next-line react/no-array-index-key
                   <span key={index} className="digit-box">
                     {digit}
                   </span>

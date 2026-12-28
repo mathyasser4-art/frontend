@@ -120,7 +120,7 @@ function System() {
       await getSystem(setLoading, setSystemData, questionTypeID);
     };
     getAllSystem();
-  }, [questionTypeID]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [questionTypeID]);
 
   // Close modals on Escape key
   useEffect(() => {
