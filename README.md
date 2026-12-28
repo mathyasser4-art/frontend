@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Abacus Heroes – website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The website of [abacusheroes.com](https://abacusheroes.com): abacus worksheets, homework, an
+adventure map, games, live classes and live competitions, in English and Arabic.
 
-## Available Scripts
+React 18 (Create React App) and React Router. The API is in its own repository,
+[`backend`](https://github.com/mathyasser4-art/backend).
 
-In the project directory, you can run:
+## Run it on your computer
 
-### `npm start`
+You need Node.js 20 or newer.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```bash
+npm install
+cp .env.example .env.local    # uses the backend on this computer
+npm start                     # opens http://localhost:3000
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Start the backend first; its readme explains how, and how to fill it with demo accounts. Without
+`.env.local` the website uses the real backend with real accounts.
 
-### `npm test`
+| Command          | What it does                              |
+| ---------------- | ----------------------------------------- |
+| `npm start`      | Website with automatic reload             |
+| `npm test`       | Tests                                     |
+| `npm run lint`   | Checks the code with ESLint and Prettier  |
+| `npm run format` | Formats the code                          |
+| `npm run build`  | Builds the website into `build/`          |
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Where to find what
 
-### `npm run build`
+```
+public/                     pictures, sounds, icons, page frame
+src/App.js                  every address of the website and who may open it
+src/pages/<name>/           one folder for each page
+src/pages/competition/      live competitions, see below
+src/pages/games/            games
+src/components/             parts that several pages use
+src/realtime/               live connection to the backend
+src/api/                    calls to the backend
+src/locales/                all texts, English and Arabic
+src/styles/, src/utils/     styles and helpers that several pages use
+src/config/                 address of the backend and switches
+android/                    the Android app around the website (Capacitor)
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Pages are loaded when they are opened. So every page imports the styles it uses itself; a style
+that comes only with another page is missing after a refresh.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Live competitions
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Folder in `src/pages/competition` | Content                                                          |
+| --------------------------------- | ---------------------------------------------------------------- |
+| `create/`                         | The steps to create a competition                                |
+| `host/`                           | Teacher: lobby, live table, results, reports, list of all battles |
+| `student/`                        | Student: waiting, playing, results, review, history              |
+| `events/`                         | Announcements of a school with their lists of students           |
+| `shared/`                         | Countdown, podium, questions, certificates, common looks         |
 
-### `npm run eject`
+- News arrive over one live connection (`src/realtime/liveClient.js`). When a network blocks it, the
+  pages ask the backend every few seconds instead.
+- Answers are kept in the browser until the backend has them (`student/answerSheet.js`), so a lost
+  connection or a refresh loses nothing.
+- Countdowns follow the clock of the server (`src/utils/serverClock.js`), not that of the device.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Texts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Every text is in `src/locales/en/translation.json` and `src/locales/ar/translation.json`. The layout
+stays left to right in Arabic too; names and titles that people typed get `dir="auto"`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Android app
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm run build
+npx cap sync android          # copies the website into the app
+npx cap open android          # opens Android Studio
+```
 
-## Learn More
+## Going live
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Vercel builds the branch `master`. Release the backend first when a change needs both. GitHub runs
+lint, tests and build on every push.
