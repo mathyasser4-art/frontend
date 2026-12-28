@@ -33,15 +33,42 @@
   animation: beadBounce 1.2s ease-in-out infinite;
 }
 
-.bead-purple { background-color: #a855f7; animation-delay: 0s; box-shadow: 0 0 10px rgba(168, 85, 247, 0.45); }
-.bead-blue   { background-color: #3b82f6; animation-delay: 0.15s; box-shadow: 0 0 10px rgba(59, 130, 246, 0.45); }
-.bead-green  { background-color: #10b981; animation-delay: 0.3s; box-shadow: 0 0 10px rgba(16, 185, 129, 0.45); }
-.bead-pink   { background-color: #ec4899; animation-delay: 0.45s; box-shadow: 0 0 10px rgba(236, 72, 153, 0.45); }
-.bead-yellow { background-color: #f59e0b; animation-delay: 0.6s; box-shadow: 0 0 10px rgba(245, 158, 11, 0.45); }
+.bead-purple {
+  background-color: #a855f7;
+  animation-delay: 0s;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.45);
+}
+.bead-blue {
+  background-color: #3b82f6;
+  animation-delay: 0.15s;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.45);
+}
+.bead-green {
+  background-color: #10b981;
+  animation-delay: 0.3s;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+.bead-pink {
+  background-color: #ec4899;
+  animation-delay: 0.45s;
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.45);
+}
+.bead-yellow {
+  background-color: #f59e0b;
+  animation-delay: 0.6s;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
+}
 
 @keyframes beadBounce {
-  0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.6; }
-  50% { transform: translateY(-14px) scale(1.2); opacity: 1; }
+  0%,
+  100% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-14px) scale(1.2);
+    opacity: 1;
+  }
 }
 
 /* Loading Text */

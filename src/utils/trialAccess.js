@@ -1,4 +1,3 @@
-
 /**
  * Checks if the current user has full unlocked platform access:
  * - is authenticated via token

@@ -4,7 +4,9 @@ import { ArrowLeft, Trophy, RotateCcw, Flag, Sparkles } from 'lucide-react';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import FullscreenButton from '../../components/fullscreenButton/FullscreenButton';
-import WorksheetChoice, { useGameWorksheet } from '../../components/worksheetPicker/WorksheetChoice';
+import WorksheetChoice, {
+  useGameWorksheet,
+} from '../../components/worksheetPicker/WorksheetChoice';
 import soundEffects from '../../utils/soundEffects';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
@@ -24,11 +26,11 @@ const HOLES = [
       { x1: 750, y1: 450, x2: 50, y2: 450 },
       { x1: 50, y1: 450, x2: 50, y2: 150 },
       // Fun middle obstacle bumper
-      { x1: 400, y1: 220, x2: 400, y2: 380, isBumper: true }
+      { x1: 400, y1: 220, x2: 400, y2: 380, isBumper: true },
     ],
     sandTraps: [],
     waterHazards: [],
-    windmill: null
+    windmill: null,
   },
   {
     name: 'Hole 2: Sand Trap Alley',
@@ -42,13 +44,11 @@ const HOLES = [
       { x1: 50, y1: 520, x2: 50, y2: 80 },
       // L-shape wall
       { x1: 380, y1: 80, x2: 380, y2: 360 },
-      { x1: 380, y1: 360, x2: 550, y2: 360 }
+      { x1: 380, y1: 360, x2: 550, y2: 360 },
     ],
-    sandTraps: [
-      { x: 420, y: 120, width: 140, height: 160 }
-    ],
+    sandTraps: [{ x: 420, y: 120, width: 140, height: 160 }],
     waterHazards: [],
-    windmill: null
+    windmill: null,
   },
   {
     name: 'Hole 3: Windmill Wonder',
@@ -61,13 +61,11 @@ const HOLES = [
       { x1: 740, y1: 480, x2: 60, y2: 480 },
       { x1: 60, y1: 480, x2: 60, y2: 120 },
       { x1: 400, y1: 120, x2: 400, y2: 240 },
-      { x1: 400, y1: 360, x2: 400, y2: 480 }
+      { x1: 400, y1: 360, x2: 400, y2: 480 },
     ],
-    sandTraps: [
-      { x: 220, y: 220, width: 100, height: 160 }
-    ],
+    sandTraps: [{ x: 220, y: 220, width: 100, height: 160 }],
     waterHazards: [],
-    windmill: { x: 400, y: 300, radius: 55, angle: 0, speed: 0.03 }
+    windmill: { x: 400, y: 300, radius: 55, angle: 0, speed: 0.03 },
   },
   {
     name: 'Hole 4: Island Green',
@@ -78,13 +76,11 @@ const HOLES = [
       { x1: 50, y1: 100, x2: 750, y2: 100 },
       { x1: 750, y1: 100, x2: 750, y2: 500 },
       { x1: 750, y1: 500, x2: 50, y2: 500 },
-      { x1: 50, y1: 500, x2: 50, y2: 100 }
+      { x1: 50, y1: 500, x2: 50, y2: 100 },
     ],
     sandTraps: [],
-    waterHazards: [
-      { x: 280, y: 100, width: 160, height: 400 }
-    ],
-    windmill: null
+    waterHazards: [{ x: 280, y: 100, width: 160, height: 400 }],
+    windmill: null,
   },
   {
     name: 'Hole 5: Championship Labyrinth',
@@ -98,16 +94,12 @@ const HOLES = [
       { x1: 50, y1: 540, x2: 50, y2: 60 },
       // Zig-zag walls
       { x1: 260, y1: 60, x2: 260, y2: 380 },
-      { x1: 500, y1: 220, x2: 500, y2: 540 }
+      { x1: 500, y1: 220, x2: 500, y2: 540 },
     ],
-    sandTraps: [
-      { x: 300, y: 400, width: 150, height: 100 }
-    ],
-    waterHazards: [
-      { x: 300, y: 100, width: 150, height: 120 }
-    ],
-    windmill: { x: 600, y: 260, radius: 45, angle: 0, speed: 0.04 }
-  }
+    sandTraps: [{ x: 300, y: 400, width: 150, height: 100 }],
+    waterHazards: [{ x: 300, y: 100, width: 150, height: 120 }],
+    windmill: { x: 600, y: 260, radius: 45, angle: 0, speed: 0.04 },
+  },
 ];
 
 const MinigolfGame = () => {
@@ -130,7 +122,7 @@ const MinigolfGame = () => {
     vy: 0,
     radius: 9,
     isMoving: false,
-    lastStrokePos: { x: HOLES[0].ballStart.x, y: HOLES[0].ballStart.y }
+    lastStrokePos: { x: HOLES[0].ballStart.x, y: HOLES[0].ballStart.y },
   });
 
   const isAimingRef = useRef(false);
@@ -154,7 +146,7 @@ const MinigolfGame = () => {
   const fetchQuestion = useCallback(() => {
     if (customQuestions && customQuestions.length > 0) {
       const q = customQuestions[currentQuestionIndex % customQuestions.length];
-      setCurrentQuestionIndex(prev => prev + 1);
+      setCurrentQuestionIndex((prev) => prev + 1);
 
       let opts = [];
       if (q.wrongAnswer && Array.isArray(q.wrongAnswer)) {
@@ -168,7 +160,7 @@ const MinigolfGame = () => {
       if (correct !== undefined && !opts.includes(correct)) {
         opts.push(correct);
       }
-      
+
       const shuffledOptions = [...opts].sort(() => Math.random() - 0.5);
       const grid = parseGridRows(q.question);
 
@@ -177,14 +169,14 @@ const MinigolfGame = () => {
         gridRows: grid,
         answer: String(correct),
         options: shuffledOptions.map(String),
-        questionPic: q.questionPic
+        questionPic: q.questionPic,
       });
     } else {
       const q = generateArithmeticMcq('1', 4);
       setQuestion({
         text: asColumn(q.text),
         answer: String(q.answer),
-        options: q.options.map(String)
+        options: q.options.map(String),
       });
     }
   }, [customQuestions, currentQuestionIndex]);
@@ -208,7 +200,7 @@ const MinigolfGame = () => {
       vy: 0,
       radius: 9,
       isMoving: false,
-      lastStrokePos: { x: hole.ballStart.x, y: hole.ballStart.y }
+      lastStrokePos: { x: hole.ballStart.x, y: hole.ballStart.y },
     };
     setStrokes(0);
   };
@@ -233,8 +225,10 @@ const MinigolfGame = () => {
         // Check Sand Trap overlap
         for (const sand of hole.sandTraps) {
           if (
-            ball.x >= sand.x && ball.x <= sand.x + sand.width &&
-            ball.y >= sand.y && ball.y <= sand.y + sand.height
+            ball.x >= sand.x &&
+            ball.x <= sand.x + sand.width &&
+            ball.y >= sand.y &&
+            ball.y <= sand.y + sand.height
           ) {
             friction = 0.88;
           }
@@ -256,7 +250,14 @@ const MinigolfGame = () => {
         // Wall collisions
         for (const wall of hole.walls) {
           // Line segment collision detection
-          const distToWall = pointToSegmentDistance(ball.x, ball.y, wall.x1, wall.y1, wall.x2, wall.y2);
+          const distToWall = pointToSegmentDistance(
+            ball.x,
+            ball.y,
+            wall.x1,
+            wall.y1,
+            wall.x2,
+            wall.y2,
+          );
           if (distToWall <= ball.radius) {
             // Reflect velocity vector
             const dx = wall.x2 - wall.x1;
@@ -274,7 +275,9 @@ const MinigolfGame = () => {
             ball.x += nx * (ball.radius - distToWall + 2);
             ball.y += ny * (ball.radius - distToWall + 2);
 
-            try { soundEffects.playClick(); } catch (e) {}
+            try {
+              soundEffects.playClick();
+            } catch (e) {}
           }
         }
 
@@ -291,7 +294,9 @@ const MinigolfGame = () => {
             if (dist <= ball.radius + 4) {
               ball.vx = -ball.vx * 1.1 + Math.cos(angle) * 3;
               ball.vy = -ball.vy * 1.1 + Math.sin(angle) * 3;
-              try { soundEffects.playClick(); } catch (e) {}
+              try {
+                soundEffects.playClick();
+              } catch (e) {}
             }
           }
         }
@@ -299,8 +304,10 @@ const MinigolfGame = () => {
         // Water Hazard Check
         for (const water of hole.waterHazards) {
           if (
-            ball.x >= water.x && ball.x <= water.x + water.width &&
-            ball.y >= water.y && ball.y <= water.y + water.height
+            ball.x >= water.x &&
+            ball.x <= water.x + water.width &&
+            ball.y >= water.y &&
+            ball.y <= water.y + water.height
           ) {
             // Splash! Reset to last stroke
             ball.x = ball.lastStrokePos.x;
@@ -308,7 +315,9 @@ const MinigolfGame = () => {
             ball.vx = 0;
             ball.vy = 0;
             ball.isMoving = false;
-            try { soundEffects.playWrong(); } catch (e) {}
+            try {
+              soundEffects.playWrong();
+            } catch (e) {}
           }
         }
 
@@ -364,7 +373,12 @@ const MinigolfGame = () => {
 
       // 3. Water Hazards
       for (const water of hole.waterHazards) {
-        const waterGrad = ctx.createLinearGradient(water.x, water.y, water.x + water.width, water.y + water.height);
+        const waterGrad = ctx.createLinearGradient(
+          water.x,
+          water.y,
+          water.x + water.width,
+          water.y + water.height,
+        );
         waterGrad.addColorStop(0, '#38bdf8');
         waterGrad.addColorStop(1, '#0284c7');
         ctx.fillStyle = waterGrad;
@@ -474,13 +488,17 @@ const MinigolfGame = () => {
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(ball.x, ball.y);
-        ctx.lineTo(ball.x + Math.cos(aimAngle) * (pullDist * 2.2), ball.y + Math.sin(aimAngle) * (pullDist * 2.2));
+        ctx.lineTo(
+          ball.x + Math.cos(aimAngle) * (pullDist * 2.2),
+          ball.y + Math.sin(aimAngle) * (pullDist * 2.2),
+        );
         ctx.stroke();
         ctx.setLineDash([]);
 
         // Power arc around ball
         const powerPercent = pullDist / 140;
-        ctx.strokeStyle = powerPercent > 0.75 ? '#ef4444' : powerPercent > 0.45 ? '#f59e0b' : '#38bdf8';
+        ctx.strokeStyle =
+          powerPercent > 0.75 ? '#ef4444' : powerPercent > 0.45 ? '#f59e0b' : '#38bdf8';
         ctx.lineWidth = 5;
         ctx.beginPath();
         ctx.arc(ball.x, ball.y, 22, 0, Math.PI * 2 * powerPercent);
@@ -495,7 +513,14 @@ const MinigolfGame = () => {
       ctx.fill();
 
       // Ball Gradient
-      const ballGrad = ctx.createRadialGradient(ball.x - 3, ball.y - 3, 2, ball.x, ball.y, ball.radius);
+      const ballGrad = ctx.createRadialGradient(
+        ball.x - 3,
+        ball.y - 3,
+        2,
+        ball.x,
+        ball.y,
+        ball.radius,
+      );
       ballGrad.addColorStop(0, '#ffffff');
       ballGrad.addColorStop(0.7, '#f1f5f9');
       ballGrad.addColorStop(1, '#94a3b8');
@@ -552,7 +577,7 @@ const MinigolfGame = () => {
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     return {
       x: (clientX - rect.left) * scaleX,
-      y: (clientY - rect.top) * scaleY
+      y: (clientY - rect.top) * scaleY,
     };
   };
 
@@ -590,8 +615,8 @@ const MinigolfGame = () => {
       ballRef.current.vy = Math.sin(angle) * power;
       ballRef.current.isMoving = true;
 
-      setStrokes(prev => prev + 1);
-      setTotalStrokes(prev => prev + 1);
+      setStrokes((prev) => prev + 1);
+      setTotalStrokes((prev) => prev + 1);
       soundEffects.playClick();
     }
   };
@@ -647,10 +672,7 @@ const MinigolfGame = () => {
 
             <WorksheetChoice worksheet={worksheet} onChange={chooseWorksheet} color="#10b981" />
 
-            <button 
-              className="golf-play-btn"
-              onClick={startGolfGame}
-            >
+            <button className="golf-play-btn" onClick={startGolfGame}>
               ⛳ TEE OFF NOW
             </button>
           </div>
@@ -661,14 +683,20 @@ const MinigolfGame = () => {
             <div className="golf-top-hud">
               <div className="hud-pill">
                 <Flag size={18} color="#10b981" />
-                <span>{HOLES[currentHoleIdx].name} (Par {HOLES[currentHoleIdx].par})</span>
+                <span>
+                  {HOLES[currentHoleIdx].name} (Par {HOLES[currentHoleIdx].par})
+                </span>
               </div>
               <div className="hud-pill">
-                <span>Strokes: <strong>{strokes}</strong></span>
+                <span>
+                  Strokes: <strong>{strokes}</strong>
+                </span>
               </div>
               <div className="hud-pill">
                 <Trophy size={18} color="#f59e0b" />
-                <span>Total: <strong>{totalStrokes}</strong></span>
+                <span>
+                  Total: <strong>{totalStrokes}</strong>
+                </span>
               </div>
               {powerBoostActive && (
                 <div className="hud-pill boost-pill">
@@ -701,15 +729,21 @@ const MinigolfGame = () => {
             {/* Side-by-Side Question Modal */}
             {gameState === 'math_challenge' && question && (
               <div className="golf-math-overlay">
-                <div className="golf-math-card" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>
+                <div
+                  className="golf-math-card"
+                  dir="ltr"
+                  style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                >
                   <div className="golf-question-section">
-                    <div className="golf-math-badge">
-                      🏆 HOLE IN! SOLVE TO ADVANCE
-                    </div>
+                    <div className="golf-math-badge">🏆 HOLE IN! SOLVE TO ADVANCE</div>
 
                     {question.text === 'ABACUS_GRID' && question.gridRows ? (
                       <div className="racer-abacus-grid-view">
-                        <table className="racer-abacus-display-table" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>
+                        <table
+                          className="racer-abacus-display-table"
+                          dir="ltr"
+                          style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                        >
                           <tbody>
                             {question.gridRows.map((row, i) => (
                               <tr key={i}>
@@ -721,22 +755,30 @@ const MinigolfGame = () => {
                         </table>
                       </div>
                     ) : (
-                      <div className="golf-math-text" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}>
+                      <div
+                        className="golf-math-text"
+                        dir="ltr"
+                        style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}
+                      >
                         {question.text}
                       </div>
                     )}
 
                     {question.questionPic && (
-                      <img src={question.questionPic} alt="Question Diagram" className="golf-question-img" />
+                      <img
+                        src={question.questionPic}
+                        alt="Question Diagram"
+                        className="golf-question-img"
+                      />
                     )}
                   </div>
 
                   <div className="golf-answer-section">
                     <div className="golf-options-grid">
                       {question.options?.map((opt, i) => (
-                        <button 
-                          key={i} 
-                          className="golf-option-btn" 
+                        <button
+                          key={i}
+                          className="golf-option-btn"
                           onClick={() => handleAnswer(opt)}
                         >
                           {opt}
@@ -747,7 +789,9 @@ const MinigolfGame = () => {
 
                   {feedback && (
                     <div className={`golf-feedback-banner ${feedback}`}>
-                      {feedback === 'correct' ? '🎉 Great Shot! Moving to Next Hole!' : '❌ Incorrect! Try Again!'}
+                      {feedback === 'correct'
+                        ? '🎉 Great Shot! Moving to Next Hole!'
+                        : '❌ Incorrect! Try Again!'}
                     </div>
                   )}
                 </div>
@@ -760,7 +804,10 @@ const MinigolfGame = () => {
           <div className="minigolf-menu">
             <Trophy size={80} color="#fbbf24" style={{ margin: '0 auto 1.5rem' }} />
             <h1>🏆 TOURNAMENT CHAMPION!</h1>
-            <p>You completed all 5 holes with a total score of <strong>{totalStrokes}</strong> strokes!</p>
+            <p>
+              You completed all 5 holes with a total score of <strong>{totalStrokes}</strong>{' '}
+              strokes!
+            </p>
             <button className="golf-play-btn" onClick={startGolfGame}>
               <RotateCcw size={20} /> PLAY AGAIN
             </button>

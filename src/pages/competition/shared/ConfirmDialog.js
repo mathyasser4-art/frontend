@@ -14,7 +14,12 @@ function ConfirmDialog({ title, children, confirmLabel, isDanger = false, onConf
         <h2>{title}</h2>
         {children && <div className="battle-dialog-text">{children}</div>}
         <div className="battle-dialog-buttons">
-          <button type="button" className="battle-button is-quiet" ref={cancelButton} onClick={onCancel}>
+          <button
+            type="button"
+            className="battle-button is-quiet"
+            ref={cancelButton}
+            onClick={onCancel}
+          >
             {t('battle.cancel')}
           </button>
           <button

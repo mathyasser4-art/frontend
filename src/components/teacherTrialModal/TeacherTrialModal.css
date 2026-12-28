@@ -75,7 +75,7 @@
 .trial-modal-header h2 {
   font-size: 28px;
   font-weight: 800;
-  color: #FF6B6B;
+  color: #ff6b6b;
   margin: 0 0 0.5rem 0;
   font-family: 'Comic Sans MS', cursive, sans-serif;
 }
@@ -112,7 +112,7 @@
 .trial-feature-icon {
   width: 24px;
   height: 24px;
-  background: #4ECDC4;
+  background: #4ecdc4;
   color: white;
   border-radius: 50%;
   display: flex;
@@ -154,7 +154,7 @@
 }
 
 .trial-input:focus {
-  border-color: #FF6B6B;
+  border-color: #ff6b6b;
   box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
 }
 
@@ -163,7 +163,7 @@
   font-size: 18px;
   font-weight: 700;
   color: white;
-  background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
   border: none;
   border-radius: 12px;
   cursor: pointer;

@@ -56,14 +56,14 @@ export const safeLocalStorage = {
 
   clear: () => {
     try {
-      Object.keys(memoryStorage).forEach(k => delete memoryStorage[k]);
+      Object.keys(memoryStorage).forEach((k) => delete memoryStorage[k]);
       if (hasLocalStorage) {
         localStorage.clear();
       }
     } catch (e) {
       console.warn(`safeLocalStorage.clear failed:`, e);
     }
-  }
+  },
 };
 
 export const safeSessionStorage = {
@@ -99,7 +99,7 @@ export const safeSessionStorage = {
     } catch (e) {
       console.warn(`safeSessionStorage.removeItem failed:`, e);
     }
-  }
+  },
 };
 
 export const clearUserSession = () => {
@@ -116,9 +116,9 @@ export const clearUserSession = () => {
     'teacher_last_competitions_view',
     'isTrialMode',
     'teacher_trial',
-    'cartona'
+    'cartona',
   ];
-  sessionKeys.forEach(k => safeLocalStorage.removeItem(k));
+  sessionKeys.forEach((k) => safeLocalStorage.removeItem(k));
 };
 
 export default safeLocalStorage;

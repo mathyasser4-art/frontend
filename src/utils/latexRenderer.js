@@ -2,30 +2,114 @@ import katex from 'katex';
 import DOMPurify from 'dompurify';
 
 const DEFAULT_ALLOWED_TAGS = [
-  'p', 'b', 'strong', 'i', 'em', 'u', 'br', 'ul', 'ol', 'li',
-  'span', 'div', 'img', 'h1', 'h2', 'h3', 'blockquote', 'pre', 'code',
-  'table', 'thead', 'tbody', 'tr', 'th', 'td',
-  'svg', 'path', 'g', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon',
-  'use', 'defs', 'symbol', 'text', 'tspan',
-  'math', 'semantics', 'mrow', 'mn', 'msup', 'msub', 'msubsup', 'mi', 'mo',
-  'annotation', 'annotation-xml', 'mspace', 'mtable', 'mtr', 'mtd', 'mfrac',
-  'msqrt', 'mroot', 'style'
+  'p',
+  'b',
+  'strong',
+  'i',
+  'em',
+  'u',
+  'br',
+  'ul',
+  'ol',
+  'li',
+  'span',
+  'div',
+  'img',
+  'h1',
+  'h2',
+  'h3',
+  'blockquote',
+  'pre',
+  'code',
+  'table',
+  'thead',
+  'tbody',
+  'tr',
+  'th',
+  'td',
+  'svg',
+  'path',
+  'g',
+  'rect',
+  'circle',
+  'ellipse',
+  'line',
+  'polyline',
+  'polygon',
+  'use',
+  'defs',
+  'symbol',
+  'text',
+  'tspan',
+  'math',
+  'semantics',
+  'mrow',
+  'mn',
+  'msup',
+  'msub',
+  'msubsup',
+  'mi',
+  'mo',
+  'annotation',
+  'annotation-xml',
+  'mspace',
+  'mtable',
+  'mtr',
+  'mtd',
+  'mfrac',
+  'msqrt',
+  'mroot',
+  'style',
 ];
 
 const DEFAULT_ALLOWED_ATTR = [
-  'src', 'alt', 'style', 'class', 'width', 'height',
-  'dir', 'lang', 'href', 'target', 'colspan', 'rowspan',
-  'd', 'fill', 'stroke', 'stroke-width', 'viewBox', 'xmlns',
-  'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry',
-  'transform', 'points', 'preserveAspectRatio', 'font-size', 'text-anchor',
-  'aria-hidden', 'aria-label', 'role', 'contenteditable', 'data-value', 'encoding'
+  'src',
+  'alt',
+  'style',
+  'class',
+  'width',
+  'height',
+  'dir',
+  'lang',
+  'href',
+  'target',
+  'colspan',
+  'rowspan',
+  'd',
+  'fill',
+  'stroke',
+  'stroke-width',
+  'viewBox',
+  'xmlns',
+  'x',
+  'y',
+  'x1',
+  'y1',
+  'x2',
+  'y2',
+  'cx',
+  'cy',
+  'r',
+  'rx',
+  'ry',
+  'transform',
+  'points',
+  'preserveAspectRatio',
+  'font-size',
+  'text-anchor',
+  'aria-hidden',
+  'aria-label',
+  'role',
+  'contenteditable',
+  'data-value',
+  'encoding',
 ];
 
 const MATH_PATTERNS = [
   { regex: /\$\$([\s\S]+?)\$\$/g, displayMode: true },
   { regex: /\\\[([\s\S]+?)\\\]/g, displayMode: true },
   { regex: /\\\(([\s\S]+?)\\\)/g, displayMode: false },
-  { regex: /\$([^$\n]+?)\$/g, displayMode: false }
+  { regex: /\$([^$\n]+?)\$/g, displayMode: false },
 ];
 
 /**
@@ -61,7 +145,7 @@ function renderKatex(formula, displayMode = false) {
       displayMode,
       output: 'html',
       strict: 'ignore',
-      trust: true
+      trust: true,
     });
   } catch {
     return formula;
@@ -82,7 +166,14 @@ function processHashBlock(content) {
   }
 
   // 2. Skip if it contains CSS syntax
-  if (/[;:]/.test(trimmed) && (trimmed.includes('color') || trimmed.includes('style') || trimmed.includes('background') || trimmed.includes('margin') || trimmed.includes('padding'))) {
+  if (
+    /[;:]/.test(trimmed) &&
+    (trimmed.includes('color') ||
+      trimmed.includes('style') ||
+      trimmed.includes('background') ||
+      trimmed.includes('margin') ||
+      trimmed.includes('padding'))
+  ) {
     return `#${trimmed}#`;
   }
 
@@ -109,14 +200,17 @@ function renderEmbeddedMath(text) {
   result = renderMath(result);
 
   // 2. Render expressions with carets (e.g. 13x^2 - 91 or x^2 or 13(x^2 - 7))
-  result = result.replace(/(\b[a-zA-Z0-9()\s+\-*/=]+?\^[0-9a-zA-Z(){}]+[a-zA-Z0-9()\s+\-*/=]*)/g, (match) => {
-    if (match.includes('<') || match.includes('>')) return match;
-    const katexOut = renderKatex(match.trim(), false);
-    if (katexOut && katexOut.includes('class="katex"')) {
-      return katexOut;
-    }
-    return match;
-  });
+  result = result.replace(
+    /(\b[a-zA-Z0-9()\s+\-*/=]+?\^[0-9a-zA-Z(){}]+[a-zA-Z0-9()\s+\-*/=]*)/g,
+    (match) => {
+      if (match.includes('<') || match.includes('>')) return match;
+      const katexOut = renderKatex(match.trim(), false);
+      if (katexOut && katexOut.includes('class="katex"')) {
+        return katexOut;
+      }
+      return match;
+    },
+  );
 
   return result;
 }
@@ -127,9 +221,12 @@ function replaceHashMath(text) {
   let html = String(text);
 
   // 1. Process #latex#...#latex# or &#35;latex&#35;...&#35;latex&#35;
-  html = html.replace(/(?:#latex#|&#35;latex&#35;)([\s\S]+?)(?:#latex#|&#35;latex&#35;)/gi, (_, content) => {
-    return processHashBlock(content);
-  });
+  html = html.replace(
+    /(?:#latex#|&#35;latex&#35;)([\s\S]+?)(?:#latex#|&#35;latex&#35;)/gi,
+    (_, content) => {
+      return processHashBlock(content);
+    },
+  );
 
   // 2. Process #content# or &#35;content&#35;
   html = html.replace(/(?:#|&#35;)([^#\n\r<>]+?)(?:#|&#35;)/g, (_, content) => {
@@ -145,7 +242,7 @@ function renderQuillFormulas(html) {
   const container = document.createElement('div');
   container.innerHTML = html;
 
-  container.querySelectorAll('span.ql-formula').forEach(span => {
+  container.querySelectorAll('span.ql-formula').forEach((span) => {
     const formula = span.getAttribute('data-value');
     if (!formula) return;
 
@@ -159,9 +256,11 @@ function renderQuillFormulas(html) {
 }
 
 function renderMath(text) {
-  return MATH_PATTERNS.reduce((html, { regex, displayMode }) =>
-    html.replace(regex, (_, formula) => renderKatex(formula, displayMode)),
-  text);
+  return MATH_PATTERNS.reduce(
+    (html, { regex, displayMode }) =>
+      html.replace(regex, (_, formula) => renderKatex(formula, displayMode)),
+    text,
+  );
 }
 
 export function renderLatexInHtml(rawHtml) {
@@ -174,7 +273,10 @@ export function renderLatexInHtml(rawHtml) {
   htmlStr = htmlStr.replace(/\\n/g, '\n');
 
   // Format run-together SAT explanation choices (e.g. "6.Choice A", "errors.Choice D")
-  htmlStr = htmlStr.replace(/([.!?])\s*(Choice\s+[A-D]\s+is\s+(?:in)?correct)/gi, '$1<br/><br/><strong>$2</strong>');
+  htmlStr = htmlStr.replace(
+    /([.!?])\s*(Choice\s+[A-D]\s+is\s+(?:in)?correct)/gi,
+    '$1<br/><br/><strong>$2</strong>',
+  );
   htmlStr = htmlStr.replace(/([.!?])\s*(Choice\s+[A-D]\b)/gi, '$1<br/><br/><strong>$2</strong>');
 
   // Convert standalone newlines to <br/> so line breaks are preserved
@@ -195,7 +297,7 @@ export function renderLatexInHtml(rawHtml) {
     ALLOWED_TAGS: DEFAULT_ALLOWED_TAGS,
     ALLOWED_ATTR: DEFAULT_ALLOWED_ATTR,
     ALLOW_DATA_ATTR: true,
-    FORCE_BODY: false
+    FORCE_BODY: false,
   });
 
   // Step 4: Render any remaining math ($...$, $$...$$, carets ^)

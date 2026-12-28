@@ -10,18 +10,21 @@ import './SudokuGame.css';
 // Simple Sudoku Generator (Partial logic for brevity, fully functional for game)
 const generateSudoku = (difficulty) => {
   // 9x9 board
-  const board = Array(9).fill(null).map(() => Array(9).fill(0));
-  
+  const board = Array(9)
+    .fill(null)
+    .map(() => Array(9).fill(0));
+
   // Fill diagonal 3x3 boxes (independent)
   for (let i = 0; i < 9; i += 3) {
     fillBox(board, i, i);
   }
-  
+
   solveSudoku(board);
-  const solution = board.map(row => [...row]);
-  
+  const solution = board.map((row) => [...row]);
+
   // Remove numbers based on difficulty
-  const cellsToRemove = difficulty === '0' ? 30 : difficulty === '1' ? 45 : difficulty === '2' ? 55 : 64;
+  const cellsToRemove =
+    difficulty === '0' ? 30 : difficulty === '1' ? 45 : difficulty === '2' ? 55 : 64;
   let removed = 0;
   while (removed < cellsToRemove) {
     const r = Math.floor(Math.random() * 9);
@@ -31,7 +34,7 @@ const generateSudoku = (difficulty) => {
       removed++;
     }
   }
-  
+
   return { puzzle: board, solution };
 };
 
@@ -102,8 +105,8 @@ const SudokuGame = () => {
   const startGame = (level) => {
     soundEffects.playClick();
     const { puzzle, solution: sol } = generateSudoku(level);
-    setGrid(puzzle.map(row => [...row]));
-    setInitialGrid(puzzle.map(row => [...row]));
+    setGrid(puzzle.map((row) => [...row]));
+    setInitialGrid(puzzle.map((row) => [...row]));
     setSolution(sol);
     setDifficulty(level);
     setMistakes(0);
@@ -126,17 +129,17 @@ const SudokuGame = () => {
       newGrid[r][c] = num;
       setGrid(newGrid);
       soundEffects.playCorrect();
-      
+
       // Check win
       if (newGrid.every((row, ri) => row.every((cell, ci) => cell === solution[ri][ci]))) {
         setGameState('won');
         soundEffects.playWinSound();
       }
     } else {
-      setMistakes(m => {
+      setMistakes((m) => {
         const next = m + 1;
         if (next >= MAX_MISTAKES) {
-           // Maybe game over? User didn't specify, I'll just keep it but show warning
+          // Maybe game over? User didn't specify, I'll just keep it but show warning
         }
         return next;
       });
@@ -156,7 +159,10 @@ const SudokuGame = () => {
             <span>Games</span>
           </button>
           <div className="mistakes-counter">
-            Mistakes: <span className={mistakes >= MAX_MISTAKES ? 'text-red' : ''}>{mistakes}/{MAX_MISTAKES}</span>
+            Mistakes:{' '}
+            <span className={mistakes >= MAX_MISTAKES ? 'text-red' : ''}>
+              {mistakes}/{MAX_MISTAKES}
+            </span>
           </div>
         </div>
 
@@ -166,10 +172,18 @@ const SudokuGame = () => {
             <h1>Sudoku Master</h1>
             <p>Challenge your logic and sharpen your focus!</p>
             <div className="diff-grid">
-              <button className="diff-card easy" onClick={() => startGame('0')}>Easy</button>
-              <button className="diff-card medium" onClick={() => startGame('1')}>Medium</button>
-              <button className="diff-card hard" onClick={() => startGame('2')}>Hard</button>
-              <button className="diff-card expert" onClick={() => startGame('3')}>Expert</button>
+              <button className="diff-card easy" onClick={() => startGame('0')}>
+                Easy
+              </button>
+              <button className="diff-card medium" onClick={() => startGame('1')}>
+                Medium
+              </button>
+              <button className="diff-card hard" onClick={() => startGame('2')}>
+                Hard
+              </button>
+              <button className="diff-card expert" onClick={() => startGame('3')}>
+                Expert
+              </button>
             </div>
           </div>
         )}
@@ -181,13 +195,13 @@ const SudokuGame = () => {
               {grid.map((row, r) => (
                 <div key={r} className="sudoku-row">
                   {row.map((cell, c) => (
-                    <div 
-                      key={c} 
+                    <div
+                      key={c}
                       className={`sudoku-cell 
                         ${initialGrid[r][c] !== 0 ? 'initial' : ''} 
                         ${selectedCell[0] === r && selectedCell[1] === c ? 'selected' : ''}
-                        ${(r % 3 === 0 && r !== 0) ? 'border-top' : ''}
-                        ${(c % 3 === 0 && c !== 0) ? 'border-left' : ''}
+                        ${r % 3 === 0 && r !== 0 ? 'border-top' : ''}
+                        ${c % 3 === 0 && c !== 0 ? 'border-left' : ''}
                       `}
                       onClick={() => handleCellClick(r, c)}
                     >
@@ -199,7 +213,7 @@ const SudokuGame = () => {
             </div>
 
             <div className="number-pad">
-              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => (
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((num) => (
                 <button key={num} onClick={() => handleNumberInput(num)} className="num-btn">
                   {num}
                 </button>

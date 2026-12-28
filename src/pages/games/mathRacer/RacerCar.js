@@ -12,7 +12,16 @@ export const CARS = [
 function MonsterTruck({ color }) {
   return (
     <g>
-      <rect x="25" y="10" width="75" height="18" rx="6" fill={color} stroke="#78350f" strokeWidth="2" />
+      <rect
+        x="25"
+        y="10"
+        width="75"
+        height="18"
+        rx="6"
+        fill={color}
+        stroke="#78350f"
+        strokeWidth="2"
+      />
       <rect x="45" y="4" width="35" height="12" rx="4" fill="#38bdf8" opacity="0.8" />
       <circle cx="35" cy="32" r="13" fill="#1e293b" stroke="#f59e0b" strokeWidth="3" />
       <circle cx="95" cy="32" r="13" fill="#1e293b" stroke="#f59e0b" strokeWidth="3" />
@@ -38,7 +47,12 @@ function GoldenKart() {
   return (
     <g>
       <path d="M 20,25 L 105,25 L 110,28 L 20,28 Z" fill="#78350f" />
-      <path d="M 25,22 L 50,12 L 80,12 L 100,22 Z" fill="#f59e0b" stroke="#fef08a" strokeWidth="2" />
+      <path
+        d="M 25,22 L 50,12 L 80,12 L 100,22 Z"
+        fill="#f59e0b"
+        stroke="#fef08a"
+        strokeWidth="2"
+      />
       <text x="60" y="20" fontSize="10" textAnchor="middle">
         👑
       </text>

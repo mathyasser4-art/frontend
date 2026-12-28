@@ -46,14 +46,16 @@
   font-size: 1.1rem;
 }
 
-.text-red { color: #ef4444; }
+.text-red {
+  color: #ef4444;
+}
 
 .sudoku-menu {
   text-align: center;
   background: white;
   padding: 3rem;
   border-radius: 40px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
   width: 100%;
   max-width: 600px;
 }
@@ -88,11 +90,25 @@
   transition: transform 0.2s;
 }
 
-.diff-card:hover { transform: translateY(-5px); }
-.easy { background: #22c55e; box-shadow: 0 8px 0 #16a34a; }
-.medium { background: #fbbf24; box-shadow: 0 8px 0 #d97706; }
-.hard { background: #f87171; box-shadow: 0 8px 0 #dc2626; }
-.expert { background: #818cf8; box-shadow: 0 8px 0 #4f46e5; }
+.diff-card:hover {
+  transform: translateY(-5px);
+}
+.easy {
+  background: #22c55e;
+  box-shadow: 0 8px 0 #16a34a;
+}
+.medium {
+  background: #fbbf24;
+  box-shadow: 0 8px 0 #d97706;
+}
+.hard {
+  background: #f87171;
+  box-shadow: 0 8px 0 #dc2626;
+}
+.expert {
+  background: #818cf8;
+  box-shadow: 0 8px 0 #4f46e5;
+}
 
 .sudoku-board {
   display: flex;
@@ -100,7 +116,7 @@
   background: #1e293b;
   padding: 4px;
   border-radius: 12px;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .sudoku-row {
@@ -132,8 +148,12 @@
   background: #bae6fd;
 }
 
-.sudoku-cell.border-top { border-top: 3px solid #1e293b; }
-.sudoku-cell.border-left { border-left: 3px solid #1e293b; }
+.sudoku-cell.border-top {
+  border-top: 3px solid #1e293b;
+}
+.sudoku-cell.border-left {
+  border-left: 3px solid #1e293b;
+}
 
 .number-pad {
   display: flex;
@@ -185,7 +205,7 @@
 .win-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,15 +218,33 @@
 }
 
 @keyframes pop {
-  from { transform: scale(0.5); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 600px) {
-  .sudoku-container { padding: 0.5rem; max-width: 100%; }
-  .sudoku-header { flex-wrap: wrap; gap: 0.8rem; }
-  .sudoku-menu { padding: 2rem 1rem; max-width: 100%; }
-  .diff-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .sudoku-container {
+    padding: 0.5rem;
+    max-width: 100%;
+  }
+  .sudoku-header {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .sudoku-menu {
+    padding: 2rem 1rem;
+    max-width: 100%;
+  }
+  .diff-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
   .sudoku-cell {
     width: 35px;
     height: 35px;

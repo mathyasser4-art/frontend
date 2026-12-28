@@ -7,10 +7,10 @@ export function getArithmeticMcqDebugHistory() {
 export function generateArithmeticMcq(level, optionsCount = 4) {
   const lvl = String(level);
   const ranges = {
-    '0': { min: 1, max: 9 },
-    '1': { min: 10, max: 99 },
-    '2': { min: 100, max: 999 },
-    '3': { min: 100, max: 999 },
+    0: { min: 1, max: 9 },
+    1: { min: 10, max: 99 },
+    2: { min: 100, max: 999 },
+    3: { min: 100, max: 999 },
     easy: { min: 1, max: 9 },
     medium: { min: 10, max: 99 },
     hard: { min: 100, max: 999 },
@@ -21,14 +21,19 @@ export function generateArithmeticMcq(level, optionsCount = 4) {
   const secondLastQ = __debugHistory[1];
 
   let guardGen = 0;
-  let a = 0, b = 0, operator = '+', answer = 0;
+  let a = 0,
+    b = 0,
+    operator = '+',
+    answer = 0;
   while (guardGen < 30) {
     operator = Math.random() > 0.5 ? '+' : '-';
     a = Math.floor(Math.random() * (max - min + 1)) + min;
     b = Math.floor(Math.random() * (max - min + 1)) + min;
 
     if (operator === '-' && a < b) {
-      const t = a; a = b; b = t;
+      const t = a;
+      a = b;
+      b = t;
     }
 
     answer = operator === '+' ? a + b : a - b;
@@ -37,7 +42,12 @@ export function generateArithmeticMcq(level, optionsCount = 4) {
     const lastAns = lastQ ? lastQ.answer : null;
     const secondLastAns = secondLastQ ? secondLastQ.answer : null;
 
-    if (lastAns !== null && secondLastAns !== null && lastAns === secondLastAns && answer === lastAns) {
+    if (
+      lastAns !== null &&
+      secondLastAns !== null &&
+      lastAns === secondLastAns &&
+      answer === lastAns
+    ) {
       guardGen++;
       continue;
     }
@@ -58,7 +68,7 @@ export function generateArithmeticMcq(level, optionsCount = 4) {
   while (opts.length < optionsCount) opts.push(answer + opts.length + 1);
 
   // Filter unique incorrect options
-  const uniqWrong = Array.from(new Set(opts.filter(o => o !== answer)));
+  const uniqWrong = Array.from(new Set(opts.filter((o) => o !== answer)));
   while (uniqWrong.length < optionsCount - 1) {
     uniqWrong.push(answer + uniqWrong.length + 2);
   }
@@ -71,8 +81,12 @@ export function generateArithmeticMcq(level, optionsCount = 4) {
   const allIndices = Array.from({ length: optionsCount }, (_, idx) => idx);
   let allowedIndices = allIndices;
 
-  if (lastCorrectIdx !== -1 && secondLastCorrectIdx !== -1 && lastCorrectIdx === secondLastCorrectIdx) {
-    allowedIndices = allIndices.filter(idx => idx !== lastCorrectIdx);
+  if (
+    lastCorrectIdx !== -1 &&
+    secondLastCorrectIdx !== -1 &&
+    lastCorrectIdx === secondLastCorrectIdx
+  ) {
+    allowedIndices = allIndices.filter((idx) => idx !== lastCorrectIdx);
   }
 
   const chosenIndex = allowedIndices[Math.floor(Math.random() * allowedIndices.length)];
@@ -97,4 +111,3 @@ export function generateArithmeticMcq(level, optionsCount = 4) {
 
   return result;
 }
-

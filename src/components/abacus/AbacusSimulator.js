@@ -1,15 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
 import './abacussimulator.css';
 
-const createInitialState = () => Array(5).fill({
-  topBeadActive: false,
-  bottomBeadsActive: [false, false, false, false],
-});
+const createInitialState = () =>
+  Array(5).fill({
+    topBeadActive: false,
+    bottomBeadsActive: [false, false, false, false],
+  });
 
 const AbacusSimulator = ({ onClose }) => {
   const [rods, setRods] = useState(createInitialState());
   const [totalValue, setTotalValue] = useState(0);
-  
+
   const [position, setPosition] = useState(null);
   const [isDragging, setIsDragging] = useState(false);
   const popupRef = useRef(null);
@@ -47,7 +48,7 @@ const AbacusSimulator = ({ onClose }) => {
   const handleMouseUp = () => {
     setIsDragging(false);
   };
-  
+
   useEffect(() => {
     if (isDragging) {
       document.addEventListener('mousemove', handleMouseMove);
@@ -63,18 +64,18 @@ const AbacusSimulator = ({ onClose }) => {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
   }, [isDragging]);
-  
+
   useEffect(() => {
     let total = 0;
     rods.forEach((rod, i) => {
       let rodValue = 0;
       if (rod.topBeadActive) rodValue += 5;
-      rodValue += rod.bottomBeadsActive.filter(isActive => isActive).length;
+      rodValue += rod.bottomBeadsActive.filter((isActive) => isActive).length;
       total += rodValue * Math.pow(10, rods.length - 1 - i);
     });
     setTotalValue(total);
   }, [rods]);
-  
+
   const handleTopBeadClick = (rodIndex) => {
     const newRods = JSON.parse(JSON.stringify(rods));
     newRods[rodIndex].topBeadActive = !newRods[rodIndex].topBeadActive;
@@ -93,7 +94,7 @@ const AbacusSimulator = ({ onClose }) => {
     }
     setRods(newRods);
   };
-  
+
   const handleReset = () => {
     setRods(createInitialState());
   };
@@ -103,27 +104,23 @@ const AbacusSimulator = ({ onClose }) => {
       className="abacus-popup-wrapper"
       ref={popupRef}
       style={{
-        visibility: position ? 'visible' : 'hidden', 
+        visibility: position ? 'visible' : 'hidden',
         top: position ? `${position.y}px` : 0,
         left: position ? `${position.x}px` : 0,
       }}
     >
-      <button 
-        className="abacus-close-button"
-        onClick={onClose}
-        title="Close Abacus"
-      >
+      <button className="abacus-close-button" onClick={onClose} title="Close Abacus">
         ×
       </button>
-      
-      <div 
-        className="abacus-drag-handle" 
+
+      <div
+        className="abacus-drag-handle"
         onMouseDown={handleMouseDown}
         onTouchStart={handleMouseDown}
       >
         Drag Abacus
       </div>
-      
+
       <div className="abacus-widget-container">
         <div id="abacus">
           {rods.map((rod, rodIndex) => (
@@ -143,8 +140,12 @@ const AbacusSimulator = ({ onClose }) => {
             </div>
           ))}
         </div>
-        <h2>Value: <span id="output">{totalValue}</span></h2>
-        <button id="resetBtn" onClick={handleReset}>Reset</button>
+        <h2>
+          Value: <span id="output">{totalValue}</span>
+        </h2>
+        <button id="resetBtn" onClick={handleReset}>
+          Reset
+        </button>
       </div>
     </div>
   );

@@ -53,7 +53,11 @@ const studentPage = (print, { competition, player, t }) => {
     return isPicture(value) ? t('battle.pictureAnswer') : value;
   };
   print.newPage();
-  print.banner(player.student?.userName, `#${player.displayRank} · ${competition.title}`, COLORS.purple);
+  print.banner(
+    player.student?.userName,
+    `#${player.displayRank} · ${competition.title}`,
+    COLORS.purple,
+  );
   [
     [t('battle.correct'), player.score, COLORS.right],
     [t('battle.wrongCount'), player.wrongAnswers || 0, COLORS.wrong],

@@ -21,7 +21,12 @@ test('knows the right answer of every kind of question', () => {
 test('shows a player what was right, wrong and left open', () => {
   const rows = reportRows(QUESTIONS, PLAYERS[0]);
   expect(rows.map((row) => row.state)).toEqual(['right', 'wrong', 'open']);
-  expect(rows[1]).toMatchObject({ number: 2, text: '9 - 4', studentAnswer: '13', rightAnswer: '5' });
+  expect(rows[1]).toMatchObject({
+    number: 2,
+    text: '9 - 4',
+    studentAnswer: '13',
+    rightAnswer: '5',
+  });
 });
 
 test('lists the hardest question first, with the mistake most of them made', () => {

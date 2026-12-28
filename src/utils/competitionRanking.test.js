@@ -1,9 +1,4 @@
-import {
-  formatElapsed,
-  getsCertificate,
-  podiumOf,
-  rankPlayers,
-} from './competitionRanking';
+import { formatElapsed, getsCertificate, podiumOf, rankPlayers } from './competitionRanking';
 
 const player = (name, facts) => ({ name, ...facts });
 const names = (players) => players.map(({ name }) => name).join(' ');

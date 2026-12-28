@@ -33,8 +33,15 @@
 }
 
 @keyframes pulse-sparkle {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
-  50% { transform: scale(1.15) rotate(15deg); opacity: 1; }
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.15) rotate(15deg);
+    opacity: 1;
+  }
 }
 
 .ai-banner h3 {
@@ -61,7 +68,8 @@
 }
 
 /* Left Card: Diagnostics */
-.ai-diagnostics-card, .ai-chat-card {
+.ai-diagnostics-card,
+.ai-chat-card {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -87,8 +95,12 @@
   height: 24px;
 }
 
-.sec-icon.purple { color: #8b5cf6; }
-.sec-icon.pink { color: #ec4899; }
+.sec-icon.purple {
+  color: #8b5cf6;
+}
+.sec-icon.pink {
+  color: #ec4899;
+}
 
 .card-section-title h4 {
   font-size: 1.25rem;
@@ -197,9 +209,15 @@
   flex-shrink: 0;
 }
 
-.h-dot.purple { background-color: #8b5cf6; }
-.h-dot.green { background-color: #10b981; }
-.h-dot.orange { background-color: #f97316; }
+.h-dot.purple {
+  background-color: #8b5cf6;
+}
+.h-dot.green {
+  background-color: #10b981;
+}
+.h-dot.orange {
+  background-color: #f97316;
+}
 
 .heuristic-item p {
   font-size: 0.9rem;
@@ -346,8 +364,13 @@
 }
 
 @keyframes typing {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
 }
 
 /* Quick prompts */
@@ -560,7 +583,8 @@
   .ai-insights-container {
     padding: 1.2rem;
   }
-  .ai-diagnostics-card, .ai-chat-card {
+  .ai-diagnostics-card,
+  .ai-chat-card {
     padding: 1.2rem;
   }
   .ai-banner h3 {

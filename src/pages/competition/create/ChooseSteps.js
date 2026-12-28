@@ -162,7 +162,9 @@ export function ListStep({ instruction, searchText, emptyText, items, onSelect }
         />
       )}
       {shown.length === 0 && (
-        <p className="comp-empty">{items.length ? t('competitionWizard.nothingFound') : emptyText}</p>
+        <p className="comp-empty">
+          {items.length ? t('competitionWizard.nothingFound') : emptyText}
+        </p>
       )}
       <div className="comp-rows">
         {shown.map((item) => (

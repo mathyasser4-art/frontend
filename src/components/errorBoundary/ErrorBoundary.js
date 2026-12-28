@@ -15,14 +15,28 @@ import React from 'react';
 // Minimal safe sessionStorage helper (avoid importing the full util to keep
 // the ErrorBoundary dependency-free — if the util itself throws, we still work).
 const safeSession = {
-  get: (key) => { try { return sessionStorage.getItem(key); } catch (e) { return null; } },
-  set: (key, val) => { try { sessionStorage.setItem(key, String(val)); } catch (e) {} },
-  remove: (key) => { try { sessionStorage.removeItem(key); } catch (e) {} },
+  get: (key) => {
+    try {
+      return sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  },
+  set: (key, val) => {
+    try {
+      sessionStorage.setItem(key, String(val));
+    } catch (e) {}
+  },
+  remove: (key) => {
+    try {
+      sessionStorage.removeItem(key);
+    } catch (e) {}
+  },
 };
 
 const isChunkError = (error) =>
   /loading chunk|failed to fetch|load failed|dynamically imported module|unexpected token|loading css chunk/i.test(
-    String(error?.message || error)
+    String(error?.message || error),
   );
 
 class ErrorBoundary extends React.Component {
@@ -114,46 +128,68 @@ class ErrorBoundary extends React.Component {
       const isRetrying = chunkFail && retries === 2 && this.state.countdown > 0;
 
       return (
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          minHeight: '100vh',
-          padding: '2rem',
-          textAlign: 'center',
-          backgroundColor: '#f8fafc',
-          color: '#1e293b',
-          fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
-        }}>
-          <div style={{
-            background: '#ffffff',
-            padding: '2.5rem 2rem',
-            borderRadius: '24px',
-            boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04)',
-            maxWidth: '420px',
-            width: '100%',
-            position: 'relative'
-          }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minHeight: '100vh',
+            padding: '2rem',
+            textAlign: 'center',
+            backgroundColor: '#f8fafc',
+            color: '#1e293b',
+            fontFamily:
+              'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              padding: '2.5rem 2rem',
+              borderRadius: '24px',
+              boxShadow: '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04)',
+              maxWidth: '420px',
+              width: '100%',
+              position: 'relative',
+            }}
+          >
             {isRetrying ? (
               <>
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  margin: '0 auto 1.25rem',
-                  border: '3px solid #e2e8f0',
-                  borderTopColor: '#2563eb',
-                  borderRadius: '50%',
-                  animation: 'spin 0.8s linear infinite'
-                }} />
+                <div
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    margin: '0 auto 1.25rem',
+                    border: '3px solid #e2e8f0',
+                    borderTopColor: '#2563eb',
+                    borderRadius: '50%',
+                    animation: 'spin 0.8s linear infinite',
+                  }}
+                />
                 <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-                <h2 style={{ fontSize: '1.4rem', fontWeight: 700, color: '#1e293b', marginBottom: '0.75rem' }}>
+                <h2
+                  style={{
+                    fontSize: '1.4rem',
+                    fontWeight: 700,
+                    color: '#1e293b',
+                    marginBottom: '0.75rem',
+                  }}
+                >
                   Connecting to AbacusHeroes...
                 </h2>
-                <p style={{ fontSize: '0.95rem', color: '#64748b', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+                <p
+                  style={{
+                    fontSize: '0.95rem',
+                    color: '#64748b',
+                    marginBottom: '1.5rem',
+                    lineHeight: 1.6,
+                  }}
+                >
                   Loading resources on slow connections may take a moment.
                   <br />
-                  Retrying automatically in <strong style={{ color: '#2563eb' }}>{this.state.countdown}s</strong>
+                  Retrying automatically in{' '}
+                  <strong style={{ color: '#2563eb' }}>{this.state.countdown}s</strong>
                 </p>
                 <button
                   onClick={this.handleReload}
@@ -167,7 +203,7 @@ class ErrorBoundary extends React.Component {
                     fontWeight: 600,
                     cursor: 'pointer',
                     boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
-                    transition: 'transform 0.15s ease, background-color 0.2s ease'
+                    transition: 'transform 0.15s ease, background-color 0.2s ease',
                   }}
                 >
                   Retry Now
@@ -175,29 +211,40 @@ class ErrorBoundary extends React.Component {
               </>
             ) : (
               <>
-                <div style={{
-                  width: '48px',
-                  height: '48px',
-                  margin: '0 auto 1.25rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderRadius: '50%',
-                  backgroundColor: chunkFail ? '#eff6ff' : '#fff1f2',
-                  color: chunkFail ? '#2563eb' : '#e11d48',
-                  fontSize: '1.5rem'
-                }}>
+                <div
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    margin: '0 auto 1.25rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    borderRadius: '50%',
+                    backgroundColor: chunkFail ? '#eff6ff' : '#fff1f2',
+                    color: chunkFail ? '#2563eb' : '#e11d48',
+                    fontSize: '1.5rem',
+                  }}
+                >
                   {chunkFail ? '⚡' : '⚠️'}
                 </div>
-                <h2 style={{
-                  fontSize: '1.4rem',
-                  fontWeight: 700,
-                  color: chunkFail ? '#1e293b' : '#e11d48',
-                  marginBottom: '0.75rem'
-                }}>
+                <h2
+                  style={{
+                    fontSize: '1.4rem',
+                    fontWeight: 700,
+                    color: chunkFail ? '#1e293b' : '#e11d48',
+                    marginBottom: '0.75rem',
+                  }}
+                >
                   {chunkFail ? 'Connection issue detected' : 'Something went wrong'}
                 </h2>
-                <p style={{ fontSize: '0.92rem', color: '#64748b', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+                <p
+                  style={{
+                    fontSize: '0.92rem',
+                    color: '#64748b',
+                    marginBottom: '1.5rem',
+                    lineHeight: 1.6,
+                  }}
+                >
                   {chunkFail
                     ? 'A file took too long to download. Please verify your internet connection and tap the button below to reload.'
                     : 'The application encountered an unexpected error. Please refresh to restore functionality.'}
@@ -214,7 +261,7 @@ class ErrorBoundary extends React.Component {
                     fontWeight: 600,
                     cursor: 'pointer',
                     boxShadow: '0 4px 12px rgba(37, 99, 235, 0.25)',
-                    transition: 'transform 0.15s ease, background-color 0.2s ease'
+                    transition: 'transform 0.15s ease, background-color 0.2s ease',
                   }}
                 >
                   Reload Page

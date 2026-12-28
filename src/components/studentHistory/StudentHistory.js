@@ -24,7 +24,7 @@ function StudentHistory() {
         if (!token) {
           setError({
             type: 'auth',
-            message: 'You are not logged in. Please login as a teacher to view student history.'
+            message: 'You are not logged in. Please login as a teacher to view student history.',
           });
           setLoading(false);
           return;
@@ -32,8 +32,8 @@ function StudentHistory() {
 
         const response = await fetch(`${API_BASE_URL}/teacher/student/${studentID}/history`, {
           headers: {
-            'authrization': 'pracYas09' + token,
-          }
+            authrization: 'pracYas09' + token,
+          },
         });
 
         const data = await response.json();
@@ -42,7 +42,7 @@ function StudentHistory() {
           setError({
             type: 'auth',
             message: 'Authentication failed. Your session may have expired.',
-            details: data.message
+            details: data.message,
           });
           setLoading(false);
           return;
@@ -55,7 +55,7 @@ function StudentHistory() {
           setError({
             type: 'api',
             message: 'Failed to load student history',
-            details: data.message
+            details: data.message,
           });
         }
       } catch (error) {
@@ -63,7 +63,7 @@ function StudentHistory() {
         setError({
           type: 'network',
           message: 'Network error occurred',
-          details: error.message
+          details: error.message,
         });
       } finally {
         setLoading(false);
@@ -86,7 +86,7 @@ function StudentHistory() {
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
       });
     } catch (e) {
       return dateString;
@@ -94,7 +94,13 @@ function StudentHistory() {
   };
 
   const formatTimeSpent = (timeStr) => {
-    if (!timeStr || timeStr === '0:00' || timeStr === '0 00' || timeStr === '00:00' || timeStr === '—') {
+    if (
+      !timeStr ||
+      timeStr === '0:00' ||
+      timeStr === '0 00' ||
+      timeStr === '00:00' ||
+      timeStr === '—'
+    ) {
       return 'Untimed';
     }
     if (timeStr.includes('m') || timeStr.includes('s')) return timeStr;
@@ -108,7 +114,6 @@ function StudentHistory() {
     }
     return timeStr;
   };
-
 
   const getGradeColor = (percentage) => {
     if (percentage >= 90) return '#28a745';
@@ -124,11 +129,12 @@ function StudentHistory() {
     const totalScore = assignments.reduce((sum, a) => sum + a.score, 0);
     const totalPossible = assignments.reduce((sum, a) => sum + a.totalPossible, 0);
     // Calculate average as the mean of individual assignment percentages
-    const averagePercentage = assignments.length > 0 
-      ? Math.round(assignments.reduce((sum, a) => sum + a.percentage, 0) / assignments.length)
-      : 0;
-    const highestPercentage = Math.max(...assignments.map(a => a.percentage));
-    const lowestPercentage = Math.min(...assignments.map(a => a.percentage));
+    const averagePercentage =
+      assignments.length > 0
+        ? Math.round(assignments.reduce((sum, a) => sum + a.percentage, 0) / assignments.length)
+        : 0;
+    const highestPercentage = Math.max(...assignments.map((a) => a.percentage));
+    const lowestPercentage = Math.min(...assignments.map((a) => a.percentage));
 
     return {
       totalAssignments: assignments.length,
@@ -136,7 +142,7 @@ function StudentHistory() {
       highestPercentage,
       lowestPercentage,
       totalScore,
-      totalPossible
+      totalPossible,
     };
   };
 
@@ -144,9 +150,11 @@ function StudentHistory() {
     return (
       <div className="student-history-container">
         <nav>
-          <div className='nav-container d-flex justify-content-space-between align-items-center'>
-            <Link to={'/'}><img src="/logo.png" alt="Logo" /></Link>
-            <div className='nav-right-side d-flex align-items-center'>
+          <div className="nav-container d-flex justify-content-space-between align-items-center">
+            <Link to={'/'}>
+              <img src="/logo.png" alt="Logo" />
+            </Link>
+            <div className="nav-right-side d-flex align-items-center">
               <Link to={'/dashboard/teacher'} className="back-btn">
                 <ArrowLeft size={16} /> Back to Dashboard
               </Link>
@@ -167,9 +175,11 @@ function StudentHistory() {
     return (
       <div className="student-history-container">
         <nav>
-          <div className='nav-container d-flex justify-content-space-between align-items-center'>
-            <Link to={'/'}><img src="/logo.png" alt="Logo" /></Link>
-            <div className='nav-right-side d-flex align-items-center'>
+          <div className="nav-container d-flex justify-content-space-between align-items-center">
+            <Link to={'/'}>
+              <img src="/logo.png" alt="Logo" />
+            </Link>
+            <div className="nav-right-side d-flex align-items-center">
               <Link to={'/dashboard/teacher'} className="back-btn">
                 <ArrowLeft size={16} /> Back to Dashboard
               </Link>
@@ -179,10 +189,12 @@ function StudentHistory() {
         <div className="history-content">
           <div className="error-state">
             <i className="fa fa-exclamation-triangle"></i>
-            <h2>{error.type === 'auth' ? '🔒 Authentication Error' : '⚠️ Error Loading History'}</h2>
+            <h2>
+              {error.type === 'auth' ? '🔒 Authentication Error' : '⚠️ Error Loading History'}
+            </h2>
             <p>{error.message}</p>
             {error.details && <p className="error-details">{error.details}</p>}
-            
+
             {error.type === 'auth' && (
               <div className="error-actions">
                 <button onClick={handleLogout} className="btn-logout">
@@ -204,9 +216,11 @@ function StudentHistory() {
   return (
     <div className="student-history-container">
       <nav>
-        <div className='nav-container d-flex justify-content-space-between align-items-center'>
-          <Link to={'/'}><img src="/logo.png" alt="Logo" /></Link>
-          <div className='nav-right-side d-flex align-items-center'>
+        <div className="nav-container d-flex justify-content-space-between align-items-center">
+          <Link to={'/'}>
+            <img src="/logo.png" alt="Logo" />
+          </Link>
+          <div className="nav-right-side d-flex align-items-center">
             <Link to={'/dashboard/teacher'} className="back-btn">
               <ArrowLeft size={16} /> Back to Dashboard
             </Link>
@@ -273,8 +287,10 @@ function StudentHistory() {
 
         {/* Assignments List */}
         <div className="assignments-history">
-          <h2><FileText size={24} /> Assignment Records</h2>
-          
+          <h2>
+            <FileText size={24} /> Assignment Records
+          </h2>
+
           {assignments.length === 0 ? (
             <div className="no-assignments">
               <i className="fa fa-inbox"></i>
@@ -285,16 +301,16 @@ function StudentHistory() {
             <div className="assignments-list">
               {assignments.map((assignment, index) => {
                 const gradeColor = getGradeColor(assignment.percentage);
-                
+
                 return (
                   <div key={assignment._id || index} className="assignment-history-card">
                     <div className="assignment-number">#{index + 1}</div>
-                    
+
                     <div className="assignment-main-info">
                       <h3 className="assignment-title">
                         {assignment.assignmentTitle || 'Untitled Assignment'}
                       </h3>
-                      
+
                       <div className="assignment-meta">
                         <span className="meta-item">
                           <Calendar size={14} />
@@ -322,8 +338,8 @@ function StudentHistory() {
                           {assignment.percentage}%
                         </div>
                       </div>
-                      
-                      <Link 
+
+                      <Link
                         to={`/teacher/assignmentReport/${studentID}/${assignment.assignmentID}`}
                         className="view-details-btn"
                       >

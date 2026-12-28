@@ -75,7 +75,7 @@
   padding: 12px;
   border-radius: 10px;
   width: max-content;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
   margin-top: 8px;
 }
 
@@ -101,7 +101,8 @@
   z-index: 1;
 }
 
-.top-bead, .bottom-bead {
+.top-bead,
+.bottom-bead {
   width: 32px;
   height: 20px;
   border-radius: 50% / 40%;
@@ -110,11 +111,15 @@
   transition: transform 0.15s ease-out;
   z-index: 2;
   background: linear-gradient(145deg, #c8342b, #8b2318);
-  box-shadow: inset -2px -3px 5px rgba(0,0,0,0.4), inset 2px 2px 4px rgba(255,100,80,0.3), 0 3px 6px rgba(0,0,0,0.5);
+  box-shadow:
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    inset 2px 2px 4px rgba(255, 100, 80, 0.3),
+    0 3px 6px rgba(0, 0, 0, 0.5);
   position: relative;
 }
 
-.top-bead::before, .bottom-bead::before {
+.top-bead::before,
+.bottom-bead::before {
   content: '';
   position: absolute;
   top: 50%;
@@ -122,7 +127,7 @@
   transform: translate(-50%, -50%);
   width: 4px;
   height: 4px;
-  background: rgba(0,0,0,0.6);
+  background: rgba(0, 0, 0, 0.6);
   border-radius: 50%;
 }
 
@@ -154,7 +159,7 @@ button#resetBtn {
   background: #3742fa;
   color: white;
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   transition: background 0.3s ease;
 }
 
@@ -175,54 +180,55 @@ button#resetBtn:active {
     top: 10px;
     left: 10px;
   }
-  
+
   .abacus-popup-wrapper {
     padding: 10px;
     border-radius: 12px;
   }
-  
+
   .abacus-drag-handle {
     padding: 5px;
     font-size: 11px;
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
   }
-  
+
   #abacus {
     padding: 10px;
     margin-top: 6px;
     border: 3px solid #000;
   }
-  
+
   .rod {
     width: 18px;
     margin: 0 5px;
   }
-  
-  .top-bead, .bottom-bead {
+
+  .top-bead,
+  .bottom-bead {
     width: 28px;
     height: 18px;
     margin: 2px 0;
   }
-  
+
   .divider {
     height: 3px;
     margin: 10px 0;
   }
-  
+
   .top-bead.active {
     transform: translateY(15px);
   }
-  
+
   .bottom-bead.active {
     transform: translateY(-16px);
   }
-  
+
   .abacus-widget-container h2 {
     font-size: 14px;
     margin: 8px 0 4px 0;
   }
-  
+
   button#resetBtn {
     padding: 5px 12px;
     margin-top: 6px;
@@ -239,56 +245,57 @@ button#resetBtn:active {
     top: 8px;
     left: 8px;
   }
-  
+
   .abacus-popup-wrapper {
     padding: 10px;
     border-radius: 10px;
     max-height: 80vh;
   }
-  
+
   .abacus-drag-handle {
     padding: 5px;
     font-size: 10px;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
   }
-  
+
   #abacus {
     padding: 11px;
     margin-top: 6px;
     border-radius: 8px;
     border: 3px solid #000;
   }
-  
+
   .rod {
     width: 19px;
     margin: 0 10px;
   }
-  
-  .top-bead, .bottom-bead {
+
+  .top-bead,
+  .bottom-bead {
     width: 30px;
     height: 19px;
     margin: 3px 0;
   }
-  
+
   .divider {
     height: 3px;
     margin: 11px 0;
   }
-  
+
   .top-bead.active {
     transform: translateY(16px);
   }
-  
+
   .bottom-bead.active {
     transform: translateY(-18px);
   }
-  
+
   .abacus-widget-container h2 {
     font-size: 13px;
     margin: 8px 0 4px 0;
   }
-  
+
   button#resetBtn {
     padding: 6px 13px;
     margin-top: 6px;
@@ -305,51 +312,52 @@ button#resetBtn:active {
     top: 6px;
     left: 6px;
   }
-  
+
   .abacus-popup-wrapper {
     padding: 8px;
     max-height: 80vh;
   }
-  
+
   .abacus-drag-handle {
     padding: 4px;
     font-size: 9px;
   }
-  
+
   #abacus {
     padding: 10px;
     border: 2px solid #000;
   }
-  
+
   .rod {
     width: 16px;
     margin: 0 8px;
   }
-  
-  .top-bead, .bottom-bead {
+
+  .top-bead,
+  .bottom-bead {
     width: 29px;
     height: 18px;
     margin: 2px 0;
   }
-  
+
   .divider {
     height: 3px;
     margin: 10px 0;
   }
-  
+
   .top-bead.active {
     transform: translateY(14px);
   }
-  
+
   .bottom-bead.active {
     transform: translateY(-16px);
   }
-  
+
   .abacus-widget-container h2 {
     font-size: 12px;
     margin: 6px 0 3px 0;
   }
-  
+
   button#resetBtn {
     padding: 5px 11px;
     margin-top: 5px;

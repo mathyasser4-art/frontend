@@ -13,15 +13,7 @@ import StudentWaiting from './StudentWaiting';
 import useStudentBattle from './useStudentBattle';
 
 // Problems with a sentence of their own; for others the server's message is shown
-const KNOWN_PROBLEMS = [
-  'AUTH',
-  'CANCELLED',
-  'FULL',
-  'NOT_FOUND',
-  'OFFLINE',
-  'REMOVED',
-  'STARTED',
-];
+const KNOWN_PROBLEMS = ['AUTH', 'CANCELLED', 'FULL', 'NOT_FOUND', 'OFFLINE', 'REMOVED', 'STARTED'];
 
 function Problem({ code, message, canRetry, onRetry }) {
   const { t } = useTranslation();
@@ -84,7 +76,8 @@ function Battle({ competitionId }) {
   useWakeLock(['lobby', 'countdown', 'playing', 'handedIn'].includes(phase));
 
   useEffect(() => {
-    if (problem?.code === 'HOST') navigate(`/teacher/competition/${competitionId}`, { replace: true });
+    if (problem?.code === 'HOST')
+      navigate(`/teacher/competition/${competitionId}`, { replace: true });
   }, [competitionId, navigate, problem]);
 
   switch (phase) {

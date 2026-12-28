@@ -79,9 +79,17 @@
   transition: transform 0.2s;
 }
 
-.diff-card:hover { transform: translateY(-5px); }
-.easy { background: #22c55e; box-shadow: 0 6px 0 #16a34a; }
-.medium { background: #fbbf24; box-shadow: 0 6px 0 #d97706; }
+.diff-card:hover {
+  transform: translateY(-5px);
+}
+.easy {
+  background: #22c55e;
+  box-shadow: 0 6px 0 #16a34a;
+}
+.medium {
+  background: #fbbf24;
+  box-shadow: 0 6px 0 #d97706;
+}
 
 .kenken-grid {
   display: grid;
@@ -89,7 +97,7 @@
   padding: 4px;
   border-radius: 12px;
   gap: 2px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
 .kenken-cell {
@@ -124,10 +132,18 @@
 }
 
 /* Cage Borders */
-.border-top { border-top: 4px solid #1e293b; }
-.border-bottom { border-bottom: 4px solid #1e293b; }
-.border-left { border-left: 4px solid #1e293b; }
-.border-right { border-right: 4px solid #1e293b; }
+.border-top {
+  border-top: 4px solid #1e293b;
+}
+.border-bottom {
+  border-bottom: 4px solid #1e293b;
+}
+.border-left {
+  border-left: 4px solid #1e293b;
+}
+.border-right {
+  border-right: 4px solid #1e293b;
+}
 
 @media (max-width: 600px) {
   .kenken-cell {
@@ -172,7 +188,7 @@
 .win-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -185,16 +201,41 @@
 }
 
 @keyframes pop {
-  from { transform: scale(0.5); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 600px) {
-  .kenken-container { padding: 1rem; }
-  .kenken-header { flex-wrap: wrap; gap: 0.8rem; }
-  .kenken-menu { padding: 2rem 1rem; }
-  .diff-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .num-btn { width: 42px; height: 50px; font-size: 1.2rem; }
-  .kenken-cell { width: 48px; height: 48px; }
-  .cell-value { font-size: 1.3rem; }
+  .kenken-container {
+    padding: 1rem;
+  }
+  .kenken-header {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .kenken-menu {
+    padding: 2rem 1rem;
+  }
+  .diff-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .num-btn {
+    width: 42px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+  .kenken-cell {
+    width: 48px;
+    height: 48px;
+  }
+  .cell-value {
+    font-size: 1.3rem;
+  }
 }

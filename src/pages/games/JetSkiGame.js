@@ -16,8 +16,8 @@ const JetSkiGame = () => {
   const containerRef = useRef(null);
   const [gameState, setGameState] = useState('menu'); // 'menu', 'locked', 'playing', 'revive_locked', 'in_game_lock'
   const [difficulty, setDifficulty] = useState('0');
-  const iframeUrl = "https://html5.gamemonetize.co/q1rhn9oouokiujejarumihyal58tpbp0/";
-  
+  const iframeUrl = 'https://html5.gamemonetize.co/q1rhn9oouokiujejarumihyal58tpbp0/';
+
   const [question, setQuestion] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [solvedCount, setSolvedCount] = useState(0);
@@ -86,9 +86,11 @@ const JetSkiGame = () => {
             <h1>Jet Ski Racing 🌊</h1>
             <p>Master the waves and race your way to victory!</p>
             <div className="unlock-info">
-              <p>Solve <strong>{QUESTIONS_TO_UNLOCK} math questions</strong> to unlock the race!</p>
+              <p>
+                Solve <strong>{QUESTIONS_TO_UNLOCK} math questions</strong> to unlock the race!
+              </p>
             </div>
-            
+
             <div className="difficulty-selection">
               <button className="diff-card easy" onClick={() => startGame('0')}>
                 <span className="lvl">Level 0</span>
@@ -110,11 +112,14 @@ const JetSkiGame = () => {
           </div>
         )}
 
-        {(gameState === 'playing' || gameState === 'locked' || gameState === 'revive_locked' || gameState === 'in_game_lock') && (
+        {(gameState === 'playing' ||
+          gameState === 'locked' ||
+          gameState === 'revive_locked' ||
+          gameState === 'in_game_lock') && (
           <div className="jetski-game-container" ref={containerRef}>
             <FullscreenButton targetRef={containerRef} />
-            {(gameState === 'playing') && (
-              <iframe 
+            {gameState === 'playing' && (
+              <iframe
                 src={iframeUrl}
                 className="jetski-iframe"
                 title="Jet Ski Racing"
@@ -127,8 +132,8 @@ const JetSkiGame = () => {
               />
             )}
 
-            {(gameState === 'locked') && question && (
-              <QuestionOverlay 
+            {gameState === 'locked' && question && (
+              <QuestionOverlay
                 question={question}
                 solvedCount={solvedCount}
                 total={QUESTIONS_TO_UNLOCK}

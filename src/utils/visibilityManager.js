@@ -1,7 +1,7 @@
 import { safeLocalStorage } from './safeStorage';
 /**
  * Visibility Manager for Abacus Heroes Curriculum Systems, Levels & Units.
- * 
+ *
  * Rules:
  * - ALL systems, levels, and units are VISIBLE (ON) by default for all school accounts.
  * - Settings are stored per-school so ALL users in a school (admin, teachers, students) share the same visibility.
@@ -22,16 +22,21 @@ import { safeLocalStorage } from './safeStorage';
  */
 const resolveSchoolId = (explicitSchoolId) => {
   if (explicitSchoolId) return explicitSchoolId;
-  
+
   const role = safeLocalStorage.getItem('auth_role');
-  
+
   // For School/IT role, pp_id IS the school
   if (role === 'School' || role === 'IT') {
     return safeLocalStorage.getItem('pp_id') || 'default_school';
   }
-  
+
   // For Teachers/Students, use school_id set at login
-  return safeLocalStorage.getItem('school_id') || safeLocalStorage.getItem('created_by') || safeLocalStorage.getItem('teacher_id') || 'default_school';
+  return (
+    safeLocalStorage.getItem('school_id') ||
+    safeLocalStorage.getItem('created_by') ||
+    safeLocalStorage.getItem('teacher_id') ||
+    'default_school'
+  );
 };
 
 const getSchoolKey = (schoolId) => {
@@ -82,7 +87,7 @@ export const setUnitVisibility = (unitId, isVisible, schoolId) => {
   let hiddenIds = getHiddenUnitIds(schoolId);
 
   if (isVisible) {
-    hiddenIds = hiddenIds.filter(id => id !== strId);
+    hiddenIds = hiddenIds.filter((id) => id !== strId);
   } else {
     if (!hiddenIds.includes(strId)) {
       hiddenIds.push(strId);
@@ -90,7 +95,9 @@ export const setUnitVisibility = (unitId, isVisible, schoolId) => {
   }
 
   safeLocalStorage.setItem(getSchoolKey(schoolId), JSON.stringify(hiddenIds));
-  window.dispatchEvent(new CustomEvent('unitVisibilityUpdated', { detail: { unitId: strId, isVisible } }));
+  window.dispatchEvent(
+    new CustomEvent('unitVisibilityUpdated', { detail: { unitId: strId, isVisible } }),
+  );
 };
 
 /**
@@ -107,12 +114,13 @@ export const resetAllUnitsVisible = (schoolId) => {
 export const filterVisibleUnits = (units, schoolId) => {
   if (!Array.isArray(units)) return [];
   const trialEndsAt = safeLocalStorage.getItem('trial_ends_at');
-  const isTrial = (trialEndsAt && new Date(trialEndsAt).getTime() > Date.now()) ||
-                  (parseInt(safeLocalStorage.getItem('trial_remaining_days'), 10) > 0);
+  const isTrial =
+    (trialEndsAt && new Date(trialEndsAt).getTime() > Date.now()) ||
+    parseInt(safeLocalStorage.getItem('trial_remaining_days'), 10) > 0;
   if (isTrial) return units;
   const hiddenIds = getHiddenUnitIds(schoolId);
   if (hiddenIds.length === 0) return units;
-  return units.filter(unit => unit && !hiddenIds.includes(String(unit._id)));
+  return units.filter((unit) => unit && !hiddenIds.includes(String(unit._id)));
 };
 
 // ========== SYSTEM-LEVEL VISIBILITY ==========
@@ -144,7 +152,7 @@ export const isSystemVisible = (systemId, schoolId, systemObj) => {
     if (systemObj.isVisible === false || systemObj.visibilityMode === 'none') return false;
     if (systemObj.visibilityMode === 'specific') {
       const currentSchoolId = resolveSchoolId(schoolId);
-      const allowedIds = (systemObj.allowedSchools || []).map(s => String(s._id || s));
+      const allowedIds = (systemObj.allowedSchools || []).map((s) => String(s._id || s));
       if (!currentSchoolId || !allowedIds.includes(String(currentSchoolId))) {
         return false;
       }
@@ -163,7 +171,7 @@ export const setSystemVisibility = (systemId, isVisible, schoolId) => {
   let hiddenIds = getHiddenSystemIds(schoolId);
 
   if (isVisible) {
-    hiddenIds = hiddenIds.filter(id => id !== strId);
+    hiddenIds = hiddenIds.filter((id) => id !== strId);
   } else {
     if (!hiddenIds.includes(strId)) {
       hiddenIds.push(strId);
@@ -171,7 +179,9 @@ export const setSystemVisibility = (systemId, isVisible, schoolId) => {
   }
 
   safeLocalStorage.setItem(getSchoolSystemKey(schoolId), JSON.stringify(hiddenIds));
-  window.dispatchEvent(new CustomEvent('systemVisibilityUpdated', { detail: { systemId: strId, isVisible } }));
+  window.dispatchEvent(
+    new CustomEvent('systemVisibilityUpdated', { detail: { systemId: strId, isVisible } }),
+  );
 };
 
 /**
@@ -195,18 +205,19 @@ export const filterVisibleSystems = (systems, schoolId) => {
   const currentSchoolId = resolveSchoolId(schoolId);
   const hiddenIds = getHiddenSystemIds(schoolId);
   const trialEndsAt = safeLocalStorage.getItem('trial_ends_at');
-  const isTrial = (trialEndsAt && new Date(trialEndsAt).getTime() > Date.now()) ||
-                  (parseInt(safeLocalStorage.getItem('trial_remaining_days'), 10) > 0);
+  const isTrial =
+    (trialEndsAt && new Date(trialEndsAt).getTime() > Date.now()) ||
+    parseInt(safeLocalStorage.getItem('trial_remaining_days'), 10) > 0;
 
   return systems
-    .filter(sys => {
+    .filter((sys) => {
       if (!sys) return false;
       // 1. Global DB visibility from admin dashboard
       if (sys.isVisible === false || sys.visibilityMode === 'none') return false;
 
       // 2. School-specific visibility assigned from admin dashboard
       if (sys.visibilityMode === 'specific') {
-        const allowedIds = (sys.allowedSchools || []).map(s => String(s._id || s));
+        const allowedIds = (sys.allowedSchools || []).map((s) => String(s._id || s));
         const matchesSchool = currentSchoolId && allowedIds.includes(String(currentSchoolId));
         if (!matchesSchool && !isTrial) {
           return false;
@@ -217,11 +228,11 @@ export const filterVisibleSystems = (systems, schoolId) => {
       if (!isTrial && hiddenIds.includes(String(sys._id))) return false;
       return true;
     })
-    .map(sys => {
+    .map((sys) => {
       if (!Array.isArray(sys.subjects)) return sys;
       return {
         ...sys,
-        subjects: sys.subjects.filter(sub => sub && (isTrial || sub.isVisible !== false))
+        subjects: sys.subjects.filter((sub) => sub && (isTrial || sub.isVisible !== false)),
       };
     });
 };
@@ -238,5 +249,5 @@ export default {
   setSystemVisibility,
   resetAllSystemsVisible,
   filterVisibleSystems,
-  getHiddenSystemIds
+  getHiddenSystemIds,
 };

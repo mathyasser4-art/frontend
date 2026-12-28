@@ -4,29 +4,29 @@ import { safeLocalStorage } from '../../utils/safeStorage';
 const URL = `${API_BASE_URL}/student/search`;
 
 const searchStudent = (setLoading, setAllStudent, searchKey) => {
-    const Token = safeLocalStorage.getItem('O_authWEB');
+  const Token = safeLocalStorage.getItem('O_authWEB');
 
-    setLoading(true)
-    fetch(`${URL}/${searchKey}`, {
-        method: 'get',
-        headers: {
-            'Content-Type': 'application/json',
-            'authrization': `pracYas09${Token}`
-        },
+  setLoading(true);
+  fetch(`${URL}/${searchKey}`, {
+    method: 'get',
+    headers: {
+      'Content-Type': 'application/json',
+      authrization: `pracYas09${Token}`,
+    },
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      if (responseJson.message === 'success') {
+        setLoading(false);
+        setAllStudent(responseJson.allStudent);
+      } else {
+        setLoading(false);
+      }
     })
-        .then((response) => response.json())
-        .then((responseJson) => {
-            if (responseJson.message === 'success') {
-                setLoading(false)
-                setAllStudent(responseJson.allStudent)
-            } else {
-                setLoading(false)
-            }
-        })
-        .catch((error) => {
-            console.error(error.message)
-            setLoading(false)
-        });
-}
+    .catch((error) => {
+      console.error(error.message);
+      setLoading(false);
+    });
+};
 
 export default searchStudent;

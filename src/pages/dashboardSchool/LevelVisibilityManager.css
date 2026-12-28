@@ -85,7 +85,9 @@
   color: #64748b;
   cursor: pointer;
   margin-bottom: 1rem;
-  transition: transform 0.2s, background-color 0.2s;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
 }
 
 .visibility-header .back-btn:hover {
@@ -115,7 +117,7 @@
   border-radius: 24px;
   padding: 1.5rem;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
   margin-bottom: 2rem;
   display: flex;
   flex-direction: column;
@@ -194,7 +196,9 @@
   font-size: 0.9rem;
   cursor: pointer;
   border: none;
-  transition: transform 0.15s, opacity 0.2s;
+  transition:
+    transform 0.15s,
+    opacity 0.2s;
 }
 
 .bulk-btn:hover {
@@ -228,7 +232,7 @@
   transition: all 0.25s ease;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
 }
 
 .unit-visibility-card.is-visible {
@@ -321,7 +325,10 @@
 .toggle-switch .slider {
   position: absolute;
   cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background-color: #cbd5e1;
   transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 34px;
@@ -329,7 +336,7 @@
 
 .toggle-switch .slider:before {
   position: absolute;
-  content: "";
+  content: '';
   height: 20px;
   width: 20px;
   left: 4px;
@@ -337,7 +344,7 @@
   background-color: white;
   transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 50%;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 .toggle-switch input:checked + .slider {
@@ -370,7 +377,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 768px) {

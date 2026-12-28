@@ -151,7 +151,9 @@ function TanksGame() {
   const [myId] = useState(
     () => `${getUserId() || 'tank'}-${Math.random().toString(36).slice(2, 8)}`,
   );
-  const [myName] = useState(() => getUserName() || `Tanker ${Math.floor(100 + Math.random() * 900)}`);
+  const [myName] = useState(
+    () => getUserName() || `Tanker ${Math.floor(100 + Math.random() * 900)}`,
+  );
 
   const container = useRef(null);
   const canvas = useRef(null);
@@ -244,7 +246,9 @@ function TanksGame() {
       if (!isOver && battle.isOver()) {
         isOver = true;
         later(() => {
-          setRanking(battle.ranking().map(({ id, name, isDefeated }) => ({ id, name, isDefeated })));
+          setRanking(
+            battle.ranking().map(({ id, name, isDefeated }) => ({ id, name, isDefeated })),
+          );
           soundEffects.playEndSound();
           setStage('gameover');
         }, 1200);
@@ -553,10 +557,7 @@ function TanksGame() {
               </h3>
               <div className="players-list">
                 {room.players.map((player, index) => (
-                  <div
-                    key={player.id}
-                    className={`player-badge ${player.id === myId ? 'me' : ''}`}
-                  >
+                  <div key={player.id} className={`player-badge ${player.id === myId ? 'me' : ''}`}>
                     <span className="bullet-tank" style={{ backgroundColor: player.color }} />
                     <span dir="auto">{player.name}</span>
                     {player.id === myId && <span>({t('mathRacer.you')})</span>}
@@ -632,7 +633,9 @@ function TanksGame() {
                 </button>
               ))}
             </div>
-            <p className="tanks-help" dir="auto">{t(isOut ? 'tanks.out' : 'tanks.help')}</p>
+            <p className="tanks-help" dir="auto">
+              {t(isOut ? 'tanks.out' : 'tanks.help')}
+            </p>
             {problem && <ReloadCard problem={problem} feedback={feedback} onAnswer={answer} />}
           </div>
         )}

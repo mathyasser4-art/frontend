@@ -16,9 +16,7 @@ function DashboardLoading() {
         <span className="bead bead-yellow"></span>
       </div>
 
-      <p className="loading-text-label">
-        {t('common.loading')}
-      </p>
+      <p className="loading-text-label">{t('common.loading')}</p>
     </div>
   );
 }

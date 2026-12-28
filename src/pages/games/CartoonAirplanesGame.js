@@ -16,8 +16,8 @@ const CartoonAirplanesGame = () => {
   const containerRef = React.useRef(null);
   const [gameState, setGameState] = useState('menu'); // 'menu', 'locked', 'playing'
   const [difficulty, setDifficulty] = useState('0');
-  const iframeUrl = "https://html5.gamemonetize.co/g8ew6t2w53rvjhi59jy4sjfgejhfvakj/";
-  
+  const iframeUrl = 'https://html5.gamemonetize.co/g8ew6t2w53rvjhi59jy4sjfgejhfvakj/';
+
   const [question, setQuestion] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [solvedCount, setSolvedCount] = useState(0);
@@ -86,9 +86,11 @@ const CartoonAirplanesGame = () => {
             <h1>Cartoon Airplanes Puzzle ✈️</h1>
             <p>Solve the math questions to unlock beautiful airplane jigsaw puzzles!</p>
             <div className="unlock-info">
-              <p>Solve <strong>{QUESTIONS_TO_UNLOCK} math questions</strong> to unlock the puzzles!</p>
+              <p>
+                Solve <strong>{QUESTIONS_TO_UNLOCK} math questions</strong> to unlock the puzzles!
+              </p>
             </div>
-            
+
             <div className="difficulty-selection">
               <button className="diff-card easy" onClick={() => startGame('0')}>
                 <span className="lvl">Level 0</span>
@@ -113,8 +115,8 @@ const CartoonAirplanesGame = () => {
         {(gameState === 'playing' || gameState === 'locked') && (
           <div className="game-view-area" ref={containerRef}>
             <FullscreenButton targetRef={containerRef} />
-            {(gameState === 'playing') && (
-              <iframe 
+            {gameState === 'playing' && (
+              <iframe
                 src={iframeUrl}
                 className="airplanes-iframe"
                 title="Cartoon Airplanes"
@@ -127,8 +129,8 @@ const CartoonAirplanesGame = () => {
               />
             )}
 
-            {(gameState === 'locked') && question && (
-              <QuestionOverlay 
+            {gameState === 'locked' && question && (
+              <QuestionOverlay
                 question={question}
                 solvedCount={solvedCount}
                 total={QUESTIONS_TO_UNLOCK}

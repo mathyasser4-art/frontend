@@ -12,7 +12,7 @@ const LiveChatWidget = () => {
   const [userPhone, setUserPhone] = useState(safeLocalStorage.getItem('chatUserPhone') || '');
   const [hasUnread, setHasUnread] = useState(false);
   const messagesEndRef = useRef(null);
-  
+
   // Use a ref to store sessionId to prevent unnecessary re-renders or stale closures
   const sessionIdRef = useRef(safeLocalStorage.getItem('chatSessionId'));
 
@@ -56,7 +56,7 @@ const LiveChatWidget = () => {
       }
       setPosition({
         x: initialOffset.current.x + dx,
-        y: initialOffset.current.y + dy
+        y: initialOffset.current.y + dy,
       });
     };
 
@@ -73,7 +73,7 @@ const LiveChatWidget = () => {
       }
       setPosition({
         x: initialOffset.current.x + dx,
-        y: initialOffset.current.y + dy
+        y: initialOffset.current.y + dy,
       });
       if (e.cancelable) {
         e.preventDefault();
@@ -103,7 +103,7 @@ const LiveChatWidget = () => {
       sessionIdRef.current = 'anon_' + Math.random().toString(36).substring(2, 15);
       safeLocalStorage.setItem('chatSessionId', sessionIdRef.current);
     }
-    
+
     // Initial fetch
     syncChat();
 
@@ -118,7 +118,7 @@ const LiveChatWidget = () => {
     try {
       const response = await fetch(`${API_BASE_URL}/chat/sync/${sessionIdRef.current}`);
       const data = await response.json();
-      
+
       if (data.message === 'success' && data.chat) {
         setMessages(data.chat.messages);
         if (data.chat.unreadByUser && !isOpen) {
@@ -145,7 +145,7 @@ const LiveChatWidget = () => {
     if (!inputText.trim()) return;
 
     const newMsg = { senderRole: 'user', text: inputText, timestamp: new Date() };
-    setMessages(prev => [...prev, newMsg]);
+    setMessages((prev) => [...prev, newMsg]);
     const textToSend = inputText;
     setInputText('');
 
@@ -153,12 +153,12 @@ const LiveChatWidget = () => {
       await fetch(`${API_BASE_URL}/chat/send`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          sessionId: sessionIdRef.current, 
+        body: JSON.stringify({
+          sessionId: sessionIdRef.current,
           text: textToSend,
           userName: userName,
-          userPhone: userPhone
-        })
+          userPhone: userPhone,
+        }),
       });
       // Save to local storage after first successful send
       safeLocalStorage.setItem('chatUserName', userName);
@@ -170,30 +170,39 @@ const LiveChatWidget = () => {
   };
 
   return (
-    <div 
+    <div
       className="live-chat-container"
       style={{ transform: `translate(${position.x}px, ${position.y}px)` }}
     >
       {isOpen && (
         <div className="chat-window">
-          <div 
+          <div
             className="chat-header"
             onMouseDown={handleMouseDown}
             onTouchStart={handleTouchStart}
-            style={{ cursor: isDragging ? 'grabbing' : 'grab', userSelect: 'none', touchAction: 'none' }}
+            style={{
+              cursor: isDragging ? 'grabbing' : 'grab',
+              userSelect: 'none',
+              touchAction: 'none',
+            }}
           >
             <h3>Message Us</h3>
             <button onClick={() => setIsOpen(false)} className="close-btn">
               <X size={20} />
             </button>
           </div>
-          
+
           <div className="chat-messages">
             {messages.length === 0 ? (
-              <p className="no-messages">Have a question? Leave us a message and we'll reply soon!</p>
+              <p className="no-messages">
+                Have a question? Leave us a message and we'll reply soon!
+              </p>
             ) : (
               messages.map((msg, idx) => (
-                <div key={idx} className={`message ${msg.senderRole === 'user' ? 'my-message' : 'admin-message'}`}>
+                <div
+                  key={idx}
+                  className={`message ${msg.senderRole === 'user' ? 'my-message' : 'admin-message'}`}
+                >
                   <p>{msg.text}</p>
                 </div>
               ))
@@ -202,18 +211,19 @@ const LiveChatWidget = () => {
           </div>
 
           <form onSubmit={sendMessage} className="chat-input-area">
-            {(!safeLocalStorage.getItem('chatUserName') || !safeLocalStorage.getItem('chatUserPhone')) && (
+            {(!safeLocalStorage.getItem('chatUserName') ||
+              !safeLocalStorage.getItem('chatUserPhone')) && (
               <div className="chat-user-info">
-                <input 
-                  type="text" 
-                  placeholder="Your Name (Required)" 
+                <input
+                  type="text"
+                  placeholder="Your Name (Required)"
                   value={userName}
                   onChange={(e) => setUserName(e.target.value)}
                   required
                 />
-                <input 
-                  type="tel" 
-                  placeholder="Phone Number (Required)" 
+                <input
+                  type="tel"
+                  placeholder="Phone Number (Required)"
                   value={userPhone}
                   onChange={(e) => setUserPhone(e.target.value)}
                   required
@@ -221,13 +231,16 @@ const LiveChatWidget = () => {
               </div>
             )}
             <div className="input-row">
-              <input 
-                type="text" 
-                placeholder="Type a message..." 
+              <input
+                type="text"
+                placeholder="Type a message..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
               />
-              <button type="submit" disabled={!inputText.trim() || !userName.trim() || !userPhone.trim()}>
+              <button
+                type="submit"
+                disabled={!inputText.trim() || !userName.trim() || !userPhone.trim()}
+              >
                 <Send size={18} />
               </button>
             </div>
@@ -235,8 +248,8 @@ const LiveChatWidget = () => {
         </div>
       )}
 
-      <button 
-        className={`chat-fab ${hasUnread ? 'pulse' : ''}`} 
+      <button
+        className={`chat-fab ${hasUnread ? 'pulse' : ''}`}
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
         onClick={(e) => {

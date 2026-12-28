@@ -25,9 +25,7 @@ function TrialBanner() {
           🎉 Free Trial • {daysLeft} {daysLeft === 1 ? 'day' : 'days'} remaining
         </p>
         <Link to="/pricing" onClick={() => soundEffects.playClick()}>
-          <button className="trial-banner-btn">
-            Upgrade Now
-          </button>
+          <button className="trial-banner-btn">Upgrade Now</button>
         </Link>
       </div>
     </div>

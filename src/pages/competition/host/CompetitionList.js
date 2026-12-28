@@ -140,7 +140,9 @@ function CompetitionList() {
           onConfirm={remove}
           onCancel={stopDeleting}
         >
-          {t(toDelete.status === 'lobby' ? 'battle.host.askCancelText' : 'battle.host.askDeleteText')}
+          {t(
+            toDelete.status === 'lobby' ? 'battle.host.askCancelText' : 'battle.host.askDeleteText',
+          )}
         </ConfirmDialog>
       )}
     </section>

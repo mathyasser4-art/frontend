@@ -33,13 +33,18 @@ function Racer({ player, competition, onKick, onReport }) {
       <span className="battle-racer-state">
         {isDone ? (
           <>
-            <CheckCircle size={18} className="is-good" /> {formatElapsed(player.finishedAt, startedAt)}
+            <CheckCircle size={18} className="is-good" />{' '}
+            {formatElapsed(player.finishedAt, startedAt)}
           </>
         ) : (
           t(player.online === false ? 'battle.host.notHere' : 'battle.host.solving')
         )}
       </span>
-      <button type="button" className="battle-button is-tiny is-danger" onClick={() => onKick(player)}>
+      <button
+        type="button"
+        className="battle-button is-tiny is-danger"
+        onClick={() => onKick(player)}
+      >
         {t('battle.host.remove')}
       </button>
     </li>

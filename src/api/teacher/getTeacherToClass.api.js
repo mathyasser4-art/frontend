@@ -4,29 +4,29 @@ import { safeLocalStorage } from '../../utils/safeStorage';
 const URL = `${API_BASE_URL}/teacher/getTeacherToClass`;
 
 const getTeacherToClass = (setTeacherLoading, setAllTeacher) => {
-    const Token = safeLocalStorage.getItem('O_authWEB');
+  const Token = safeLocalStorage.getItem('O_authWEB');
 
-    setTeacherLoading(true)
-    fetch(`${URL}`, {
-        method: 'get',
-        headers: {
-            'Content-Type': 'application/json',
-            'authrization': `pracYas09${Token}`
-        },
+  setTeacherLoading(true);
+  fetch(`${URL}`, {
+    method: 'get',
+    headers: {
+      'Content-Type': 'application/json',
+      authrization: `pracYas09${Token}`,
+    },
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      if (responseJson.message === 'success') {
+        setTeacherLoading(false);
+        setAllTeacher(responseJson.allTeachers);
+      } else {
+        setTeacherLoading(false);
+      }
     })
-        .then((response) => response.json())
-        .then((responseJson) => {
-            if (responseJson.message === 'success') {
-                setTeacherLoading(false)
-                setAllTeacher(responseJson.allTeachers)
-            } else {
-                setTeacherLoading(false)
-            }
-        })
-        .catch((error) => {
-            console.error(error.message)
-            setTeacherLoading(false)
-        });
-}
+    .catch((error) => {
+      console.error(error.message);
+      setTeacherLoading(false);
+    });
+};
 
 export default getTeacherToClass;

@@ -1,459 +1,469 @@
 .pricing-page-new {
-    min-height: 100vh;
-    background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
-    font-family: 'Outfit', 'Cairo', sans-serif;
-    color: #1e293b;
-    padding-bottom: 5rem;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  font-family: 'Outfit', 'Cairo', sans-serif;
+  color: #1e293b;
+  padding-bottom: 5rem;
 }
 
 .pricing-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
 }
 
 .pricing-header {
-    text-align: center;
-    margin-bottom: 3.5rem;
+  text-align: center;
+  margin-bottom: 3.5rem;
 }
 
 .pricing-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #e0e7ff;
-    color: #4338ca;
-    padding: 6px 16px;
-    border-radius: 9999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    margin-bottom: 1.25rem;
-    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e0e7ff;
+  color: #4338ca;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 4px rgba(99, 102, 241, 0.1);
 }
 
 .pricing-header h1 {
-    font-size: 2.5rem;
-    font-weight: 900;
-    color: #0f172a;
-    margin-bottom: 1rem;
-    line-height: 1.3;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 1rem;
+  line-height: 1.3;
 }
 
 .pricing-header p {
-    font-size: 1.2rem;
-    color: #64748b;
-    max-width: 650px;
-    margin: 0 auto;
+  font-size: 1.2rem;
+  color: #64748b;
+  max-width: 650px;
+  margin: 0 auto;
 }
 
 /* Pricing Grid */
 .pricing-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    align-items: stretch;
-    margin-bottom: 3.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  align-items: stretch;
+  margin-bottom: 3.5rem;
 }
 
 .pricing-card {
-    background: #ffffff;
-    border-radius: 24px;
-    padding: 2.5rem 2rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
-    border: 1px solid #e2e8f0;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    position: relative;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow:
+    0 10px 25px -5px rgba(0, 0, 0, 0.05),
+    0 8px 10px -6px rgba(0, 0, 0, 0.02);
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
 }
 
 .pricing-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.1);
-    border-color: #cbd5e1;
+  transform: translateY(-8px);
+  box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.1);
+  border-color: #cbd5e1;
 }
 
 /* Featured Card (3 Months Term) */
 .pricing-card.featured-card {
-    border: 2px solid #8b5cf6;
-    background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
-    box-shadow: 0 20px 30px -10px rgba(139, 92, 246, 0.2);
-    transform: scale(1.03);
+  border: 2px solid #8b5cf6;
+  background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+  box-shadow: 0 20px 30px -10px rgba(139, 92, 246, 0.2);
+  transform: scale(1.03);
 }
 
 .pricing-card.featured-card:hover {
-    transform: scale(1.05) translateY(-6px);
+  transform: scale(1.05) translateY(-6px);
 }
 
 .popular-badge {
-    position: absolute;
-    top: -16px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.85rem;
-    padding: 6px 16px;
-    border-radius: 9999px;
-    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
-    white-space: nowrap;
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 10px rgba(109, 40, 217, 0.3);
+  white-space: nowrap;
 }
 
 .best-value-badge {
-    position: absolute;
-    top: -16px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    color: #ffffff;
-    font-weight: 800;
-    font-size: 0.85rem;
-    padding: 6px 16px;
-    border-radius: 9999px;
-    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
-    white-space: nowrap;
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+  white-space: nowrap;
 }
 
 .plan-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1.5rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
 .plan-icon-blue {
-    background: #eff6ff;
-    color: #2563eb;
+  background: #eff6ff;
+  color: #2563eb;
 }
 
 .plan-icon-purple {
-    background: #f3e8ff;
-    color: #7c3aed;
+  background: #f3e8ff;
+  color: #7c3aed;
 }
 
 .plan-icon-gold {
-    background: #fef3c7;
-    color: #d97706;
+  background: #fef3c7;
+  color: #d97706;
 }
 
 .plan-title {
-    font-size: 1.45rem;
-    font-weight: 800;
-    color: #0f172a;
-    margin-bottom: 0.5rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
 }
 
 .plan-subtitle {
-    font-size: 0.95rem;
-    color: #64748b;
-    margin-bottom: 1.5rem;
-    min-height: 2.8rem;
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+  min-height: 2.8rem;
 }
 
 .price-tag {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    margin-bottom: 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 0.5rem;
 }
 
 .price-tag .currency {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #475569;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #475569;
 }
 
 .price-tag .amount {
-    font-size: 3.25rem;
-    font-weight: 900;
-    color: #0f172a;
-    line-height: 1;
+  font-size: 3.25rem;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
 }
 
 .price-tag .period {
-    font-size: 1rem;
-    font-weight: 600;
-    color: #64748b;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .savings-badge {
-    display: inline-block;
-    background: #dcfce7;
-    color: #15803d;
-    font-size: 0.85rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
+  display: inline-block;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
 }
 
 .savings-gold {
-    background: #fef3c7;
-    color: #b45309;
+  background: #fef3c7;
+  color: #b45309;
 }
 
 .plan-features {
-    list-style: none;
-    padding: 0;
-    margin: 1.5rem 0 2rem 0;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .plan-features li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.95rem;
-    color: #334155;
-    line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.4;
 }
 
 .feat-check {
-    color: #10b981;
-    flex-shrink: 0;
+  color: #10b981;
+  flex-shrink: 0;
 }
 
 /* CTA Buttons */
 .pricing-cta-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 14px 20px;
-    border-radius: 14px;
-    font-weight: 800;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    cursor: pointer;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 .btn-monthly {
-    background: #f1f5f9;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
 }
 
 .btn-monthly:hover {
-    background: #e2e8f0;
-    color: #0284c7;
+  background: #e2e8f0;
+  color: #0284c7;
 }
 
 .btn-featured {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 6px 18px rgba(109, 40, 217, 0.35);
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.35);
 }
 
 .btn-featured:hover {
-    box-shadow: 0 8px 24px rgba(109, 40, 217, 0.45);
-    filter: brightness(1.05);
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.45);
+  filter: brightness(1.05);
 }
 
 .btn-annual {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
 }
 
 .btn-annual:hover {
-    box-shadow: 0 8px 24px rgba(217, 119, 6, 0.45);
-    filter: brightness(1.05);
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.45);
+  filter: brightness(1.05);
 }
 
 /* Teacher Banner */
 .teacher-group-banner {
-    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
-    color: #ffffff;
-    border-radius: 24px;
-    padding: 3rem 2.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
-    margin-bottom: 3rem;
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+  color: #ffffff;
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  margin-bottom: 3rem;
 }
 
 .teacher-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(255, 255, 255, 0.15);
-    padding: 6px 14px;
-    border-radius: 9999px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
 }
 
 .banner-left h2 {
-    font-size: 1.85rem;
-    font-weight: 800;
-    margin-bottom: 0.75rem;
-    color: #ffffff;
+  font-size: 1.85rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
 }
 
 .banner-left p {
-    font-size: 1.05rem;
-    color: #c7d2fe;
-    max-width: 650px;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: #c7d2fe;
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
 .group-perks {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
 }
 
 .group-perks span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.95rem;
-    color: #e0e7ff;
-    font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: #e0e7ff;
+  font-weight: 600;
 }
 
 .teacher-contact-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    background: #10b981;
-    color: #ffffff;
-    padding: 16px 28px;
-    border-radius: 16px;
-    font-weight: 800;
-    font-size: 1.1rem;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #10b981;
+  color: #ffffff;
+  padding: 16px 28px;
+  border-radius: 16px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
 }
 
 .teacher-contact-btn:hover {
-    background: #059669;
-    transform: scale(1.03);
+  background: #059669;
+  transform: scale(1.03);
 }
 
 /* Payment Methods Box */
 .payment-methods-box {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 2rem;
-    text-align: center;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .payment-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #1e293b;
-    margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin-bottom: 1.25rem;
 }
 
 .payment-badges-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .pay-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    padding: 8px 16px;
-    border-radius: 12px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #334155;
 }
 
 .pay-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
-.pay-dot.vodafone { background: #e60000; }
-.pay-dot.instapay { background: #6366f1; }
-.pay-dot.card { background: #0284c7; }
-.pay-dot.fawry { background: #eab308; }
+.pay-dot.vodafone {
+  background: #e60000;
+}
+.pay-dot.instapay {
+  background: #6366f1;
+}
+.pay-dot.card {
+  background: #0284c7;
+}
+.pay-dot.fawry {
+  background: #eab308;
+}
 
 .activation-note {
-    font-size: 0.95rem;
-    color: #16a34a;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: #16a34a;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
 }
 
 .support-direct {
-    font-size: 0.95rem;
-    color: #64748b;
+  font-size: 0.95rem;
+  color: #64748b;
 }
 
 .tel-link {
-    color: #4f46e5;
-    font-weight: 800;
-    text-decoration: none;
+  color: #4f46e5;
+  font-weight: 800;
+  text-decoration: none;
 }
 
 .tel-link:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 /* Responsive */
 @media (max-width: 1024px) {
-    .pricing-cards-grid {
-        grid-template-columns: 1fr;
-        max-width: 500px;
-        margin-left: auto;
-        margin-right: auto;
-    }
+  .pricing-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-    .pricing-card.featured-card {
-        transform: none;
-    }
+  .pricing-card.featured-card {
+    transform: none;
+  }
 
-    .pricing-card.featured-card:hover {
-        transform: translateY(-8px);
-    }
+  .pricing-card.featured-card:hover {
+    transform: translateY(-8px);
+  }
 
-    .teacher-group-banner {
-        flex-direction: column;
-        text-align: center;
-        padding: 2rem 1.5rem;
-    }
+  .teacher-group-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
 
-    .group-perks {
-        justify-content: center;
-    }
+  .group-perks {
+    justify-content: center;
+  }
 
-    .banner-left p {
-        margin-left: auto;
-        margin-right: auto;
-    }
+  .banner-left p {
+    margin-left: auto;
+    margin-right: auto;
+  }
 }

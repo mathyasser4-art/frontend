@@ -69,7 +69,7 @@
   gap: 1rem;
   font-size: 1.5rem;
   font-weight: 900;
-  box-shadow: 0 8px 0 rgba(0,0,0,0.1);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.1);
 }
 
 /* Premium Game Area */
@@ -104,8 +104,15 @@
 }
 
 @keyframes sunPulse {
-  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 40px #fde047); }
-  50% { transform: scale(1.15); filter: drop-shadow(0 0 60px #fde047); }
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 40px #fde047);
+  }
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 60px #fde047);
+  }
 }
 
 .sun-glow-bright {
@@ -133,28 +140,81 @@
   animation: floatClouds 20s infinite linear;
 }
 
-.cloud-p::before, .cloud-p::after {
+.cloud-p::before,
+.cloud-p::after {
   content: '';
   position: absolute;
   background: inherit;
   border-radius: 50%;
 }
 
-.p1 { width: 120px; height: 40px; top: 10%; left: 10%; animation-duration: 35s; }
-.p1::before { width: 60px; height: 60px; top: -30px; left: 15px; }
-.p1::after { width: 50px; height: 50px; top: -20px; left: 45px; }
+.p1 {
+  width: 120px;
+  height: 40px;
+  top: 10%;
+  left: 10%;
+  animation-duration: 35s;
+}
+.p1::before {
+  width: 60px;
+  height: 60px;
+  top: -30px;
+  left: 15px;
+}
+.p1::after {
+  width: 50px;
+  height: 50px;
+  top: -20px;
+  left: 45px;
+}
 
-.p2 { width: 100px; height: 30px; top: 25%; left: 50%; animation-duration: 25s; }
-.p2::before { width: 50px; height: 50px; top: -25px; left: 10px; }
-.p2::after { width: 40px; height: 40px; top: -15px; left: 40px; }
+.p2 {
+  width: 100px;
+  height: 30px;
+  top: 25%;
+  left: 50%;
+  animation-duration: 25s;
+}
+.p2::before {
+  width: 50px;
+  height: 50px;
+  top: -25px;
+  left: 10px;
+}
+.p2::after {
+  width: 40px;
+  height: 40px;
+  top: -15px;
+  left: 40px;
+}
 
-.p3 { width: 150px; height: 50px; top: 15%; left: 80%; animation-duration: 45s; }
-.p3::before { width: 70px; height: 70px; top: -35px; left: 20px; }
-.p3::after { width: 60px; height: 60px; top: -25px; left: 60px; }
+.p3 {
+  width: 150px;
+  height: 50px;
+  top: 15%;
+  left: 80%;
+  animation-duration: 45s;
+}
+.p3::before {
+  width: 70px;
+  height: 70px;
+  top: -35px;
+  left: 20px;
+}
+.p3::after {
+  width: 60px;
+  height: 60px;
+  top: -25px;
+  left: 60px;
+}
 
 @keyframes floatClouds {
-  from { transform: translateX(1200px); }
-  to { transform: translateX(-400px); }
+  from {
+    transform: translateX(1200px);
+  }
+  to {
+    transform: translateX(-400px);
+  }
 }
 
 /* Mountains */
@@ -175,7 +235,29 @@
 
 .mountain-p.far {
   background: linear-gradient(to top, #93c5fd 0%, transparent 100%);
-  clip-path: polygon(0% 100%, 5% 40%, 10% 80%, 15% 20%, 20% 60%, 25% 10%, 30% 70%, 35% 30%, 40% 90%, 45% 40%, 50% 100%, 55% 40%, 60% 80%, 65% 20%, 70% 60%, 75% 10%, 80% 70%, 85% 30%, 90% 90%, 95% 40%, 100% 100%);
+  clip-path: polygon(
+    0% 100%,
+    5% 40%,
+    10% 80%,
+    15% 20%,
+    20% 60%,
+    25% 10%,
+    30% 70%,
+    35% 30%,
+    40% 90%,
+    45% 40%,
+    50% 100%,
+    55% 40%,
+    60% 80%,
+    65% 20%,
+    70% 60%,
+    75% 10%,
+    80% 70%,
+    85% 30%,
+    90% 90%,
+    95% 40%,
+    100% 100%
+  );
   opacity: 0.4;
   animation: scrollBG 60s infinite linear;
 }
@@ -183,14 +265,30 @@
 .mountain-p.mid {
   height: 200px;
   background: linear-gradient(to top, #60a5fa 0%, transparent 100%);
-  clip-path: polygon(0% 100%, 10% 30%, 20% 70%, 30% 10%, 40% 60%, 50% 20%, 60% 80%, 70% 40%, 80% 90%, 90% 50%, 100% 100%);
+  clip-path: polygon(
+    0% 100%,
+    10% 30%,
+    20% 70%,
+    30% 10%,
+    40% 60%,
+    50% 20%,
+    60% 80%,
+    70% 40%,
+    80% 90%,
+    90% 50%,
+    100% 100%
+  );
   opacity: 0.6;
   animation: scrollBG 40s infinite linear;
 }
 
 @keyframes scrollBG {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Ground World */
@@ -211,10 +309,12 @@
 .surface-part {
   background: #4ade80;
   border-top: 8px solid #22c55e;
-  box-shadow: inset 0 -15px 0 rgba(0,0,0,0.05);
+  box-shadow: inset 0 -15px 0 rgba(0, 0, 0, 0.05);
 }
 
-.surface-part.full { width: 100%; }
+.surface-part.full {
+  width: 100%;
+}
 
 .surface-gap {
   background: transparent;
@@ -224,8 +324,11 @@
 .surface-gap::after {
   content: '';
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, transparent 100%);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, transparent 100%);
 }
 
 /* Bunny */
@@ -241,7 +344,7 @@
 .bunny-svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 12px 20px rgba(0,0,0,0.15));
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.15));
 }
 
 .bunny-node.running .bunny-svg {
@@ -249,8 +352,12 @@
 }
 
 @keyframes bunnyRunAnim {
-  from { transform: translateY(0) rotate(-2deg); }
-  to { transform: translateY(-12px) rotate(2deg); }
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-12px) rotate(2deg);
+  }
 }
 
 .bunny-node.jumping {
@@ -258,12 +365,28 @@
 }
 
 @keyframes premiumJump {
-  0% { bottom: 120px; transform: rotate(0deg) scale(1); }
-  25% { transform: rotate(12deg) scale(1.05); }
-  45% { bottom: 345px; transform: rotate(6deg) scale(1.08); }
-  55% { bottom: 345px; transform: rotate(0deg) scale(1.08); }
-  75% { transform: rotate(-4deg) scale(1.02); }
-  100% { bottom: 120px; transform: rotate(0deg) scale(1); }
+  0% {
+    bottom: 120px;
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(12deg) scale(1.05);
+  }
+  45% {
+    bottom: 345px;
+    transform: rotate(6deg) scale(1.08);
+  }
+  55% {
+    bottom: 345px;
+    transform: rotate(0deg) scale(1.08);
+  }
+  75% {
+    transform: rotate(-4deg) scale(1.02);
+  }
+  100% {
+    bottom: 120px;
+    transform: rotate(0deg) scale(1);
+  }
 }
 
 /* Abacus Grid Table in Cave Runner */
@@ -302,8 +425,15 @@
 }
 
 @keyframes premiumFall {
-  0% { bottom: 120px; transform: rotate(0deg); }
-  100% { bottom: 0; transform: rotate(90deg); opacity: 0; }
+  0% {
+    bottom: 120px;
+    transform: rotate(0deg);
+  }
+  100% {
+    bottom: 0;
+    transform: rotate(90deg);
+    opacity: 0;
+  }
 }
 
 /* Obstacles & Collectibles */
@@ -315,10 +445,12 @@
   z-index: 15;
 }
 
-.rock-svg, .tree-svg, .fire-svg {
+.rock-svg,
+.tree-svg,
+.fire-svg {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
 }
 
 .tree-svg {
@@ -332,8 +464,14 @@
 }
 
 @keyframes fireFlicker {
-  from { transform: scale(1); filter: drop-shadow(0 0 10px #ef4444); }
-  to { transform: scale(1.05); filter: drop-shadow(0 0 20px #f59e0b); }
+  from {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px #ef4444);
+  }
+  to {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 20px #f59e0b);
+  }
 }
 
 .collectible-node {
@@ -352,8 +490,13 @@
 }
 
 @keyframes floatCollect {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-20px) rotate(15deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(15deg);
+  }
 }
 
 /* Math Overlay */
@@ -378,7 +521,7 @@
   width: 90%;
   max-width: 480px;
   text-align: center;
-  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
   border: 4px solid #f1f5f9;
   animation: cardScaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   display: flex !important;
@@ -428,8 +571,14 @@
 }
 
 @keyframes cardScaleIn {
-  from { transform: scale(0.8); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .math-title {
@@ -555,12 +704,26 @@
   transition: transform 0.2s;
 }
 
-.lvl-btn:hover { transform: translateY(-5px); }
+.lvl-btn:hover {
+  transform: translateY(-5px);
+}
 
-.l0 { background: #22c55e; box-shadow: 0 8px 0 #16a34a; }
-.l1 { background: #fbbf24; box-shadow: 0 8px 0 #d97706; }
-.l2 { background: #f87171; box-shadow: 0 8px 0 #dc2626; }
-.l3 { background: #818cf8; box-shadow: 0 8px 0 #4f46e5; }
+.l0 {
+  background: #22c55e;
+  box-shadow: 0 8px 0 #16a34a;
+}
+.l1 {
+  background: #fbbf24;
+  box-shadow: 0 8px 0 #d97706;
+}
+.l2 {
+  background: #f87171;
+  box-shadow: 0 8px 0 #dc2626;
+}
+.l3 {
+  background: #818cf8;
+  box-shadow: 0 8px 0 #4f46e5;
+}
 
 .retry-btn {
   margin-top: 2rem;
@@ -590,22 +753,22 @@
   .game-wrapper {
     padding: 0.5rem;
   }
-  
+
   .game-header-top {
     padding: 0 0.5rem;
     gap: 0.5rem;
   }
-  
+
   .back-btn {
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
   }
-  
+
   .score-board {
     padding: 0.5rem 1.2rem;
     font-size: 1.1rem;
   }
-  
+
   .game-area-premium {
     min-height: 350px;
     height: 60vh;
@@ -615,7 +778,7 @@
     width: 100% !important;
     touch-action: none;
   }
-  
+
   .bunny-node {
     width: 60px;
     height: 50px;
@@ -628,30 +791,46 @@
   }
 
   @keyframes premiumJumpMobile {
-    0% { bottom: 60px; transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(12deg) scale(1.05); }
-    45% { bottom: 195px; transform: rotate(6deg) scale(1.08); }
-    55% { bottom: 195px; transform: rotate(0deg) scale(1.08); }
-    75% { transform: rotate(-4deg) scale(1.02); }
-    100% { bottom: 60px; transform: rotate(0deg) scale(1); }
+    0% {
+      bottom: 60px;
+      transform: rotate(0deg) scale(1);
+    }
+    25% {
+      transform: rotate(12deg) scale(1.05);
+    }
+    45% {
+      bottom: 195px;
+      transform: rotate(6deg) scale(1.08);
+    }
+    55% {
+      bottom: 195px;
+      transform: rotate(0deg) scale(1.08);
+    }
+    75% {
+      transform: rotate(-4deg) scale(1.02);
+    }
+    100% {
+      bottom: 60px;
+      transform: rotate(0deg) scale(1);
+    }
   }
-  
+
   .ground-world {
     height: 60px;
   }
-  
+
   .obstacle-node {
     width: 50px;
     height: 50px;
     bottom: 60px;
   }
-  
+
   .collectible-node {
     width: 40px;
     height: 40px;
     bottom: 120px;
   }
-  
+
   .math-card {
     padding: 0.6rem 0.8rem !important;
     border-radius: 16px !important;
@@ -660,37 +839,37 @@
     max-width: 100% !important;
     gap: 0.5rem !important;
   }
-  
+
   .math-overlay-modern {
     bottom: 160px;
     left: 20%;
   }
-  
+
   .math-title {
     font-size: 0.75rem !important;
   }
-  
+
   .math-q {
     font-size: 1.15rem !important;
     line-height: 1.12 !important;
     margin-bottom: 0 !important;
   }
-  
+
   .math-opts {
     gap: 4px !important;
   }
-  
+
   .math-opts button {
     padding: 5px 6px !important;
     font-size: 0.9rem !important;
     border-radius: 10px !important;
     box-shadow: 0 2px 0 #cbd5e1 !important;
   }
-  
+
   .game-logo {
     font-size: 3rem;
   }
-  
+
   .lvl-btn {
     padding: 1.2rem;
     font-size: 1.2rem;
@@ -701,11 +880,11 @@
   .game-area-premium {
     min-height: 450px;
   }
-  
+
   .math-q {
     font-size: 0.95rem !important;
   }
-  
+
   .math-opts button {
     padding: 4px 5px !important;
     font-size: 0.82rem !important;
@@ -715,7 +894,8 @@
     grid-template-columns: 1fr;
   }
 
-  .math-card, .menu-inner {
+  .math-card,
+  .menu-inner {
     max-width: 100%;
     width: 95%;
   }

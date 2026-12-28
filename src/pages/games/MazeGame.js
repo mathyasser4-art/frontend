@@ -2,15 +2,33 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
-import WorksheetChoice, { useGameWorksheet } from '../../components/worksheetPicker/WorksheetChoice';
+import WorksheetChoice, {
+  useGameWorksheet,
+} from '../../components/worksheetPicker/WorksheetChoice';
 import soundEffects from '../../utils/soundEffects';
-import { ChevronLeft, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, RefreshCcw, Loader2, Volume2, VolumeX, Trophy, Clock, Key, Snowflake, Gem } from 'lucide-react';
+import {
+  ChevronLeft,
+  ArrowUp,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  RefreshCcw,
+  Loader2,
+  Volume2,
+  VolumeX,
+  Trophy,
+  Clock,
+  Key,
+  Snowflake,
+  Gem,
+} from 'lucide-react';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
 import './MazeGame.css';
 import { asColumn, getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
 
-const CHARACTER_URL = 'https://api.dicebear.com/7.x/bottts/svg?seed=toothpaste&backgroundColor=b6e3f4';
+const CHARACTER_URL =
+  'https://api.dicebear.com/7.x/bottts/svg?seed=toothpaste&backgroundColor=b6e3f4';
 
 const generateDoorQuestionData = (index, customQs, diff) => {
   if (customQs && customQs.length > 0) {
@@ -45,7 +63,7 @@ const generateDoorQuestionData = (index, customQs, diff) => {
     gridRows: null,
     options: q.options,
     answer: q.answer,
-    isOpen: false
+    isOpen: false,
   };
 };
 
@@ -55,13 +73,14 @@ const generateMaze = (width, height, customQs, diff) => {
     const row = [];
     for (let x = 0; x < width; x++) {
       row.push({
-        x, y,
+        x,
+        y,
         walls: { top: true, right: true, bottom: true, left: true },
         visited: false,
         isDoor: false,
         doorData: null,
         isGoal: false,
-        hasGem: false
+        hasGem: false,
       });
     }
     grid.push(row);
@@ -75,17 +94,31 @@ const generateMaze = (width, height, customQs, diff) => {
     const neighbors = [];
     const { x, y } = cell;
     if (y > 0 && !grid[y - 1][x].visited) neighbors.push({ cell: grid[y - 1][x], dir: 'top' });
-    if (x < width - 1 && !grid[y][x + 1].visited) neighbors.push({ cell: grid[y][x + 1], dir: 'right' });
-    if (y < height - 1 && !grid[y + 1][x].visited) neighbors.push({ cell: grid[y + 1][x], dir: 'bottom' });
+    if (x < width - 1 && !grid[y][x + 1].visited)
+      neighbors.push({ cell: grid[y][x + 1], dir: 'right' });
+    if (y < height - 1 && !grid[y + 1][x].visited)
+      neighbors.push({ cell: grid[y + 1][x], dir: 'bottom' });
     if (x > 0 && !grid[y][x - 1].visited) neighbors.push({ cell: grid[y][x - 1], dir: 'left' });
     return neighbors;
   };
 
   const removeWall = (a, b, dir) => {
-    if (dir === 'top') { a.walls.top = false; b.walls.bottom = false; }
-    if (dir === 'right') { a.walls.right = false; b.walls.left = false; }
-    if (dir === 'bottom') { a.walls.bottom = false; b.walls.top = false; }
-    if (dir === 'left') { a.walls.left = false; b.walls.right = false; }
+    if (dir === 'top') {
+      a.walls.top = false;
+      b.walls.bottom = false;
+    }
+    if (dir === 'right') {
+      a.walls.right = false;
+      b.walls.left = false;
+    }
+    if (dir === 'bottom') {
+      a.walls.bottom = false;
+      b.walls.top = false;
+    }
+    if (dir === 'left') {
+      a.walls.left = false;
+      b.walls.right = false;
+    }
   };
 
   while (true) {
@@ -102,7 +135,7 @@ const generateMaze = (width, height, customQs, diff) => {
       break;
     }
   }
-  
+
   // Set goal
   grid[height - 1][width - 1].isGoal = true;
 
@@ -120,18 +153,18 @@ const generateMaze = (width, height, customQs, diff) => {
   // Place random doors with custom questions
   const numDoors = diff === '0' ? 2 : diff === '1' ? 3 : diff === '2' ? 4 : 5;
   let doorsPlaced = 0;
-  while(doorsPlaced < numDoors) {
-     const rx = Math.floor(Math.random() * width);
-     const ry = Math.floor(Math.random() * height);
-     if ((rx === 0 && ry === 0) || (rx === width-1 && ry === height-1)) continue;
-     if (!grid[ry][rx].isDoor) {
-       grid[ry][rx].isDoor = true;
-       grid[ry][rx].hasGem = false;
-       grid[ry][rx].doorData = { ...generateDoorQuestionData(qIdx++, customQs, diff), x: rx, y: ry };
-       doorsPlaced++;
-     }
+  while (doorsPlaced < numDoors) {
+    const rx = Math.floor(Math.random() * width);
+    const ry = Math.floor(Math.random() * height);
+    if ((rx === 0 && ry === 0) || (rx === width - 1 && ry === height - 1)) continue;
+    if (!grid[ry][rx].isDoor) {
+      grid[ry][rx].isDoor = true;
+      grid[ry][rx].hasGem = false;
+      grid[ry][rx].doorData = { ...generateDoorQuestionData(qIdx++, customQs, diff), x: rx, y: ry };
+      doorsPlaced++;
+    }
   }
-  
+
   return grid;
 };
 
@@ -145,7 +178,7 @@ function MazeGame() {
   const [difficulty, setDifficulty] = useState('0');
   const [level, setLevel] = useState(1);
   const totalLevels = 10;
-  
+
   // Gameplay & Stats
   const [score, setScore] = useState(0);
   const [gemsCollected, setGemsCollected] = useState(0);
@@ -182,10 +215,10 @@ function MazeGame() {
     setPowerTimeFreeze(1);
     setIsTimeFrozen(false);
     setShowPathHelper(false);
-    
+
     const size = diff === '0' ? 8 : diff === '1' ? 10 : diff === '2' ? 12 : 14;
     const newGrid = generateMaze(size, size, customQuestions, diff);
-    
+
     setGrid(newGrid);
     setPlayerPos({ x: 0, y: 0 });
     setGameState('playing');
@@ -193,10 +226,10 @@ function MazeGame() {
 
   const nextLevel = () => {
     if (level < totalLevels) {
-      setLevel(prev => prev + 1);
+      setLevel((prev) => prev + 1);
       const size = difficulty === '0' ? 8 : difficulty === '1' ? 10 : difficulty === '2' ? 12 : 14;
       const newGrid = generateMaze(size, size, customQuestions, difficulty);
-      
+
       setGrid(newGrid);
       setPlayerPos({ x: 0, y: 0 });
       setGameState('playing');
@@ -206,57 +239,72 @@ function MazeGame() {
     }
   };
 
-  const handleMove = useCallback((dx, dy) => {
-    if (gameState !== 'playing') return;
+  const handleMove = useCallback(
+    (dx, dy) => {
+      if (gameState !== 'playing') return;
 
-    const cell = grid[playerPos.y]?.[playerPos.x];
-    if (!cell) return;
+      const cell = grid[playerPos.y]?.[playerPos.x];
+      if (!cell) return;
 
-    if (dx === 0 && dy === -1 && cell.walls.top) { if (isSoundEnabled) soundEffects.playWrong(); return; }
-    if (dx === 1 && dy === 0 && cell.walls.right) { if (isSoundEnabled) soundEffects.playWrong(); return; }
-    if (dx === 0 && dy === 1 && cell.walls.bottom) { if (isSoundEnabled) soundEffects.playWrong(); return; }
-    if (dx === -1 && dy === 0 && cell.walls.left) { if (isSoundEnabled) soundEffects.playWrong(); return; }
+      if (dx === 0 && dy === -1 && cell.walls.top) {
+        if (isSoundEnabled) soundEffects.playWrong();
+        return;
+      }
+      if (dx === 1 && dy === 0 && cell.walls.right) {
+        if (isSoundEnabled) soundEffects.playWrong();
+        return;
+      }
+      if (dx === 0 && dy === 1 && cell.walls.bottom) {
+        if (isSoundEnabled) soundEffects.playWrong();
+        return;
+      }
+      if (dx === -1 && dy === 0 && cell.walls.left) {
+        if (isSoundEnabled) soundEffects.playWrong();
+        return;
+      }
 
-    const newX = playerPos.x + dx;
-    const newY = playerPos.y + dy;
+      const newX = playerPos.x + dx;
+      const newY = playerPos.y + dy;
 
-    if (newX < 0 || newX >= grid[0].length || newY < 0 || newY >= grid.length) return;
+      if (newX < 0 || newX >= grid[0].length || newY < 0 || newY >= grid.length) return;
 
-    const targetCell = grid[newY][newX];
+      const targetCell = grid[newY][newX];
 
-    // Check locked door
-    if (targetCell.isDoor && !targetCell.doorData.isOpen) {
-      setCurrentDoor(targetCell.doorData);
-      setGameState('door-modal');
-      if (isSoundEnabled) soundEffects.playClick();
-      return;
-    }
+      // Check locked door
+      if (targetCell.isDoor && !targetCell.doorData.isOpen) {
+        setCurrentDoor(targetCell.doorData);
+        setGameState('door-modal');
+        if (isSoundEnabled) soundEffects.playClick();
+        return;
+      }
 
-    // Check gem collection
-    if (targetCell.hasGem) {
-      if (isSoundEnabled) soundEffects.playNumberClick();
-      setScore(s => s + 25);
-      setTimeLeft(t => t + 5);
-      setGemsCollected(g => g + 1);
-      setGrid(prev => {
-        const updated = prev.map(r => r.map(c => ({ ...c })));
-        updated[newY][newX].hasGem = false;
-        return updated;
-      });
-    }
+      // Check gem collection
+      if (targetCell.hasGem) {
+        if (isSoundEnabled) soundEffects.playNumberClick();
+        setScore((s) => s + 25);
+        setTimeLeft((t) => t + 5);
+        setGemsCollected((g) => g + 1);
+        setGrid((prev) => {
+          const updated = prev.map((r) => r.map((c) => ({ ...c })));
+          updated[newY][newX].hasGem = false;
+          return updated;
+        });
+      }
 
-    // Check goal cell
-    if (targetCell.isGoal) {
+      // Check goal cell
+      if (targetCell.isGoal) {
+        setPlayerPos({ x: newX, y: newY });
+        if (isSoundEnabled) soundEffects.playCorrect();
+        setTimeout(nextLevel, 300);
+        return;
+      }
+
       setPlayerPos({ x: newX, y: newY });
-      if (isSoundEnabled) soundEffects.playCorrect();
-      setTimeout(nextLevel, 300);
-      return;
-    }
-
-    setPlayerPos({ x: newX, y: newY });
-    if (isSoundEnabled) soundEffects.playClick();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
-  }, [gameState, playerPos, grid, isSoundEnabled, level, difficulty]);
+      if (isSoundEnabled) soundEffects.playClick();
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
+    },
+    [gameState, playerPos, grid, isSoundEnabled, level, difficulty],
+  );
 
   // Touch Swipe Gesture Handlers for Mobile
   const handleTouchStart = (e) => {
@@ -274,11 +322,13 @@ function MazeGame() {
 
     if (Math.max(absX, absY) > 30) {
       if (absX > absY) {
-        if (dx > 0) handleMove(1, 0); // Swipe Right
-        else handleMove(-1, 0);       // Swipe Left
+        if (dx > 0)
+          handleMove(1, 0); // Swipe Right
+        else handleMove(-1, 0); // Swipe Left
       } else {
-        if (dy > 0) handleMove(0, 1);  // Swipe Down
-        else handleMove(0, -1);       // Swipe Up
+        if (dy > 0)
+          handleMove(0, 1); // Swipe Down
+        else handleMove(0, -1); // Swipe Up
       }
     }
   };
@@ -287,7 +337,22 @@ function MazeGame() {
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (gameState !== 'playing') return;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd', 'W', 'A', 'S', 'D'].includes(e.key)) {
+      if (
+        [
+          'ArrowUp',
+          'ArrowDown',
+          'ArrowLeft',
+          'ArrowRight',
+          'w',
+          'a',
+          's',
+          'd',
+          'W',
+          'A',
+          'S',
+          'D',
+        ].includes(e.key)
+      ) {
         e.preventDefault();
       }
       if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') handleMove(0, -1);
@@ -304,7 +369,7 @@ function MazeGame() {
   useEffect(() => {
     if (gameState === 'playing' && !isTimeFrozen) {
       timerRef.current = setInterval(() => {
-        setTimeLeft(prev => {
+        setTimeLeft((prev) => {
           if (prev <= 1) {
             clearInterval(timerRef.current);
             setGameState('won');
@@ -331,14 +396,14 @@ function MazeGame() {
 
     if (isCorrect) {
       if (isSoundEnabled) soundEffects.playCorrect();
-      setScore(s => s + 50);
-      
-      setGrid(prev => {
-        const updated = prev.map(r => r.map(c => ({ ...c })));
+      setScore((s) => s + 50);
+
+      setGrid((prev) => {
+        const updated = prev.map((r) => r.map((c) => ({ ...c })));
         updated[currentDoor.y][currentDoor.x].doorData.isOpen = true;
         return updated;
       });
-      
+
       setPlayerPos({ x: currentDoor.x, y: currentDoor.y });
       setGameState('playing');
       setCurrentDoor(null);
@@ -354,9 +419,9 @@ function MazeGame() {
   const useMasterKey = () => {
     if (powerKeys > 0 && currentDoor) {
       soundEffects.playCorrect();
-      setPowerKeys(k => k - 1);
-      setGrid(prev => {
-        const updated = prev.map(r => r.map(c => ({ ...c })));
+      setPowerKeys((k) => k - 1);
+      setGrid((prev) => {
+        const updated = prev.map((r) => r.map((c) => ({ ...c })));
         updated[currentDoor.y][currentDoor.x].doorData.isOpen = true;
         return updated;
       });
@@ -371,7 +436,7 @@ function MazeGame() {
   const useTimeFreeze = () => {
     if (powerTimeFreeze > 0 && !isTimeFrozen) {
       soundEffects.playClick();
-      setPowerTimeFreeze(f => f - 1);
+      setPowerTimeFreeze((f) => f - 1);
       setIsTimeFrozen(true);
       setTimeout(() => setIsTimeFrozen(false), 10000);
     }
@@ -386,49 +451,49 @@ function MazeGame() {
     <div className="maze-game-wrapper">
       <MobileNav role="Student" />
       <Navbar />
-      
+
       <div className="maze-main-container">
         {gameState === 'menu' ? (
           <div className="maze-menu-modern">
-             <div className="menu-card" style={{ maxWidth: '540px' }}>
-                <div className="menu-icon-wrapper">
-                   <Trophy size={64} color="#a855f7" />
+            <div className="menu-card" style={{ maxWidth: '540px' }}>
+              <div className="menu-icon-wrapper">
+                <Trophy size={64} color="#a855f7" />
+              </div>
+              <h1>MAZE GAME</h1>
+              <p>{t('mazeGame.subtitle')}</p>
+
+              <WorksheetChoice worksheet={worksheet} onChange={setWorksheet} color="#8b5cf6" />
+
+              {customQuestions && (
+                <div className="difficulty-grid">
+                  <button className="diff-card level-0" onClick={() => startGame('0')}>
+                    <span className="lvl">Level 0</span>
+                    <span className="desc">Easy (8x8)</span>
+                  </button>
+                  <button className="diff-card level-1" onClick={() => startGame('1')}>
+                    <span className="lvl">Level 1</span>
+                    <span className="desc">Normal (10x10)</span>
+                  </button>
+                  <button className="diff-card level-2" onClick={() => startGame('2')}>
+                    <span className="lvl">Level 2</span>
+                    <span className="desc">Hard (12x12)</span>
+                  </button>
+                  <button className="diff-card level-3" onClick={() => startGame('3')}>
+                    <span className="lvl">Level 3</span>
+                    <span className="desc">Expert (14x14)</span>
+                  </button>
                 </div>
-                <h1>MAZE GAME</h1>
-                <p>{t('mazeGame.subtitle')}</p>
+              )}
 
-                <WorksheetChoice worksheet={worksheet} onChange={setWorksheet} color="#8b5cf6" />
-
-                {customQuestions && (
-                  <div className="difficulty-grid">
-                    <button className="diff-card level-0" onClick={() => startGame('0')}>
-                      <span className="lvl">Level 0</span>
-                      <span className="desc">Easy (8x8)</span>
-                    </button>
-                    <button className="diff-card level-1" onClick={() => startGame('1')}>
-                      <span className="lvl">Level 1</span>
-                      <span className="desc">Normal (10x10)</span>
-                    </button>
-                    <button className="diff-card level-2" onClick={() => startGame('2')}>
-                      <span className="lvl">Level 2</span>
-                      <span className="desc">Hard (12x12)</span>
-                    </button>
-                    <button className="diff-card level-3" onClick={() => startGame('3')}>
-                      <span className="lvl">Level 3</span>
-                      <span className="desc">Expert (14x14)</span>
-                    </button>
-                  </div>
-                )}
-
-                <button onClick={() => navigate(-1)} className="back-link">
-                  <ChevronLeft size={20} /> Back to Games
-                </button>
-             </div>
+              <button onClick={() => navigate(-1)} className="back-link">
+                <ChevronLeft size={20} /> Back to Games
+              </button>
+            </div>
           </div>
         ) : gameState === 'loading' ? (
           <div className="maze-loading">
-             <Loader2 size={64} className="animate-spin" color="#a855f7" />
-             <h2>Preparing Maze...</h2>
+            <Loader2 size={64} className="animate-spin" color="#a855f7" />
+            <h2>Preparing Maze...</h2>
           </div>
         ) : (
           <div className="maze-game-layout">
@@ -442,12 +507,14 @@ function MazeGame() {
                 {/* Score & Gems */}
                 <div className="hud-chip gem-chip">
                   <Gem size={20} color="#a855f7" />
-                  <span>{score} ({gemsCollected} 💎)</span>
+                  <span>
+                    {score} ({gemsCollected} 💎)
+                  </span>
                 </div>
 
                 {/* Power-up Chips */}
                 <div className="hud-powerups">
-                  <button 
+                  <button
                     className={`power-chip ${powerTimeFreeze > 0 ? 'active' : 'empty'}`}
                     onClick={useTimeFreeze}
                     title="Freeze Time (10s)"
@@ -456,14 +523,18 @@ function MazeGame() {
                     <span>{powerTimeFreeze}</span>
                   </button>
                 </div>
-                
+
                 <div className={`hud-timer ${isTimeFrozen ? 'frozen' : ''}`}>
                   <Clock size={22} />
-                  <span>{formatTime(timeLeft)} {isTimeFrozen && '❄️'}</span>
+                  <span>
+                    {formatTime(timeLeft)} {isTimeFrozen && '❄️'}
+                  </span>
                 </div>
-                
+
                 <div className="hud-level">
-                  <span>Level {level}/{totalLevels}</span>
+                  <span>
+                    Level {level}/{totalLevels}
+                  </span>
                 </div>
               </div>
 
@@ -472,20 +543,21 @@ function MazeGame() {
                 👉 Swipe anywhere on maze or use D-Pad below to move!
               </div>
 
-              <div 
+              <div
                 className="maze-viewport"
                 onTouchStart={handleTouchStart}
                 onTouchEnd={handleTouchEnd}
               >
                 <div className="maze-grid-wrapper">
                   <div className="start-arrow">⬇ START</div>
-                  <div className={`maze-render-grid grid-size-${grid?.length || 8}`} 
-                    style={{ 
+                  <div
+                    className={`maze-render-grid grid-size-${grid?.length || 8}`}
+                    style={{
                       gridTemplateColumns: `repeat(${grid[0]?.length || 0}, 1fr)`,
-                      gridTemplateRows: `repeat(${grid?.length || 0}, 1fr)`
+                      gridTemplateRows: `repeat(${grid?.length || 0}, 1fr)`,
                     }}
                   >
-                    {grid.map((row, y) => (
+                    {grid.map((row, y) =>
                       row.map((cell, x) => {
                         const isPlayer = playerPos.x === x && playerPos.y === y;
                         const classes = [];
@@ -493,7 +565,7 @@ function MazeGame() {
                         if (cell.walls.right) classes.push('w-r');
                         if (cell.walls.bottom) classes.push('w-b');
                         if (cell.walls.left) classes.push('w-l');
-                        
+
                         return (
                           <div key={`${x}-${y}`} className={`m-cell ${classes.join(' ')}`}>
                             {isPlayer && (
@@ -502,17 +574,15 @@ function MazeGame() {
                                 <div className="hero-avatar">🤖</div>
                               </div>
                             )}
-                            {cell.hasGem && !isPlayer && (
-                              <div className="m-gem">💎</div>
-                            )}
+                            {cell.hasGem && !isPlayer && <div className="m-gem">💎</div>}
                             {cell.isDoor && !cell.doorData.isOpen && !isPlayer && (
                               <div className="m-door">🔒</div>
                             )}
                             {cell.isGoal && <div className="m-goal">🏁</div>}
                           </div>
                         );
-                      })
-                    ))}
+                      }),
+                    )}
                   </div>
                 </div>
               </div>
@@ -548,12 +618,20 @@ function MazeGame() {
 
               <div className="sidebar-controls">
                 <div className="dpad-modern">
-                  <button className="d-up" onClick={() => handleMove(0, -1)} aria-label="Up"><ArrowUp /></button>
+                  <button className="d-up" onClick={() => handleMove(0, -1)} aria-label="Up">
+                    <ArrowUp />
+                  </button>
                   <div className="d-mid">
-                    <button className="d-left" onClick={() => handleMove(-1, 0)} aria-label="Left"><ArrowLeft /></button>
-                    <button className="d-right" onClick={() => handleMove(1, 0)} aria-label="Right"><ArrowRight /></button>
+                    <button className="d-left" onClick={() => handleMove(-1, 0)} aria-label="Left">
+                      <ArrowLeft />
+                    </button>
+                    <button className="d-right" onClick={() => handleMove(1, 0)} aria-label="Right">
+                      <ArrowRight />
+                    </button>
                   </div>
-                  <button className="d-down" onClick={() => handleMove(0, 1)} aria-label="Down"><ArrowDown /></button>
+                  <button className="d-down" onClick={() => handleMove(0, 1)} aria-label="Down">
+                    <ArrowDown />
+                  </button>
                 </div>
               </div>
             </div>
@@ -569,7 +647,11 @@ function MazeGame() {
                   <div className="math-title">🔒 LOCKED DOOR!</div>
                   {currentDoor.text === 'ABACUS_GRID' && currentDoor.gridRows ? (
                     <div className="racer-abacus-grid-view">
-                      <table className="racer-abacus-display-table" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>
+                      <table
+                        className="racer-abacus-display-table"
+                        dir="ltr"
+                        style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                      >
                         <tbody>
                           {currentDoor.gridRows.map((row, i) => (
                             <tr key={i}>
@@ -581,7 +663,11 @@ function MazeGame() {
                       </table>
                     </div>
                   ) : (
-                    <div className="math-problem" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}>
+                    <div
+                      className="math-problem"
+                      dir="ltr"
+                      style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}
+                    >
                       {currentDoor.text}
                     </div>
                   )}
@@ -589,15 +675,12 @@ function MazeGame() {
 
                 <div className="math-answer-section">
                   <div className="math-options-grid">
-                    {currentDoor.options && currentDoor.options.map((opt, i) => (
-                      <button 
-                        key={i} 
-                        className="math-btn" 
-                        onClick={() => handleDoorSubmit(opt)}
-                      >
-                        {opt}
-                      </button>
-                    ))}
+                    {currentDoor.options &&
+                      currentDoor.options.map((opt, i) => (
+                        <button key={i} className="math-btn" onClick={() => handleDoorSubmit(opt)}>
+                          {opt}
+                        </button>
+                      ))}
                   </div>
 
                   {powerKeys > 0 && (
@@ -607,7 +690,9 @@ function MazeGame() {
                   )}
                 </div>
               </div>
-              <button className="modal-close" onClick={() => setGameState('playing')}>CANCEL</button>
+              <button className="modal-close" onClick={() => setGameState('playing')}>
+                CANCEL
+              </button>
             </div>
           </div>
         )}
@@ -619,18 +704,20 @@ function MazeGame() {
               <h2>MAZE MASTER!</h2>
               <p>Great job solving the math problems and navigating the maze!</p>
               <div className="won-stats">
-                 <div className="stat">
-                    <span>Score</span>
-                    <strong>{score}</strong>
-                 </div>
-                 <div className="stat">
-                    <span>Level</span>
-                    <strong>{level}/{totalLevels}</strong>
-                 </div>
-                 <div className="stat">
-                    <span>Time Left</span>
-                    <strong>{formatTime(timeLeft)}</strong>
-                 </div>
+                <div className="stat">
+                  <span>Score</span>
+                  <strong>{score}</strong>
+                </div>
+                <div className="stat">
+                  <span>Level</span>
+                  <strong>
+                    {level}/{totalLevels}
+                  </strong>
+                </div>
+                <div className="stat">
+                  <span>Time Left</span>
+                  <strong>{formatTime(timeLeft)}</strong>
+                </div>
               </div>
               <button className="restart-btn" onClick={() => setGameState('menu')}>
                 <RefreshCcw size={20} /> Play Again

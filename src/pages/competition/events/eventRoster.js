@@ -55,7 +55,10 @@ export const buildPdf = ({ event, schoolName, language, t, arabicFont }) => {
   const { doc, print } = createPdf(arabicFont);
   print.banner(event.title, `ABACUS HEROES · ${schoolName}`, COLORS.dark);
   print.write(
-    [dateOf(event, language), t('competitionEvents.enrolled', { count: event.registrations?.length || 0 })]
+    [
+      dateOf(event, language),
+      t('competitionEvents.enrolled', { count: event.registrations?.length || 0 }),
+    ]
       .filter(Boolean)
       .join(' · '),
     MARGIN,

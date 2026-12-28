@@ -34,7 +34,12 @@ function JoinCompetition({ onClose }) {
   return (
     <Overlay className="join-competition" onClose={onClose}>
       <div role="dialog" aria-modal="true" aria-label={t('battle.join.title')}>
-        <button type="button" className="join-close" onClick={onClose} aria-label={t('battle.close')}>
+        <button
+          type="button"
+          className="join-close"
+          onClick={onClose}
+          aria-label={t('battle.close')}
+        >
           <X size={20} />
         </button>
         <Swords size={40} aria-hidden="true" />

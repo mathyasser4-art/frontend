@@ -21,7 +21,12 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
 
   const handleMouseDown = (e) => {
     if (e.button !== 0) return;
-    if (e.target.closest('input') || e.target.closest('button') || e.target.closest('.quick-prompt-btn')) return;
+    if (
+      e.target.closest('input') ||
+      e.target.closest('button') ||
+      e.target.closest('.quick-prompt-btn')
+    )
+      return;
     setIsDragging(true);
     dragStart.current = { x: e.clientX, y: e.clientY };
     initialOffset.current = { ...position };
@@ -30,7 +35,12 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
 
   const handleTouchStart = (e) => {
     if (e.touches.length !== 1) return;
-    if (e.target.closest('input') || e.target.closest('button') || e.target.closest('.quick-prompt-btn')) return;
+    if (
+      e.target.closest('input') ||
+      e.target.closest('button') ||
+      e.target.closest('.quick-prompt-btn')
+    )
+      return;
     setIsDragging(true);
     dragStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     initialOffset.current = { ...position };
@@ -44,7 +54,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
       const dy = e.clientY - dragStart.current.y;
       setPosition({
         x: initialOffset.current.x + dx,
-        y: initialOffset.current.y + dy
+        y: initialOffset.current.y + dy,
       });
     };
 
@@ -58,7 +68,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
       const dy = e.touches[0].clientY - dragStart.current.y;
       setPosition({
         x: initialOffset.current.x + dx,
-        y: initialOffset.current.y + dy
+        y: initialOffset.current.y + dy,
       });
     };
 
@@ -89,7 +99,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
       '+': { correct: 0, total: 0, label: t('ai_insights.addition', 'Addition') },
       '-': { correct: 0, total: 0, label: t('ai_insights.subtraction', 'Subtraction') },
       '*': { correct: 0, total: 0, label: t('ai_insights.multiplication', 'Multiplication') },
-      '/': { correct: 0, total: 0, label: t('ai_insights.division', 'Division') }
+      '/': { correct: 0, total: 0, label: t('ai_insights.division', 'Division') },
     };
 
     let totalCarryQ = 0;
@@ -98,7 +108,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
     let borrowErrors = 0;
     let generalIncorrect = 0;
 
-    allAnswers.forEach(item => {
+    allAnswers.forEach((item) => {
       totalCount++;
       if (item.isCorrect) correctCount++;
       if (item.notAnswer || !item.firstAnswer) unansweredCount++;
@@ -116,7 +126,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
       else if (['/', '÷', ':'].includes(matchedOp)) operator = '/';
 
       const numMatches = cleanQ.match(/\d+/g) || [];
-      const numbers = numMatches.map(n => parseInt(n, 10));
+      const numbers = numMatches.map((n) => parseInt(n, 10));
 
       if (operator && operators[operator]) {
         operators[operator].total++;
@@ -182,7 +192,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
       carryErrors,
       totalBorrowQ,
       borrowErrors,
-      generalIncorrect
+      generalIncorrect,
     };
   };
 
@@ -204,7 +214,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
 
   // Calculate Cognitive Profile (scores 0-100)
   const accuracy = stats.totalCount > 0 ? (stats.correctCount / stats.totalCount) * 100 : 0;
-  
+
   const getSpeedScore = () => {
     if (avgTimePerQuestion <= 3) return 100;
     if (avgTimePerQuestion <= 6) return 92;
@@ -216,8 +226,10 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
 
   const getAttentionScore = () => {
     // Penalities for unanswered questions and errors on non-carry questions
-    const unansweredPenalty = stats.totalCount > 0 ? (stats.unansweredCount / stats.totalCount) * 60 : 0;
-    const basicErrorPenalty = stats.totalCount > 0 ? (stats.generalIncorrect / stats.totalCount) * 40 : 0;
+    const unansweredPenalty =
+      stats.totalCount > 0 ? (stats.unansweredCount / stats.totalCount) * 60 : 0;
+    const basicErrorPenalty =
+      stats.totalCount > 0 ? (stats.generalIncorrect / stats.totalCount) * 40 : 0;
     return Math.max(15, Math.round(100 - unansweredPenalty - basicErrorPenalty));
   };
 
@@ -241,7 +253,7 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
     let maxAcc = -1;
     let minAcc = 101;
 
-    Object.keys(stats.operators).forEach(op => {
+    Object.keys(stats.operators).forEach((op) => {
       const data = stats.operators[op];
       if (data.total > 0) {
         const acc = (data.correct / data.total) * 100;
@@ -268,7 +280,11 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
     // Generate Positive Comment
     if (accuracy >= 85) {
       positive = `Fantastic work! You achieved a stellar accuracy of ${accuracy.toFixed(0)}%. You have a strong grasp of the concepts in this assignment.`;
-    } else if (stats.carryErrors === 0 && stats.borrowErrors === 0 && (stats.totalCarryQ + stats.totalBorrowQ > 0)) {
+    } else if (
+      stats.carryErrors === 0 &&
+      stats.borrowErrors === 0 &&
+      stats.totalCarryQ + stats.totalBorrowQ > 0
+    ) {
       positive = `Great job on your technique! You did not make a single carry or borrow error, showing that you are applying the Soroban friend rules correctly.`;
     } else if (avgTimePerQuestion <= 8 && avgTimePerQuestion > 0) {
       positive = `Impressive speed! You solved questions at an average of ${avgTimePerQuestion.toFixed(1)} seconds each, which shows excellent finger dexterity and reflex.`;
@@ -278,9 +294,12 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
 
     // Generate Improvement Comment
     if (stats.carryErrors > 0 || stats.borrowErrors > 0) {
-      const errorType = stats.carryErrors > 0 && stats.borrowErrors > 0 
-        ? 'carrying and borrowing' 
-        : stats.carryErrors > 0 ? 'carrying' : 'borrowing';
+      const errorType =
+        stats.carryErrors > 0 && stats.borrowErrors > 0
+          ? 'carrying and borrowing'
+          : stats.carryErrors > 0
+            ? 'carrying'
+            : 'borrowing';
       improvement = `Pay closer attention when ${errorType} columns. Remember to review your 5-Friends and 10-Friends rules to avoid minor column slips.`;
     } else if (accuracy < 75) {
       improvement = `Try to slow down slightly and double-check your bead positions before submitting. Focus on accuracy first, and speed will follow naturally.`;
@@ -307,8 +326,8 @@ function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
 
 🔧 **Next Step**: ${tutorComments.improvement}
 
-How can I help you improve today?`
-      )
+How can I help you improve today?`,
+      ),
     };
     setMessages([welcome]);
   }, [allAnswers, timeSpent]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -320,7 +339,7 @@ How can I help you improve today?`
 
   const handleSendMessage = (text) => {
     if (!text.trim()) return;
-    setMessages(prev => [...prev, { sender: 'user', text }]);
+    setMessages((prev) => [...prev, { sender: 'user', text }]);
     setInputValue('');
     setIsTyping(true);
 
@@ -336,8 +355,12 @@ Here are customized training recommendations to boost your pacing:
 1. **Fingering Muscle Memory**: Remember that in Soroban, you must use your thumb ONLY for moving lower beads up, and your index finger for all other movements (moving lower beads down, and upper beads up/down).
 2. **Mental Projection (Anzan)**: Do not move beads physically if doing mental math. Try to close your eyes for split seconds and project the red/green beads inside your head.
 3. **Pacing Drills**: Set a metronome to 60 BPM and try to make one bead movement per beat!`;
-      } 
-      else if (query.includes('carry') || query.includes('borrow') || query.includes('error') || query.includes('wrong')) {
+      } else if (
+        query.includes('carry') ||
+        query.includes('borrow') ||
+        query.includes('error') ||
+        query.includes('wrong')
+      ) {
         const carryOrBorrowErrors = stats.carryErrors + stats.borrowErrors;
         if (carryOrBorrowErrors > 0) {
           reply = `I identified **${carryOrBorrowErrors} carry/borrow column errors** in your assignment. 
@@ -351,8 +374,11 @@ Carry and borrow errors usually happen when transitioning across friend borders:
 
 Your incorrect answers were likely due to minor visualization or entry errors. Try verifying each bead position before confirming your answer next time. Keep up the high accuracy!`;
         }
-      } 
-      else if (query.includes('abacus rules') || query.includes('how to use') || query.includes('friend')) {
+      } else if (
+        query.includes('abacus rules') ||
+        query.includes('how to use') ||
+        query.includes('friend')
+      ) {
         reply = `Abacus mathematics is built on two core bead-group rules:
 1. **5-Friends (Little Friends)**: Used when the column value is less than 5.
    - +4 = +5 - 1
@@ -366,8 +392,11 @@ Your incorrect answers were likely due to minor visualization or entry errors. T
    - +6 = +10 - 4
    - +5 = +10 - 5
 Always coordinate your thumb (for lower bead up-action) and index finger. Let me know if you want an example!`;
-      } 
-      else if (query.includes('recommend') || query.includes('next') || query.includes('practice')) {
+      } else if (
+        query.includes('recommend') ||
+        query.includes('next') ||
+        query.includes('practice')
+      ) {
         const lowestOp = operatorStrengths.weakest;
         reply = `Based on your cognitive profile, here is your customized growth pathway:
 - **Focus Topic**: Dedicate your next practice session to **${lowestOp || 'Subtraction'}**.
@@ -375,8 +404,7 @@ Always coordinate your thumb (for lower bead up-action) and index finger. Let me
 - **Goal**: Aim for a target time of **${Math.max(3, avgTimePerQuestion * 0.8).toFixed(1)} seconds** per question on your next run. 
 
 Would you like me to walk you through a sample abacus addition sequence?`;
-      } 
-      else {
+      } else {
         reply = `I'm analyzing your report details (Accuracy: **${accuracy.toFixed(0)}%**, Concept understanding: **${conceptScore}/100**). 
 
 To give you the best advice:
@@ -385,7 +413,7 @@ To give you the best advice:
 - Let me know if there's any specific operator rule you'd like to review!`;
       }
 
-      setMessages(prev => [...prev, { sender: 'tutor', text: reply }]);
+      setMessages((prev) => [...prev, { sender: 'tutor', text: reply }]);
     }, 800);
   };
 
@@ -393,7 +421,7 @@ To give you the best advice:
     { text: t('ai_insights.speed_prompt', 'How can I improve my speed?'), query: 'speed' },
     { text: t('ai_insights.errors_prompt', 'Explain my carry/borrow errors'), query: 'carry' },
     { text: t('ai_insights.rules_prompt', 'Explain abacus friends rules'), query: 'abacus rules' },
-    { text: t('ai_insights.next_prompt', 'What should I practice next?'), query: 'recommend' }
+    { text: t('ai_insights.next_prompt', 'What should I practice next?'), query: 'recommend' },
   ];
 
   if (stats.totalCount === 0) return null;
@@ -442,7 +470,11 @@ To give you the best advice:
           <div className="ai-quick-stats">
             <div className="quick-stat-item">
               <span className="stat-label">Accuracy</span>
-              <span className={`stat-value ${accuracy >= 80 ? 'text-good' : accuracy >= 50 ? 'text-warn' : 'text-danger'}`}>{accuracy.toFixed(0)}%</span>
+              <span
+                className={`stat-value ${accuracy >= 80 ? 'text-good' : accuracy >= 50 ? 'text-warn' : 'text-danger'}`}
+              >
+                {accuracy.toFixed(0)}%
+              </span>
             </div>
             <div className="quick-stat-item">
               <span className="stat-label">Avg Pace</span>
@@ -450,21 +482,29 @@ To give you the best advice:
             </div>
             <div className="quick-stat-item">
               <span className="stat-label">Carry Errs</span>
-              <span className={`stat-value ${stats.carryErrors > 0 ? 'text-warn' : 'text-good'}`}>{stats.carryErrors}</span>
+              <span className={`stat-value ${stats.carryErrors > 0 ? 'text-warn' : 'text-good'}`}>
+                {stats.carryErrors}
+              </span>
             </div>
             <div className="quick-stat-item">
               <span className="stat-label">Borrow Errs</span>
-              <span className={`stat-value ${stats.borrowErrors > 0 ? 'text-warn' : 'text-good'}`}>{stats.borrowErrors}</span>
+              <span className={`stat-value ${stats.borrowErrors > 0 ? 'text-warn' : 'text-good'}`}>
+                {stats.borrowErrors}
+              </span>
             </div>
           </div>
         </div>
 
         {/* Right Side: Chat with AI Tutor */}
-        <div 
+        <div
           className="ai-chat-card"
-          style={{ transform: `translate(${position.x}px, ${position.y}px)`, position: 'relative', zIndex: 100 }}
+          style={{
+            transform: `translate(${position.x}px, ${position.y}px)`,
+            position: 'relative',
+            zIndex: 100,
+          }}
         >
-          <div 
+          <div
             className="card-section-title"
             onMouseDown={handleMouseDown}
             onTouchStart={handleTouchStart}
@@ -477,8 +517,13 @@ To give you the best advice:
           <div className="chat-window">
             <div className="chat-history">
               {messages.map((m, idx) => (
-                <div key={idx} className={`chat-bubble-wrapper ${m.sender === 'user' ? 'user-align' : 'tutor-align'}`}>
-                  <div className={`chat-bubble ${m.sender === 'user' ? 'user-bubble' : 'tutor-bubble'}`}>
+                <div
+                  key={idx}
+                  className={`chat-bubble-wrapper ${m.sender === 'user' ? 'user-align' : 'tutor-align'}`}
+                >
+                  <div
+                    className={`chat-bubble ${m.sender === 'user' ? 'user-bubble' : 'tutor-bubble'}`}
+                  >
                     {m.sender !== 'user' && <div className="tutor-avatar">🤖</div>}
                     <div className="chat-text-content">
                       {m.text.split('\n').map((line, lIdx) => (
@@ -525,7 +570,10 @@ To give you the best advice:
               <input
                 type="text"
                 className="chat-input"
-                placeholder={t('ai_insights.placeholder', 'Ask a question about this assignment...')}
+                placeholder={t(
+                  'ai_insights.placeholder',
+                  'Ask a question about this assignment...',
+                )}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => {

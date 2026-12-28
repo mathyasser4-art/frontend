@@ -30,7 +30,7 @@ function TeacherTrialModal({ isOpen, onClose }) {
       role: 'Teacher_Trial',
       startDate: new Date().toISOString(),
       expiryDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days from now
-      demoClassCreated: true
+      demoClassCreated: true,
     };
 
     safeLocalStorage.setItem('teacher_trial', JSON.stringify(trialData));
@@ -57,7 +57,7 @@ function TeacherTrialModal({ isOpen, onClose }) {
         <button className="trial-modal-close" onClick={handleClose}>
           ×
         </button>
-        
+
         <div className="trial-modal-header">
           <h2>Start Your 7-Day Teacher Trial</h2>
           <p>Test all teacher features with a demo class</p>
@@ -101,9 +101,7 @@ function TeacherTrialModal({ isOpen, onClose }) {
             Start Free Trial
           </button>
 
-          <p className="trial-note">
-            No credit card required • Full access for 7 days
-          </p>
+          <p className="trial-note">No credit card required • Full access for 7 days</p>
         </div>
       </div>
     </div>

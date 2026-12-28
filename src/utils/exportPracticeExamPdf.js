@@ -7,19 +7,30 @@ import { readableQuestion } from './questionText';
  * Helper to determine MCQ answer letter (A, B, C, D) and formatted answer text
  */
 const getMcqAnswerInfo = (q) => {
-  let choices = (q.choices && q.choices.length > 0) ? q.choices : (q.wrongAnswer || []);
-  choices = choices.filter(c => c !== null && c !== undefined && String(c).trim() !== '');
-  
-  if (q.correctAnswer && !choices.some(c => String(c).trim().toLowerCase() === String(q.correctAnswer).trim().toLowerCase())) {
+  let choices = q.choices && q.choices.length > 0 ? q.choices : q.wrongAnswer || [];
+  choices = choices.filter((c) => c !== null && c !== undefined && String(c).trim() !== '');
+
+  if (
+    q.correctAnswer &&
+    !choices.some(
+      (c) => String(c).trim().toLowerCase() === String(q.correctAnswer).trim().toLowerCase(),
+    )
+  ) {
     choices = [q.correctAnswer, ...choices];
   }
   choices = Array.from(new Set(choices)).slice(0, 4);
 
-  const cleanCorrect = String(q.correctAnswer || (Array.isArray(q.answer) ? q.answer[0] : q.answer) || '').trim().toLowerCase();
+  const cleanCorrect = String(
+    q.correctAnswer || (Array.isArray(q.answer) ? q.answer[0] : q.answer) || '',
+  )
+    .trim()
+    .toLowerCase();
   let letter = '';
-  let answerText = String(q.correctAnswer || (Array.isArray(q.answer) ? q.answer.join(', ') : q.answer) || 'N/A');
+  let answerText = String(
+    q.correctAnswer || (Array.isArray(q.answer) ? q.answer.join(', ') : q.answer) || 'N/A',
+  );
 
-  const matchIdx = choices.findIndex(c => String(c).trim().toLowerCase() === cleanCorrect);
+  const matchIdx = choices.findIndex((c) => String(c).trim().toLowerCase() === cleanCorrect);
   if (matchIdx !== -1) {
     letter = String.fromCharCode(65 + matchIdx);
   }
@@ -41,7 +52,7 @@ export const exportPracticeExamPdf = async ({
   questions = [],
   examTitle = 'SAT Practice Exam',
   teacherName = 'Mr. Shahin',
-  onProgress = () => {}
+  onProgress = () => {},
 }) => {
   if (!questions || questions.length === 0) {
     alert('No questions available in this practice exam to download.');
@@ -66,7 +77,7 @@ export const exportPracticeExamPdf = async ({
     const pdf = new jsPDF({
       orientation: 'portrait',
       unit: 'mm',
-      format: 'a4'
+      format: 'a4',
     });
     const pdfWidth = 210;
     const pdfHeight = 297;
@@ -74,16 +85,18 @@ export const exportPracticeExamPdf = async ({
     // Helper: wait for all images inside an element to load
     const waitForImages = async (element) => {
       const imgElements = Array.from(element.querySelectorAll('img'));
-      await Promise.all(imgElements.map(img => {
-        if (img.complete) return Promise.resolve();
-        return new Promise(resolve => {
-          img.onload = resolve;
-          img.onerror = resolve;
-          setTimeout(resolve, 2500); // 2.5s safety timeout
-        });
-      }));
+      await Promise.all(
+        imgElements.map((img) => {
+          if (img.complete) return Promise.resolve();
+          return new Promise((resolve) => {
+            img.onload = resolve;
+            img.onerror = resolve;
+            setTimeout(resolve, 2500); // 2.5s safety timeout
+          });
+        }),
+      );
       // Brief pause for layout/KaTeX formulas to settle
-      await new Promise(res => setTimeout(res, 60));
+      await new Promise((res) => setTimeout(res, 60));
     };
 
     // -------------------------------------------------------------
@@ -98,7 +111,7 @@ export const exportPracticeExamPdf = async ({
       onProgress({
         current: qNum,
         total: totalPages,
-        message: `Rendering Question ${qNum} of ${totalQuestions}...`
+        message: `Rendering Question ${qNum} of ${totalQuestions}...`,
       });
 
       // Clear container
@@ -114,7 +127,8 @@ export const exportPracticeExamPdf = async ({
       pageEl.style.padding = '36px 42px';
       pageEl.style.backgroundColor = '#ffffff';
       pageEl.style.color = '#0f172a';
-      pageEl.style.fontFamily = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      pageEl.style.fontFamily =
+        '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       pageEl.style.display = 'flex';
       pageEl.style.flexDirection = 'column';
       pageEl.style.justifyContent = 'space-between';
@@ -126,9 +140,10 @@ export const exportPracticeExamPdf = async ({
         const { choices } = getMcqAnswerInfo(q);
         responseSectionHtml = `
           <div style="margin-top: 14px; margin-bottom: 12px;">
-            ${choices.map((opt, oIdx) => {
-              const letter = String.fromCharCode(65 + oIdx);
-              return `
+            ${choices
+              .map((opt, oIdx) => {
+                const letter = String.fromCharCode(65 + oIdx);
+                return `
                 <div style="display: flex; align-items: center; gap: 12px; padding: 9px 14px; border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; margin-bottom: 8px;">
                   <div style="width: 28px; height: 28px; min-width: 28px; border-radius: 50%; border: 1.5px solid #64748b; background: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #1e293b;">
                     ${letter}
@@ -138,7 +153,8 @@ export const exportPracticeExamPdf = async ({
                   </div>
                 </div>
               `;
-            }).join('')}
+              })
+              .join('')}
           </div>
         `;
       } else if (qType === 'Essay') {
@@ -169,25 +185,29 @@ export const exportPracticeExamPdf = async ({
         const pics = (q.wrongPicAnswer || []).slice(0, 4);
         responseSectionHtml = `
           <div style="margin-top: 14px; margin-bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-            ${pics.map((pic, pIdx) => {
-              const letter = String.fromCharCode(65 + pIdx);
-              return `
+            ${pics
+              .map((pic, pIdx) => {
+                const letter = String.fromCharCode(65 + pIdx);
+                return `
                 <div style="border: 1.5px solid #cbd5e1; border-radius: 8px; background: #f8fafc; padding: 8px; text-align: center;">
                   <div style="font-size: 12px; font-weight: 700; color: #1e293b; margin-bottom: 4px;">Choice ${letter}</div>
                   <img src="${pic}" alt="Graph Choice ${letter}" style="max-height: 140px; max-width: 100%; border-radius: 4px; object-fit: contain; margin: 0 auto;" crossorigin="anonymous" />
                 </div>
               `;
-            }).join('')}
+              })
+              .join('')}
           </div>
         `;
       }
 
       // Diagram / Question Pic
-      const diagramHtml = q.questionPic ? `
+      const diagramHtml = q.questionPic
+        ? `
         <div style="text-align: center; margin-bottom: 14px;">
           <img src="${q.questionPic}" alt="Question diagram" style="max-height: 220px; max-width: 100%; border-radius: 6px; border: 1px solid #e2e8f0; object-fit: contain; margin: 0 auto; display: block;" crossorigin="anonymous" />
         </div>
-      ` : '';
+      `
+        : '';
 
       pageEl.innerHTML = `
         <!-- Header Bar -->
@@ -272,7 +292,7 @@ export const exportPracticeExamPdf = async ({
         useCORS: true,
         allowTaint: true,
         backgroundColor: '#ffffff',
-        logging: false
+        logging: false,
       });
 
       const imgData = canvas.toDataURL('image/jpeg', 0.95);
@@ -288,7 +308,7 @@ export const exportPracticeExamPdf = async ({
     onProgress({
       current: totalPages,
       total: totalPages,
-      message: 'Generating Teacher Answer Key Page...'
+      message: 'Generating Teacher Answer Key Page...',
     });
 
     renderContainer.innerHTML = '';
@@ -302,7 +322,8 @@ export const exportPracticeExamPdf = async ({
     answerKeyEl.style.padding = '36px 42px';
     answerKeyEl.style.backgroundColor = '#ffffff';
     answerKeyEl.style.color = '#0f172a';
-    answerKeyEl.style.fontFamily = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    answerKeyEl.style.fontFamily =
+      '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     answerKeyEl.style.display = 'flex';
     answerKeyEl.style.flexDirection = 'column';
     answerKeyEl.style.justifyContent = 'space-between';
@@ -371,25 +392,33 @@ export const exportPracticeExamPdf = async ({
             </tr>
           </thead>
           <tbody>
-            ${questions.map((q, idx) => {
-              const qNum = idx + 1;
-              const qType = q.typeOfAnswer || 'MCQ';
-              const pts = q.questionPoints || 1;
-              let answerDisplay = '';
+            ${questions
+              .map((q, idx) => {
+                const qNum = idx + 1;
+                const qType = q.typeOfAnswer || 'MCQ';
+                const pts = q.questionPoints || 1;
+                let answerDisplay = '';
 
-              if (qType === 'MCQ') {
-                const { letter, answerText } = getMcqAnswerInfo(q);
-                answerDisplay = letter ? `<strong>Choice ${letter}</strong> (${answerText})` : `<strong>${answerText}</strong>`;
-              } else if (qType === 'Essay') {
-                const ans = q.correctAnswer || (Array.isArray(q.answer) ? q.answer.join(', ') : q.answer) || 'Recorded in system';
-                answerDisplay = `<strong>${ans}</strong>`;
-              } else if (qType === 'Graph') {
-                answerDisplay = q.correctPicAnswer ? `<span>Graph Choice Verified</span>` : `<span>Refer to Graph key</span>`;
-              } else {
-                answerDisplay = `<strong>${q.correctAnswer || 'Verified'}</strong>`;
-              }
+                if (qType === 'MCQ') {
+                  const { letter, answerText } = getMcqAnswerInfo(q);
+                  answerDisplay = letter
+                    ? `<strong>Choice ${letter}</strong> (${answerText})`
+                    : `<strong>${answerText}</strong>`;
+                } else if (qType === 'Essay') {
+                  const ans =
+                    q.correctAnswer ||
+                    (Array.isArray(q.answer) ? q.answer.join(', ') : q.answer) ||
+                    'Recorded in system';
+                  answerDisplay = `<strong>${ans}</strong>`;
+                } else if (qType === 'Graph') {
+                  answerDisplay = q.correctPicAnswer
+                    ? `<span>Graph Choice Verified</span>`
+                    : `<span>Refer to Graph key</span>`;
+                } else {
+                  answerDisplay = `<strong>${q.correctAnswer || 'Verified'}</strong>`;
+                }
 
-              return `
+                return `
                 <tr style="border-bottom: 1px solid #e2e8f0; background: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
                   <td style="padding: 7px 10px; font-weight: 700; color: #2563eb;">#${qNum}</td>
                   <td style="padding: 7px 10px; color: #64748b; font-size: 11.5px;">${qType}</td>
@@ -397,7 +426,8 @@ export const exportPracticeExamPdf = async ({
                   <td style="padding: 7px 10px; text-align: right; font-weight: 600; color: #475569;">${pts} pt</td>
                 </tr>
               `;
-            }).join('')}
+              })
+              .join('')}
           </tbody>
         </table>
       </div>
@@ -424,7 +454,7 @@ export const exportPracticeExamPdf = async ({
       useCORS: true,
       allowTaint: true,
       backgroundColor: '#ffffff',
-      logging: false
+      logging: false,
     });
 
     const keyImgData = keyCanvas.toDataURL('image/jpeg', 0.95);
@@ -439,7 +469,7 @@ export const exportPracticeExamPdf = async ({
     onProgress({
       current: totalPages,
       total: totalPages,
-      message: 'PDF Download Completed Successfully!'
+      message: 'PDF Download Completed Successfully!',
     });
 
     return true;

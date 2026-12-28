@@ -27,25 +27,74 @@ const KenKenGame = () => {
         [0, 0, 0, 0],
         [0, 0, 0, 0],
         [0, 0, 0, 0],
-        [0, 0, 0, 0]
+        [0, 0, 0, 0],
       ],
       solution: [
         [1, 2, 4, 3],
         [3, 4, 2, 1],
         [4, 3, 1, 2],
-        [2, 1, 3, 4]
+        [2, 1, 3, 4],
       ],
       cages: [
-        { target: 12, op: 'x', cells: [[0,0], [1,0]] },
-        { target: 2, op: '/', cells: [[0,1], [0,2]] },
-        { target: 3, op: '', cells: [[0,3]] },
-        { target: 12, op: 'x', cells: [[1,1], [2,1]] },
-        { target: 1, op: '-', cells: [[1,2], [1,3]] },
-        { target: 4, op: '', cells: [[2,0]] },
-        { target: 3, op: '+', cells: [[2,2], [3,2]] },
-        { target: 6, op: 'x', cells: [[2,3], [3,3]] },
-        { target: 3, op: '-', cells: [[3,0], [3,1]] },
-      ]
+        {
+          target: 12,
+          op: 'x',
+          cells: [
+            [0, 0],
+            [1, 0],
+          ],
+        },
+        {
+          target: 2,
+          op: '/',
+          cells: [
+            [0, 1],
+            [0, 2],
+          ],
+        },
+        { target: 3, op: '', cells: [[0, 3]] },
+        {
+          target: 12,
+          op: 'x',
+          cells: [
+            [1, 1],
+            [2, 1],
+          ],
+        },
+        {
+          target: 1,
+          op: '-',
+          cells: [
+            [1, 2],
+            [1, 3],
+          ],
+        },
+        { target: 4, op: '', cells: [[2, 0]] },
+        {
+          target: 3,
+          op: '+',
+          cells: [
+            [2, 2],
+            [3, 2],
+          ],
+        },
+        {
+          target: 6,
+          op: 'x',
+          cells: [
+            [2, 3],
+            [3, 3],
+          ],
+        },
+        {
+          target: 3,
+          op: '-',
+          cells: [
+            [3, 0],
+            [3, 1],
+          ],
+        },
+      ],
     };
 
     setGrid(example4x4.grid);
@@ -83,14 +132,15 @@ const KenKenGame = () => {
   };
 
   const getCageLabel = (r, c) => {
-    const cage = cages.find(cage => cage.cells[0][0] === r && cage.cells[0][1] === c);
+    const cage = cages.find((cage) => cage.cells[0][0] === r && cage.cells[0][1] === c);
     return cage ? `${cage.target}${cage.op}` : '';
   };
 
   const isInSameCage = (r1, c1, r2, c2) => {
-    return cages.some(cage => 
-      cage.cells.some(([cr, cc]) => cr === r1 && cc === c1) &&
-      cage.cells.some(([cr, cc]) => cr === r2 && cc === c2)
+    return cages.some(
+      (cage) =>
+        cage.cells.some(([cr, cc]) => cr === r1 && cc === c1) &&
+        cage.cells.some(([cr, cc]) => cr === r2 && cc === c2),
     );
   };
 
@@ -113,8 +163,12 @@ const KenKenGame = () => {
             <div className="game-icon-large">🧮</div>
             <p>Combine math and logic to fill the grid!</p>
             <div className="diff-grid">
-              <button className="diff-card easy" onClick={() => startGame(4)}>4x4 Grid</button>
-              <button className="diff-card medium" onClick={() => startGame(6)}>6x6 Grid</button>
+              <button className="diff-card easy" onClick={() => startGame(4)}>
+                4x4 Grid
+              </button>
+              <button className="diff-card medium" onClick={() => startGame(6)}>
+                6x6 Grid
+              </button>
             </div>
           </div>
         )}
@@ -123,28 +177,28 @@ const KenKenGame = () => {
           <div className="game-play-area" ref={containerRef}>
             <FullscreenButton targetRef={containerRef} />
             <div className="kenken-grid" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
-              {grid.map((row, r) => (
+              {grid.map((row, r) =>
                 row.map((cell, c) => (
-                  <div 
+                  <div
                     key={`${r}-${c}`}
                     className={`kenken-cell 
                       ${selectedCell[0] === r && selectedCell[1] === c ? 'selected' : ''}
-                      ${!isInSameCage(r, c, r-1, c) ? 'border-top' : ''}
-                      ${!isInSameCage(r, c, r+1, c) ? 'border-bottom' : ''}
-                      ${!isInSameCage(r, c, r, c-1) ? 'border-left' : ''}
-                      ${!isInSameCage(r, c, r, c+1) ? 'border-right' : ''}
+                      ${!isInSameCage(r, c, r - 1, c) ? 'border-top' : ''}
+                      ${!isInSameCage(r, c, r + 1, c) ? 'border-bottom' : ''}
+                      ${!isInSameCage(r, c, r, c - 1) ? 'border-left' : ''}
+                      ${!isInSameCage(r, c, r, c + 1) ? 'border-right' : ''}
                     `}
                     onClick={() => handleCellClick(r, c)}
                   >
                     <span className="cage-label">{getCageLabel(r, c)}</span>
                     <span className="cell-value">{cell !== 0 ? cell : ''}</span>
                   </div>
-                ))
-              ))}
+                )),
+              )}
             </div>
 
             <div className="number-pad">
-              {Array.from({ length: size }, (_, i) => i + 1).map(num => (
+              {Array.from({ length: size }, (_, i) => i + 1).map((num) => (
                 <button key={num} onClick={() => handleNumberInput(num)} className="num-btn">
                   {num}
                 </button>

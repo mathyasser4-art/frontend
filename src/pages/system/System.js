@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import Navbar from '../../components/navbar/Navbar'
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import Navbar from '../../components/navbar/Navbar';
 
 import MobileNav from '../../components/mobileNav/MobileNav';
 import { Link, useParams, useNavigate } from 'react-router-dom';
@@ -9,233 +9,325 @@ import getSystem from '../../api/system/getSystem.api';
 import soundEffects from '../../utils/soundEffects';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { hasFullAccess } from '../../utils/trialAccess';
-import '../../reusable.css'
-import './System.css'
+import '../../reusable.css';
+import './System.css';
 
 import translateCurriculumItem from '../../utils/itemTranslator';
 
 function System() {
-    const { t, i18n } = useTranslation()
-    const [systemData, setSystemData] = useState()
-    const [loading, setLoading] = useState(true)
-    const { questionTypeID } = useParams()
-    const isAuth = safeLocalStorage.getItem('O_authWEB') || hasFullAccess()
-    const role = safeLocalStorage.getItem('auth_role')
-    const navigate = useNavigate()
-    
-    // Active level card modal
-    const [activeLevel, setActiveLevel] = useState(null)
-    const [showUpgradeModal, setShowUpgradeModal] = useState(false)
-    const isArabic = i18n.language === 'ar';
+  const { t, i18n } = useTranslation();
+  const [systemData, setSystemData] = useState();
+  const [loading, setLoading] = useState(true);
+  const { questionTypeID } = useParams();
+  const isAuth = safeLocalStorage.getItem('O_authWEB') || hasFullAccess();
+  const role = safeLocalStorage.getItem('auth_role');
+  const navigate = useNavigate();
 
-    // Helper function to translate system names and subjects with fallback mapping
-    const translateName = (name) => {
-        if (!name) return '';
-        const raw = String(name).trim();
+  // Active level card modal
+  const [activeLevel, setActiveLevel] = useState(null);
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const isArabic = i18n.language === 'ar';
 
-        // 1. Direct translation key
-        const key = `systemNames.${raw}`;
-        const translated = t(key);
-        if (translated && translated !== key) return translated;
+  // Helper function to translate system names and subjects with fallback mapping
+  const translateName = (name) => {
+    if (!name) return '';
+    const raw = String(name).trim();
 
-        // 2. Comprehensive fallback translator
-        return translateCurriculumItem(raw, isArabic);
+    // 1. Direct translation key
+    const key = `systemNames.${raw}`;
+    const translated = t(key);
+    if (translated && translated !== key) return translated;
+
+    // 2. Comprehensive fallback translator
+    return translateCurriculumItem(raw, isArabic);
+  };
+
+  const getLevelBadgeInfo = (name) => {
+    const raw = String(name || '')
+      .toLowerCase()
+      .trim();
+
+    // 1. Basic Level / Level 0 -> Baby Chick Egg 🐣
+    if (raw.includes('basic') || raw.includes('أساسي') || raw.includes('level 0')) {
+      return {
+        icon: '🐣',
+        bgGradient: 'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)',
+        shadowColor: 'rgba(217, 119, 6, 0.35)',
+        badgeLabel: isArabic ? 'مبتدئ' : 'Basic',
+      };
     }
 
-    const getLevelBadgeInfo = (name) => {
-        const raw = String(name || '').toLowerCase().trim();
+    // 2. Level 1 -> Star ⭐️
+    if (raw.includes('level 1') || raw.includes('مستوى 1') || raw.includes('المستوى 1')) {
+      return {
+        icon: '⭐️',
+        bgGradient: 'linear-gradient(135deg, #34d399 0%, #059669 100%)',
+        shadowColor: 'rgba(5, 150, 105, 0.35)',
+        badgeLabel: isArabic ? 'مرحلة 1' : 'Stage 1',
+      };
+    }
 
-        // 1. Basic Level / Level 0 -> Baby Chick Egg 🐣
-        if (raw.includes('basic') || raw.includes('أساسي') || raw.includes('level 0')) {
-            return { icon: '🐣', bgGradient: 'linear-gradient(135deg, #fbbf24 0%, #d97706 100%)', shadowColor: 'rgba(217, 119, 6, 0.35)', badgeLabel: isArabic ? 'مبتدئ' : 'Basic' };
-        }
+    // 3. Level 2 -> Glowing Star with sparkles 🌟
+    if (raw.includes('level 2') || raw.includes('مستوى 2') || raw.includes('المستوى 2')) {
+      return {
+        icon: '🌟',
+        bgGradient: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)',
+        shadowColor: 'rgba(2, 132, 199, 0.35)',
+        badgeLabel: isArabic ? 'مرحلة 2' : 'Stage 2',
+      };
+    }
 
-        // 2. Level 1 -> Star ⭐️
-        if (raw.includes('level 1') || raw.includes('مستوى 1') || raw.includes('المستوى 1')) {
-            return { icon: '⭐️', bgGradient: 'linear-gradient(135deg, #34d399 0%, #059669 100%)', shadowColor: 'rgba(5, 150, 105, 0.35)', badgeLabel: isArabic ? 'مرحلة 1' : 'Stage 1' };
-        }
+    // 4. Level 3 -> Lightning Z ⚡️
+    if (raw.includes('level 3') || raw.includes('مستوى 3') || raw.includes('المستوى 3')) {
+      return {
+        icon: '⚡️',
+        bgGradient: 'linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)',
+        shadowColor: 'rgba(124, 58, 237, 0.35)',
+        badgeLabel: isArabic ? 'مرحلة 3' : 'Stage 3',
+      };
+    }
 
-        // 3. Level 2 -> Glowing Star with sparkles 🌟
-        if (raw.includes('level 2') || raw.includes('مستوى 2') || raw.includes('المستوى 2')) {
-            return { icon: '🌟', bgGradient: 'linear-gradient(135deg, #38bdf8 0%, #0284c7 100%)', shadowColor: 'rgba(2, 132, 199, 0.35)', badgeLabel: isArabic ? 'مرحلة 2' : 'Stage 2' };
-        }
+    // 5. Level 4 -> Trophy 🏆
+    if (raw.includes('level 4') || raw.includes('مستوى 4') || raw.includes('المستوى 4')) {
+      return {
+        icon: '🏆',
+        bgGradient: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)',
+        shadowColor: 'rgba(180, 83, 9, 0.35)',
+        badgeLabel: isArabic ? 'مرحلة 4' : 'Stage 4',
+      };
+    }
 
-        // 4. Level 3 -> Lightning Z ⚡️
-        if (raw.includes('level 3') || raw.includes('مستوى 3') || raw.includes('المستوى 3')) {
-            return { icon: '⚡️', bgGradient: 'linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)', shadowColor: 'rgba(124, 58, 237, 0.35)', badgeLabel: isArabic ? 'مرحلة 3' : 'Stage 3' };
-        }
+    // 6. Level 5 -> Golden King 👑
+    if (raw.includes('level 5') || raw.includes('مستوى 5') || raw.includes('المستوى 5')) {
+      return {
+        icon: '👑',
+        bgGradient: 'linear-gradient(135deg, #10b981 0%, #047857 100%)',
+        shadowColor: 'rgba(4, 120, 87, 0.35)',
+        badgeLabel: isArabic ? 'الملك الذهبي' : 'Stage 5',
+      };
+    }
 
-        // 5. Level 4 -> Trophy 🏆
-        if (raw.includes('level 4') || raw.includes('مستوى 4') || raw.includes('المستوى 4')) {
-            return { icon: '🏆', bgGradient: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)', shadowColor: 'rgba(180, 83, 9, 0.35)', badgeLabel: isArabic ? 'مرحلة 4' : 'Stage 4' };
-        }
-
-        // 6. Level 5 -> Golden King 👑
-        if (raw.includes('level 5') || raw.includes('مستوى 5') || raw.includes('المستوى 5')) {
-            return { icon: '👑', bgGradient: 'linear-gradient(135deg, #10b981 0%, #047857 100%)', shadowColor: 'rgba(4, 120, 87, 0.35)', badgeLabel: isArabic ? 'الملك الذهبي' : 'Stage 5' };
-        }
-
-        return { icon: '🎯', bgGradient: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)', shadowColor: 'rgba(67, 56, 202, 0.35)', badgeLabel: isArabic ? 'تحدي' : 'Stage' };
+    return {
+      icon: '🎯',
+      bgGradient: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)',
+      shadowColor: 'rgba(67, 56, 202, 0.35)',
+      badgeLabel: isArabic ? 'تحدي' : 'Stage',
     };
+  };
 
-    useEffect(() => {
-        const getAllSystem = async () => {
-            await getSystem(setLoading, setSystemData, questionTypeID)
-        }
-        getAllSystem()
-    }, [questionTypeID]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const getAllSystem = async () => {
+      await getSystem(setLoading, setSystemData, questionTypeID);
+    };
+    getAllSystem();
+  }, [questionTypeID]); // eslint-disable-line react-hooks/exhaustive-deps
 
-    // Close modals on Escape key
-    useEffect(() => {
-        const handleKeyDown = (e) => {
-            if (e.key === 'Escape') {
-                setActiveLevel(null);
-                setShowUpgradeModal(false);
-            }
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+  // Close modals on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveLevel(null);
+        setShowUpgradeModal(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
-    return (
-        <>
-            <Navbar />
-            <MobileNav role={role} />
-            {loading ? <SystemLoading /> : (
-                <div className={`system-game-container ${isArabic ? 'rtl-mode' : ''}`}>
-                    {/* Cute Kid Banner */}
-                    <div className="game-instruction-banner">
-                        <div className="banner-mascot-icon">🎮</div>
-                        <div className="banner-text-content">
-                            <h4>{t('system.clickBookToStart', 'اختر بطاقة المستوى للبدء 🎯')}</h4>
-                            <p>{t('system.selectBookCard', 'اضغط على أي كارت من كروت اللعبة أدناه لعرض الدروس والتطبيقات!')}</p>
-                        </div>
+  return (
+    <>
+      <Navbar />
+      <MobileNav role={role} />
+      {loading ? (
+        <SystemLoading />
+      ) : (
+        <div className={`system-game-container ${isArabic ? 'rtl-mode' : ''}`}>
+          {/* Cute Kid Banner */}
+          <div className="game-instruction-banner">
+            <div className="banner-mascot-icon">🎮</div>
+            <div className="banner-text-content">
+              <h4>{t('system.clickBookToStart', 'اختر بطاقة المستوى للبدء 🎯')}</h4>
+              <p>
+                {t(
+                  'system.selectBookCard',
+                  'اضغط على أي كارت من كروت اللعبة أدناه لعرض الدروس والتطبيقات!',
+                )}
+              </p>
+            </div>
+          </div>
+
+          {/* Game Cards Grid */}
+          <div className="game-cards-grid">
+            {systemData?.map((item) => {
+              const badgeInfo = getLevelBadgeInfo(item.systemName);
+              const topicCount = item.subjects?.length || 0;
+
+              return (
+                <div
+                  key={item._id}
+                  className="game-level-card"
+                  onMouseEnter={() => soundEffects.playCardHover()}
+                  onClick={() => {
+                    soundEffects.playClick();
+                    setActiveLevel(item);
+                  }}
+                >
+                  <div className="card-top-shine"></div>
+                  <div
+                    className="card-icon-badge"
+                    style={{
+                      background: badgeInfo.bgGradient,
+                      boxShadow: `0 6px 14px ${badgeInfo.shadowColor}`,
+                    }}
+                  >
+                    <span className="card-big-emoji">{badgeInfo.icon}</span>
+                  </div>
+                  <div className="card-body-content">
+                    <span className="game-stage-tag">{badgeInfo.badgeLabel}</span>
+                    <h3 className="game-card-title">{translateName(item.systemName)}</h3>
+                    <div className="game-topics-pill">
+                      <span>
+                        📚 {topicCount}{' '}
+                        {isArabic
+                          ? topicCount === 1
+                            ? 'موضوع دراسي'
+                            : 'موضوعات دراسية'
+                          : topicCount === 1
+                            ? 'Topic'
+                            : 'Topics'}
+                      </span>
                     </div>
-
-                    {/* Game Cards Grid */}
-                    <div className="game-cards-grid">
-                        {systemData?.map(item => {
-                            const badgeInfo = getLevelBadgeInfo(item.systemName);
-                            const topicCount = item.subjects?.length || 0;
-
-                            return (
-                                <div 
-                                    key={item._id} 
-                                    className="game-level-card"
-                                    onMouseEnter={() => soundEffects.playCardHover()}
-                                    onClick={() => {
-                                        soundEffects.playClick();
-                                        setActiveLevel(item);
-                                    }}
-                                >
-                                    <div className="card-top-shine"></div>
-                                    <div className="card-icon-badge" style={{ background: badgeInfo.bgGradient, boxShadow: `0 6px 14px ${badgeInfo.shadowColor}` }}>
-                                        <span className="card-big-emoji">{badgeInfo.icon}</span>
-                                    </div>
-                                    <div className="card-body-content">
-                                        <span className="game-stage-tag">{badgeInfo.badgeLabel}</span>
-                                        <h3 className="game-card-title">{translateName(item.systemName)}</h3>
-                                        <div className="game-topics-pill">
-                                            <span>📚 {topicCount} {isArabic ? (topicCount === 1 ? 'موضوع دراسي' : 'موضوعات دراسية') : (topicCount === 1 ? 'Topic' : 'Topics')}</span>
-                                        </div>
-                                    </div>
-                                    <button className="game-open-btn">
-                                        <span>{isArabic ? 'افتح الكارت 🚀' : 'Open Stage 🚀'}</span>
-                                    </button>
-                                </div>
-                            );
-                        })}
-                    </div>
+                  </div>
+                  <button className="game-open-btn">
+                    <span>{isArabic ? 'افتح الكارت 🚀' : 'Open Stage 🚀'}</span>
+                  </button>
                 </div>
-            )}
+              );
+            })}
+          </div>
+        </div>
+      )}
 
-            {/* Topics Modal Popup */}
-            {activeLevel && (
-                <div className="game-topics-modal-overlay" onClick={() => setActiveLevel(null)}>
-                    <div className="game-topics-modal-card" onClick={(e) => e.stopPropagation()}>
-                        <button className="topics-modal-close" onClick={() => setActiveLevel(null)}>×</button>
-                        
-                        <div className="topics-modal-header">
-                            <span className="modal-header-icon">{getLevelBadgeInfo(activeLevel.systemName).icon}</span>
-                            <div>
-                                <h2>{translateName(activeLevel.systemName)}</h2>
-                                <p>{isArabic ? 'اختر الدرس أو الشيت للبدء في التحدي:' : 'Select a topic to start practicing:'}</p>
-                            </div>
-                        </div>
+      {/* Topics Modal Popup */}
+      {activeLevel && (
+        <div className="game-topics-modal-overlay" onClick={() => setActiveLevel(null)}>
+          <div className="game-topics-modal-card" onClick={(e) => e.stopPropagation()}>
+            <button className="topics-modal-close" onClick={() => setActiveLevel(null)}>
+              ×
+            </button>
 
-                        <div className="topics-list-container">
-                            {activeLevel.subjects?.map((subItem, index) => {
-                                const isFreeSystem = activeLevel.systemName?.toLowerCase().trim() === 'basic level' || activeLevel.systemName?.toLowerCase().trim() === 'level 0';
-                                const isFreeSheet = isFreeSystem && index === 0;
-                                const isLocked = !isAuth && !hasFullAccess() && !isFreeSheet;
+            <div className="topics-modal-header">
+              <span className="modal-header-icon">
+                {getLevelBadgeInfo(activeLevel.systemName).icon}
+              </span>
+              <div>
+                <h2>{translateName(activeLevel.systemName)}</h2>
+                <p>
+                  {isArabic
+                    ? 'اختر الدرس أو الشيت للبدء في التحدي:'
+                    : 'Select a topic to start practicing:'}
+                </p>
+              </div>
+            </div>
 
-                                if (isLocked) {
-                                    return (
-                                        <div 
-                                             key={subItem._id} 
-                                            className="game-topic-item locked"
-                                            onMouseEnter={() => soundEffects.playCardHover()}
-                                            onClick={() => {
-                                                soundEffects.playClick();
-                                                setActiveLevel(null);
-                                                setShowUpgradeModal(true);
-                                            }}
-                                        >
-                                            <div className="topic-item-left">
-                                                <span className="topic-play-icon">🔒</span>
-                                                <span className="topic-item-name">{translateName(subItem.subjectName)}</span>
-                                            </div>
-                                            <span className="topic-lock-label">{isArabic ? 'مغلق (اشترك للفتح)' : 'Locked'}</span>
-                                        </div>
-                                    );
-                                }
+            <div className="topics-list-container">
+              {activeLevel.subjects?.map((subItem, index) => {
+                const isFreeSystem =
+                  activeLevel.systemName?.toLowerCase().trim() === 'basic level' ||
+                  activeLevel.systemName?.toLowerCase().trim() === 'level 0';
+                const isFreeSheet = isFreeSystem && index === 0;
+                const isLocked = !isAuth && !hasFullAccess() && !isFreeSheet;
 
-                                return (
-                                    <Link 
-                                        key={subItem._id} 
-                                        to={`/unit/${questionTypeID}/${subItem._id}`} 
-                                        className="game-topic-item playable"
-                                        onMouseEnter={() => soundEffects.playCardHover()}
-                                        onClick={() => soundEffects.playClick()}
-                                    >
-                                        <div className="topic-item-left">
-                                            <span className="topic-play-icon">🎯</span>
-                                            <span className="topic-item-name">{translateName(subItem.subjectName)}</span>
-                                        </div>
-                                        <span className="topic-start-btn">{isArabic ? 'ابدأ الآن ▶️' : 'Start ▶️'}</span>
-                                    </Link>
-                                );
-                            })}
-                        </div>
+                if (isLocked) {
+                  return (
+                    <div
+                      key={subItem._id}
+                      className="game-topic-item locked"
+                      onMouseEnter={() => soundEffects.playCardHover()}
+                      onClick={() => {
+                        soundEffects.playClick();
+                        setActiveLevel(null);
+                        setShowUpgradeModal(true);
+                      }}
+                    >
+                      <div className="topic-item-left">
+                        <span className="topic-play-icon">🔒</span>
+                        <span className="topic-item-name">
+                          {translateName(subItem.subjectName)}
+                        </span>
+                      </div>
+                      <span className="topic-lock-label">
+                        {isArabic ? 'مغلق (اشترك للفتح)' : 'Locked'}
+                      </span>
                     </div>
-                </div>
-            )}
+                  );
+                }
 
-            {/* Upgrade Modal */}
-            {showUpgradeModal && (
-                <div className="upgrade-overlay" onClick={() => setShowUpgradeModal(false)}>
-                    <div className="upgrade-modal-card" onClick={(e) => e.stopPropagation()}>
-                        <button className="upgrade-close-btn" onClick={() => setShowUpgradeModal(false)}>×</button>
-                        <div className="upgrade-modal-header">
-                            <span className="lock-large-icon">🔒</span>
-                            <h2>{t('system.upgradeToUse', 'Upgrade to Use')}</h2>
-                        </div>
-                        <p className="upgrade-modal-text">
-                            {t('system.upgradeMessage', 'Guests can only access the first worksheet of Level 0. Subscribe to unlock all levels, worksheets, and educational games!')}
-                        </p>
-                        <div className="upgrade-modal-actions">
-                            <button className="upgrade-btn-primary" onClick={() => { setShowUpgradeModal(false); navigate('/pricing'); }}>
-                                {t('system.viewPricing', 'View Pricing Plans 🚀')}
-                            </button>
-                            <button className="upgrade-btn-secondary" onClick={() => { setShowUpgradeModal(false); navigate('/auth/login'); }}>
-                                {t('system.logIn', 'Log In 🔑')}
-                            </button>
-                        </div>
+                return (
+                  <Link
+                    key={subItem._id}
+                    to={`/unit/${questionTypeID}/${subItem._id}`}
+                    className="game-topic-item playable"
+                    onMouseEnter={() => soundEffects.playCardHover()}
+                    onClick={() => soundEffects.playClick()}
+                  >
+                    <div className="topic-item-left">
+                      <span className="topic-play-icon">🎯</span>
+                      <span className="topic-item-name">{translateName(subItem.subjectName)}</span>
                     </div>
-                </div>
-            )}
-        </>
-    )
+                    <span className="topic-start-btn">
+                      {isArabic ? 'ابدأ الآن ▶️' : 'Start ▶️'}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Upgrade Modal */}
+      {showUpgradeModal && (
+        <div className="upgrade-overlay" onClick={() => setShowUpgradeModal(false)}>
+          <div className="upgrade-modal-card" onClick={(e) => e.stopPropagation()}>
+            <button className="upgrade-close-btn" onClick={() => setShowUpgradeModal(false)}>
+              ×
+            </button>
+            <div className="upgrade-modal-header">
+              <span className="lock-large-icon">🔒</span>
+              <h2>{t('system.upgradeToUse', 'Upgrade to Use')}</h2>
+            </div>
+            <p className="upgrade-modal-text">
+              {t(
+                'system.upgradeMessage',
+                'Guests can only access the first worksheet of Level 0. Subscribe to unlock all levels, worksheets, and educational games!',
+              )}
+            </p>
+            <div className="upgrade-modal-actions">
+              <button
+                className="upgrade-btn-primary"
+                onClick={() => {
+                  setShowUpgradeModal(false);
+                  navigate('/pricing');
+                }}
+              >
+                {t('system.viewPricing', 'View Pricing Plans 🚀')}
+              </button>
+              <button
+                className="upgrade-btn-secondary"
+                onClick={() => {
+                  setShowUpgradeModal(false);
+                  navigate('/auth/login');
+                }}
+              >
+                {t('system.logIn', 'Log In 🔑')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
-export default System
+export default System;

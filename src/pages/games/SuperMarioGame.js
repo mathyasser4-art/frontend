@@ -4,7 +4,9 @@ import { ArrowLeft, Trophy } from 'lucide-react';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import FullscreenButton from '../../components/fullscreenButton/FullscreenButton';
-import WorksheetChoice, { useGameWorksheet } from '../../components/worksheetPicker/WorksheetChoice';
+import WorksheetChoice, {
+  useGameWorksheet,
+} from '../../components/worksheetPicker/WorksheetChoice';
 import soundEffects from '../../utils/soundEffects';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
@@ -20,8 +22,8 @@ const SuperMarioGame = () => {
   const containerRef = useRef(null);
   const [gameState, setGameState] = useState('menu'); // 'menu', 'locked', 'playing', 'revive_locked', 'in_game_lock'
   const [difficulty, setDifficulty] = useState('0');
-  const iframeUrl = "/mario/index.html";
-  
+  const iframeUrl = '/mario/index.html';
+
   const [question, setQuestion] = useState(null);
   const [feedback, setFeedback] = useState(null);
   const [solvedCount, setSolvedCount] = useState(0);
@@ -56,7 +58,7 @@ const SuperMarioGame = () => {
       if (correct !== undefined && !opts.includes(correct)) {
         opts.push(correct);
       }
-      
+
       const shuffledOptions = [...opts].sort(() => Math.random() - 0.5);
       const grid = parseGridRows(q.question);
 
@@ -65,14 +67,14 @@ const SuperMarioGame = () => {
         gridRows: grid,
         answer: String(correct),
         options: shuffledOptions.map(String),
-        questionPic: q.questionPic
+        questionPic: q.questionPic,
       });
     } else {
       const q = generateArithmeticMcq(difficulty, 4);
       setQuestion({
         text: asColumn(q.text),
         answer: String(q.answer),
-        options: q.options.map(String)
+        options: q.options.map(String),
       });
     }
   }, [customQuestions, difficulty]);
@@ -91,59 +93,62 @@ const SuperMarioGame = () => {
     }
   }, [gameState, loadNextQuestion]);
 
-  const handleAnswer = useCallback((selectedAns) => {
-    if (!question || !question.answer) return;
-    if (String(selectedAns).trim() === String(question.answer).trim()) {
-      soundEffects.playCorrect();
-      setFeedback('correct');
-      setTimeout(() => {
-        const newCount = solvedCount + 1;
-        if (newCount >= questionsNeeded) {
-          if (iframeRef.current && iframeRef.current.contentWindow) {
-              iframeRef.current.contentWindow.postMessage({ type: 'mario_hide_question' }, '*');
-          }
-          if (gameState === 'revive_locked') {
-             if (iframeRef.current && iframeRef.current.contentWindow) {
-                 iframeRef.current.contentWindow.postMessage({ type: 'mario_revive' }, '*');
-             }
-          } else if (gameState === 'in_game_lock') {
-             if (iframeRef.current && iframeRef.current.contentWindow) {
-                 iframeRef.current.contentWindow.postMessage({ type: 'mario_resume' }, '*');
-             }
-          }
-          setGameState('playing');
-          setSolvedCount(0);
-        } else {
-          setSolvedCount(newCount);
-          loadNextQuestion();
-        }
-        setFeedback(null);
-      }, 800);
-    } else {
-      soundEffects.playWrong();
-      setFeedback('wrong');
-      if (iframeRef.current && iframeRef.current.contentWindow) {
-          iframeRef.current.contentWindow.postMessage({ type: 'mario_wrong_answer' }, '*');
-      }
-      setTimeout(() => {
-        if (gameState === 'revive_locked') {
+  const handleAnswer = useCallback(
+    (selectedAns) => {
+      if (!question || !question.answer) return;
+      if (String(selectedAns).trim() === String(question.answer).trim()) {
+        soundEffects.playCorrect();
+        setFeedback('correct');
+        setTimeout(() => {
+          const newCount = solvedCount + 1;
+          if (newCount >= questionsNeeded) {
             if (iframeRef.current && iframeRef.current.contentWindow) {
-                iframeRef.current.contentWindow.postMessage({ type: 'mario_hide_question' }, '*');
-                iframeRef.current.contentWindow.postMessage({ type: 'mario_die_for_real' }, '*');
+              iframeRef.current.contentWindow.postMessage({ type: 'mario_hide_question' }, '*');
             }
-            setGameState('playing'); 
-        } else {
+            if (gameState === 'revive_locked') {
+              if (iframeRef.current && iframeRef.current.contentWindow) {
+                iframeRef.current.contentWindow.postMessage({ type: 'mario_revive' }, '*');
+              }
+            } else if (gameState === 'in_game_lock') {
+              if (iframeRef.current && iframeRef.current.contentWindow) {
+                iframeRef.current.contentWindow.postMessage({ type: 'mario_resume' }, '*');
+              }
+            }
+            setGameState('playing');
+            setSolvedCount(0);
+          } else {
+            setSolvedCount(newCount);
             loadNextQuestion();
+          }
+          setFeedback(null);
+        }, 800);
+      } else {
+        soundEffects.playWrong();
+        setFeedback('wrong');
+        if (iframeRef.current && iframeRef.current.contentWindow) {
+          iframeRef.current.contentWindow.postMessage({ type: 'mario_wrong_answer' }, '*');
         }
-        setFeedback(null);
-      }, 1000);
-    }
-  }, [question, solvedCount, questionsNeeded, gameState, loadNextQuestion]);
+        setTimeout(() => {
+          if (gameState === 'revive_locked') {
+            if (iframeRef.current && iframeRef.current.contentWindow) {
+              iframeRef.current.contentWindow.postMessage({ type: 'mario_hide_question' }, '*');
+              iframeRef.current.contentWindow.postMessage({ type: 'mario_die_for_real' }, '*');
+            }
+            setGameState('playing');
+          } else {
+            loadNextQuestion();
+          }
+          setFeedback(null);
+        }, 1000);
+      }
+    },
+    [question, solvedCount, questionsNeeded, gameState, loadNextQuestion],
+  );
 
   useEffect(() => {
     const handleMessage = (event) => {
       if (event.data && event.data.type === 'mario_died') {
-        setQuestionsNeeded(1); 
+        setQuestionsNeeded(1);
         setSolvedCount(0);
         setGameState('revive_locked');
       } else if (event.data && event.data.type === 'mario_answer') {
@@ -194,7 +199,7 @@ const SuperMarioGame = () => {
             <p>{t('superMario.selectWorksheet')}</p>
 
             <WorksheetChoice worksheet={worksheet} onChange={chooseWorksheet} color="#ef4444" />
-            
+
             <div className="difficulty-selection">
               <button className="diff-card easy" onClick={() => startGame('0')}>
                 <span className="lvl">Level 0</span>
@@ -216,10 +221,13 @@ const SuperMarioGame = () => {
           </div>
         )}
 
-        {(gameState === 'playing' || gameState === 'locked' || gameState === 'revive_locked' || gameState === 'in_game_lock') && (
+        {(gameState === 'playing' ||
+          gameState === 'locked' ||
+          gameState === 'revive_locked' ||
+          gameState === 'in_game_lock') && (
           <div className="game-view-area" ref={containerRef}>
             <FullscreenButton targetRef={containerRef} />
-            <iframe 
+            <iframe
               ref={iframeRef}
               src={iframeUrl}
               className="super-mario-iframe"
@@ -233,60 +241,89 @@ const SuperMarioGame = () => {
             />
 
             {/* Side-by-Side 2x2 Question Modal */}
-            {(gameState === 'locked' || gameState === 'revive_locked' || gameState === 'in_game_lock') && question && (
-              <div className="super-mario-lock-overlay">
-                <div className="mario-math-card" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>
-                  <div className="mario-question-section">
-                    <div className="mario-math-badge">
-                      {gameState === 'revive_locked' ? '❤️ REVIVE CHALLENGE' : gameState === 'in_game_lock' ? '⚡ MATH CHECKPOINT' : `🎯 UNLOCK (${solvedCount + 1}/${questionsNeeded})`}
-                    </div>
-
-                    {question.text === 'ABACUS_GRID' && question.gridRows ? (
-                      <div className="racer-abacus-grid-view">
-                        <table className="racer-abacus-display-table" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>
-                          <tbody>
-                            {question.gridRows.map((row, i) => (
-                              <tr key={i}>
-                                <td className="op-cell">{getRowOp(row)}</td>
-                                <td className="val-cell">{getRowVal(row)}</td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
+            {(gameState === 'locked' ||
+              gameState === 'revive_locked' ||
+              gameState === 'in_game_lock') &&
+              question && (
+                <div className="super-mario-lock-overlay">
+                  <div
+                    className="mario-math-card"
+                    dir="ltr"
+                    style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                  >
+                    <div className="mario-question-section">
+                      <div className="mario-math-badge">
+                        {gameState === 'revive_locked'
+                          ? '❤️ REVIVE CHALLENGE'
+                          : gameState === 'in_game_lock'
+                            ? '⚡ MATH CHECKPOINT'
+                            : `🎯 UNLOCK (${solvedCount + 1}/${questionsNeeded})`}
                       </div>
-                    ) : (
-                      <div className="mario-math-text" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}>
-                        {question.text}
-                      </div>
-                    )}
 
-                    {question.questionPic && (
-                      <img src={question.questionPic} alt="Question Diagram" className="mario-question-img" />
-                    )}
-                  </div>
-
-                  <div className="mario-answer-section">
-                    <div className="mario-options-grid">
-                      {question.options?.map((opt, i) => (
-                        <button 
-                          key={i} 
-                          className="mario-option-btn" 
-                          onClick={() => handleAnswer(opt)}
+                      {question.text === 'ABACUS_GRID' && question.gridRows ? (
+                        <div className="racer-abacus-grid-view">
+                          <table
+                            className="racer-abacus-display-table"
+                            dir="ltr"
+                            style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                          >
+                            <tbody>
+                              {question.gridRows.map((row, i) => (
+                                <tr key={i}>
+                                  <td className="op-cell">{getRowOp(row)}</td>
+                                  <td className="val-cell">{getRowVal(row)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      ) : (
+                        <div
+                          className="mario-math-text"
+                          dir="ltr"
+                          style={{
+                            direction: 'ltr',
+                            unicodeBidi: 'isolate',
+                            whiteSpace: 'pre-wrap',
+                          }}
                         >
-                          {opt}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                          {question.text}
+                        </div>
+                      )}
 
-                  {feedback && (
-                    <div className={`mario-feedback-banner ${feedback}`}>
-                      {feedback === 'correct' ? '🎉 Correct! Super Jump!' : '❌ Incorrect! Try Again!'}
+                      {question.questionPic && (
+                        <img
+                          src={question.questionPic}
+                          alt="Question Diagram"
+                          className="mario-question-img"
+                        />
+                      )}
                     </div>
-                  )}
+
+                    <div className="mario-answer-section">
+                      <div className="mario-options-grid">
+                        {question.options?.map((opt, i) => (
+                          <button
+                            key={i}
+                            className="mario-option-btn"
+                            onClick={() => handleAnswer(opt)}
+                          >
+                            {opt}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {feedback && (
+                      <div className={`mario-feedback-banner ${feedback}`}>
+                        {feedback === 'correct'
+                          ? '🎉 Correct! Super Jump!'
+                          : '❌ Incorrect! Try Again!'}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
           </div>
         )}
       </div>

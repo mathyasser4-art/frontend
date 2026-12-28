@@ -48,8 +48,14 @@
 }
 
 @keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .minigolf-menu .game-badge {
@@ -83,7 +89,9 @@
   border-radius: 16px;
   cursor: pointer;
   box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -101,7 +109,7 @@
   background: #0f172a;
   border-radius: 28px;
   padding: 1rem;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -199,7 +207,7 @@
   flex-direction: row;
   align-items: stretch;
   gap: 1.5rem;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
   border: 3px solid #10b981;
   position: relative;
   direction: ltr !important;
@@ -271,8 +279,10 @@
   color: #1e293b;
   border-radius: 14px;
   cursor: pointer;
-  transition: transform 0.1s, border-color 0.1s;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  transition:
+    transform 0.1s,
+    border-color 0.1s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
 }
 
 .golf-option-btn:active {
@@ -333,8 +343,12 @@
 }
 
 @media (max-width: 768px) {
-  .minigolf-menu { padding: 2rem 1rem; }
-  .minigolf-menu h1 { font-size: 2rem; }
+  .minigolf-menu {
+    padding: 2rem 1rem;
+  }
+  .minigolf-menu h1 {
+    font-size: 2rem;
+  }
   .golf-math-card {
     flex-direction: column;
     gap: 1rem;
@@ -342,7 +356,14 @@
     max-height: 90vh;
     overflow-y: auto;
   }
-  .golf-math-text { font-size: 1.4rem; }
-  .golf-option-btn { font-size: 1.15rem; padding: 0.75rem 0.4rem; }
-  .golf-drag-hint { font-size: 0.75rem; }
+  .golf-math-text {
+    font-size: 1.4rem;
+  }
+  .golf-option-btn {
+    font-size: 1.15rem;
+    padding: 0.75rem 0.4rem;
+  }
+  .golf-drag-hint {
+    font-size: 0.75rem;
+  }
 }

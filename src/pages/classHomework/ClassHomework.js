@@ -9,74 +9,71 @@ import './ClassHomework.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function ClassHomework() {
-    const { classID } = useParams();
-    const [allAssignment, setAllAssignment] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const role = safeLocalStorage.getItem('auth_role');
+  const { classID } = useParams();
+  const [allAssignment, setAllAssignment] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const role = safeLocalStorage.getItem('auth_role');
 
-    useEffect(() => {
-        getAssignmentByClass(setLoading, setAllAssignment, setError, classID);
-    }, [classID]);
+  useEffect(() => {
+    getAssignmentByClass(setLoading, setAllAssignment, setError, classID);
+  }, [classID]);
 
+  return (
+    <>
+      <MobileNav role={role} />
+      <Navbar />
 
-    return (
-        <>
-            <MobileNav role={role} />
-            <Navbar />
-            
-            <div className="class-homework-container">
-                <div className="homework-header">
-                    <Link to="/dashboard-school/teacher" className="back-button">
-                        <ArrowLeft size={20} /> Back to Teachers
-                    </Link>
-                    <h2>Class Homework Dashboard</h2>
+      <div className="class-homework-container">
+        <div className="homework-header">
+          <Link to="/dashboard-school/teacher" className="back-button">
+            <ArrowLeft size={20} /> Back to Teachers
+          </Link>
+          <h2>Class Homework Dashboard</h2>
+        </div>
+
+        {loading ? (
+          <DashboardLoading />
+        ) : error ? (
+          <div className="error">{error}</div>
+        ) : allAssignment.length === 0 ? (
+          <div className="empty-state">
+            <h3>No Assignments Found</h3>
+            <p>There are currently no assignments assigned to this class.</p>
+          </div>
+        ) : (
+          <div className="assignments-grid">
+            {allAssignment.map((assignment) => (
+              <div key={assignment._id} className="assignment-card">
+                <h3>{assignment.title}</h3>
+
+                <div className="assignment-details">
+                  <div className="detail-row">
+                    <CheckCircle2 className="detail-icon" />
+                    <span>Total Points: {assignment.totalPoints}</span>
+                  </div>
+                  <div className="detail-row">
+                    <HelpCircle className="detail-icon" />
+                    <span>Questions: {assignment.questions?.length || 0}</span>
+                  </div>
+                  <div className="detail-row">
+                    <Clock className="detail-icon" />
+                    <span>
+                      Time Limit: {assignment.timer ? `${assignment.timer} mins` : 'None'}
+                    </span>
+                  </div>
                 </div>
 
-                {loading ? (
-                    <DashboardLoading />
-                ) : error ? (
-                    <div className="error">{error}</div>
-                ) : allAssignment.length === 0 ? (
-                    <div className="empty-state">
-                        <h3>No Assignments Found</h3>
-                        <p>There are currently no assignments assigned to this class.</p>
-                    </div>
-                ) : (
-                    <div className="assignments-grid">
-                        {allAssignment.map((assignment) => (
-                            <div key={assignment._id} className="assignment-card">
-                                <h3>{assignment.title}</h3>
-                                
-                                <div className="assignment-details">
-                                    <div className="detail-row">
-                                        <CheckCircle2 className="detail-icon" />
-                                        <span>Total Points: {assignment.totalPoints}</span>
-                                    </div>
-                                    <div className="detail-row">
-                                        <HelpCircle className="detail-icon" />
-                                        <span>Questions: {assignment.questions?.length || 0}</span>
-                                    </div>
-                                    <div className="detail-row">
-                                        <Clock className="detail-icon" />
-                                        <span>Time Limit: {assignment.timer ? `${assignment.timer} mins` : 'None'}</span>
-                                    </div>
-
-                                </div>
-
-                                <Link 
-                                    to={`/assignment/${assignment._id}/reports`} 
-                                    className="view-reports-btn"
-                                >
-                                    View Student Reports
-                                </Link>
-                            </div>
-                        ))}
-                    </div>
-                )}
-            </div>
-        </>
-    );
+                <Link to={`/assignment/${assignment._id}/reports`} className="view-reports-btn">
+                  View Student Reports
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
 }
 
 export default ClassHomework;

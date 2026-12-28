@@ -124,9 +124,12 @@ function App() {
   useEffect(() => {
     safeLocalStorage.removeItem('cartona');
     // The site opened, so the next problem may be repaired by reloading again
-    ['chunk_reload_attempted', 'eb_auto_reloaded', 'eb_chunk_auto_reloaded', 'eb_chunk_retries'].forEach(
-      (flag) => safeSessionStorage.removeItem(flag),
-    );
+    [
+      'chunk_reload_attempted',
+      'eb_auto_reloaded',
+      'eb_chunk_auto_reloaded',
+      'eb_chunk_retries',
+    ].forEach((flag) => safeSessionStorage.removeItem(flag));
   }, []);
 
   /** The page for these roles, everybody else goes to the login or the given page. */
@@ -145,7 +148,10 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/contact" element={<ContactMobile />} />
-          <Route path="/pricing" element={SHOW_PRICING ? <Pricing /> : <Navigate to="/contact" />} />
+          <Route
+            path="/pricing"
+            element={SHOW_PRICING ? <Pricing /> : <Navigate to="/contact" />}
+          />
 
           <Route path="/auth/login" element={loggedOut(<Login />)} />
           <Route path="/auth/register" element={loggedOut(<Register />)} />
@@ -183,7 +189,10 @@ function App() {
             path="/dashboard-school/reported-questions"
             element={only(SCHOOL, <ReportedQuestions />, '/')}
           />
-          <Route path="/dashboard-school/live" element={only(SCHOOL, <LiveAdminDashboard />, '/')} />
+          <Route
+            path="/dashboard-school/live"
+            element={only(SCHOOL, <LiveAdminDashboard />, '/')}
+          />
           <Route
             path="/dashboard-school/visibility"
             element={only(SCHOOL, <LevelVisibilityManager />, '/')}

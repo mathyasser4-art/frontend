@@ -4,7 +4,9 @@ import { ArrowLeft, RotateCcw, Heart, ShieldAlert, Award, Sun } from 'lucide-rea
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import FullscreenButton from '../../components/fullscreenButton/FullscreenButton';
-import WorksheetChoice, { useGameWorksheet } from '../../components/worksheetPicker/WorksheetChoice';
+import WorksheetChoice, {
+  useGameWorksheet,
+} from '../../components/worksheetPicker/WorksheetChoice';
 import soundEffects from '../../utils/soundEffects';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +37,7 @@ const BunnyRun = () => {
 
   const obstaclesPassedRef = useRef(0);
   const targetObstaclesRef = useRef(Math.floor(Math.random() * 3) + 3); // Random 3 to 5
-  
+
   const [question, setQuestion] = useState({ text: '' });
   const [options, setOptions] = useState([]);
   const [correctAnswer, setCorrectAnswer] = useState(0);
@@ -61,8 +63,8 @@ const BunnyRun = () => {
     for (let i = 0; i < 3; i++) {
       newCoins.push({
         id: nextCoinId.current++,
-        pos: basePos + (i * 12),
-        collected: false
+        pos: basePos + i * 12,
+        collected: false,
       });
     }
     setCoins(newCoins);
@@ -146,14 +148,20 @@ const BunnyRun = () => {
   }, []);
 
   const jump = useCallback(() => {
-    if (gameState !== 'playing' || isJumpingRef.current || isFallingRef.current || isWaitingRef.current) return;
-    
+    if (
+      gameState !== 'playing' ||
+      isJumpingRef.current ||
+      isFallingRef.current ||
+      isWaitingRef.current
+    )
+      return;
+
     soundEffects.playClick();
     setIsJumping(true);
     isJumpingRef.current = true;
     setJumpStartTime(Date.now());
     jumpStartTimeRef.current = Date.now();
-    
+
     setTimeout(() => {
       setIsJumping(false);
       isJumpingRef.current = false;
@@ -184,12 +192,12 @@ const BunnyRun = () => {
 
     if (isCorrect) {
       soundEffects.playCorrect();
-      setScore(s => s + 50);
-      setSpeed(s => Math.min(s + 0.1, 3.2));
+      setScore((s) => s + 50);
+      setSpeed((s) => Math.min(s + 0.1, 3.2));
       jump();
     } else {
       soundEffects.playWrong();
-      setLives(l => {
+      setLives((l) => {
         const newLives = l - 1;
         if (newLives <= 0) handleGameOver();
         return newLives;
@@ -203,7 +211,7 @@ const BunnyRun = () => {
 
     // Advance to next question
     if (customQuestions && customQuestions.length > 0) {
-      setCurrentQuestionIndex(prev => {
+      setCurrentQuestionIndex((prev) => {
         const nextIdx = prev + 1;
         setTimeout(() => generateQuestion(difficulty), 0);
         return nextIdx;
@@ -222,15 +230,15 @@ const BunnyRun = () => {
       const deltaTime = time - lastTime;
       lastTime = time;
 
-      setObstaclePos(pos => {
+      setObstaclePos((pos) => {
         if (isWaitingRef.current || isFallingRef.current) return pos;
 
-        let newPos = pos - (speed * (deltaTime / 16));
-        
+        let newPos = pos - speed * (deltaTime / 16);
+
         let hitObstacle = false;
         const elapsed = isJumpingRef.current ? (Date.now() - jumpStartTimeRef.current) / 650 : 1;
         const isJumpingUp = isJumpingRef.current && elapsed >= 0 && elapsed <= 1;
-        
+
         if (newPos <= 25 && newPos >= 18 && !isJumpingUp) {
           hitObstacle = true;
         }
@@ -240,9 +248,9 @@ const BunnyRun = () => {
           setIsFalling(true);
           isFallingRef.current = true;
           setFallStartTime(Date.now());
-          
+
           setTimeout(() => {
-            setLives(l => {
+            setLives((l) => {
               const newLives = l - 1;
               if (newLives <= 0) {
                 handleGameOver();
@@ -257,39 +265,41 @@ const BunnyRun = () => {
               return newLives;
             });
           }, 600);
-          
+
           return pos;
         }
-        
-        if (newPos < -20) {
-           obstaclesPassedRef.current += 1;
-           
-           if (obstaclesPassedRef.current >= targetObstaclesRef.current) {
-              setIsWaitingForAnswer(true);
-              isWaitingRef.current = true;
-           }
 
-           newPos = 120 + Math.random() * 40;
-           setObstacleType(OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)]);
-           spawnCoins();
+        if (newPos < -20) {
+          obstaclesPassedRef.current += 1;
+
+          if (obstaclesPassedRef.current >= targetObstaclesRef.current) {
+            setIsWaitingForAnswer(true);
+            isWaitingRef.current = true;
+          }
+
+          newPos = 120 + Math.random() * 40;
+          setObstacleType(OBSTACLE_TYPES[Math.floor(Math.random() * OBSTACLE_TYPES.length)]);
+          spawnCoins();
         }
-        
+
         return newPos;
       });
 
-      setCoins(prevCoins => {
+      setCoins((prevCoins) => {
         if (isWaitingRef.current || isFallingRef.current) return prevCoins;
-        
-        return prevCoins.map(c => {
-          if (c.collected) return c;
-          const newCoinPos = c.pos - (speed * (deltaTime / 16));
-          if (newCoinPos <= 26 && newCoinPos >= 14 && !isFallingRef.current) {
-             soundEffects.playNumberClick();
-             setScore(s => s + 10);
-             return { ...c, pos: newCoinPos, collected: true };
-          }
-          return { ...c, pos: newCoinPos };
-        }).filter(c => c.pos > -10);
+
+        return prevCoins
+          .map((c) => {
+            if (c.collected) return c;
+            const newCoinPos = c.pos - speed * (deltaTime / 16);
+            if (newCoinPos <= 26 && newCoinPos >= 14 && !isFallingRef.current) {
+              soundEffects.playNumberClick();
+              setScore((s) => s + 10);
+              return { ...c, pos: newCoinPos, collected: true };
+            }
+            return { ...c, pos: newCoinPos };
+          })
+          .filter((c) => c.pos > -10);
       });
 
       gameLoopRef.current = requestAnimationFrame(loop);
@@ -311,16 +321,16 @@ const BunnyRun = () => {
             <ArrowLeft size={24} />
             <span>Dashboard</span>
           </button>
-          
+
           {(gameState === 'playing' || gameState === 'ready') && (
             <div className="hud" style={{ zIndex: 10 }}>
               <div className="lives">
                 {[...Array(5)].map((_, i) => (
-                  <Heart 
-                    key={i} 
-                    size={28} 
-                    fill={i < lives ? '#ef4444' : 'transparent'} 
-                    color={i < lives ? '#ef4444' : '#cbd5e1'} 
+                  <Heart
+                    key={i}
+                    size={28}
+                    fill={i < lives ? '#ef4444' : 'transparent'}
+                    color={i < lives ? '#ef4444' : '#cbd5e1'}
                   />
                 ))}
               </div>
@@ -332,9 +342,12 @@ const BunnyRun = () => {
           )}
         </div>
 
-        <div 
+        <div
           className={`game-area-premium ${isWaitingForAnswer ? 'frozen' : ''}`}
-          onTouchStart={(e) => { e.preventDefault(); jump(); }}
+          onTouchStart={(e) => {
+            e.preventDefault();
+            jump();
+          }}
           ref={containerRef}
         >
           <FullscreenButton targetRef={containerRef} />
@@ -351,7 +364,7 @@ const BunnyRun = () => {
               <div className="cloud-p p3"></div>
             </div>
           </div>
-          
+
           <div className="mountains-container">
             <div className="mountain-p far"></div>
             <div className="mountain-p mid"></div>
@@ -365,8 +378,15 @@ const BunnyRun = () => {
 
           {/* 2D Bunny Character */}
           {gameState !== 'menu' && (
-            <div className={`bunny-node ${gameState === 'playing' && !isWaitingForAnswer && !isFalling && !isJumping ? 'running' : ''} ${isJumping ? 'jumping' : ''} ${isFalling ? 'falling' : ''}`}>
-              <svg className="bunny-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <div
+              className={`bunny-node ${gameState === 'playing' && !isWaitingForAnswer && !isFalling && !isJumping ? 'running' : ''} ${isJumping ? 'jumping' : ''} ${isFalling ? 'falling' : ''}`}
+            >
+              <svg
+                className="bunny-svg"
+                viewBox="0 0 120 100"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
                 <path d="M50 40 L35 10 C30 5 45 5 55 25 Z" fill="#cbd5e1" />
                 <path d="M48 35 L38 15 C35 12 42 12 48 25 Z" fill="#f43f5e" />
                 <ellipse cx="60" cy="65" rx="35" ry="28" fill="#ffffff" />
@@ -388,14 +408,24 @@ const BunnyRun = () => {
           {gameState === 'playing' && !isWaitingForAnswer && (
             <div className="obstacle-node" style={{ left: `${obstaclePos}%` }}>
               {obstacleType === 'rock' && (
-                <svg className="rock-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  className="rock-svg"
+                  viewBox="0 0 80 80"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <path d="M10 70 L25 30 L50 25 L70 45 L75 70 Z" fill="#64748b" />
                   <path d="M25 30 L50 25 L60 50 L30 65 Z" fill="#94a3b8" />
                   <path d="M15 65 L25 45 L40 68 Z" fill="#475569" />
                 </svg>
               )}
               {obstacleType === 'tree' && (
-                <svg className="tree-svg" viewBox="0 0 80 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg
+                  className="tree-svg"
+                  viewBox="0 0 80 120"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
                   <rect x="35" y="80" width="10" height="40" fill="#78350f" />
                   <path d="M10 85 L40 40 L70 85 Z" fill="#15803d" />
                   <path d="M15 60 L40 20 L65 60 Z" fill="#16a34a" />
@@ -403,28 +433,87 @@ const BunnyRun = () => {
                 </svg>
               )}
               {obstacleType === 'fire' && (
-                <svg className="fire-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="15" y="65" width="50" height="12" rx="5" transform="rotate(10 40 70)" fill="#451a03" />
-                  <rect x="15" y="65" width="50" height="12" rx="5" transform="rotate(-10 40 70)" fill="#78350f" />
-                  <path d="M40 10 C20 30 15 50 25 65 C35 70 45 70 55 65 C65 50 60 30 40 10 Z" fill="#ef4444" />
-                  <path d="M40 20 C28 35 25 50 32 62 C38 66 42 66 48 62 C55 50 52 35 40 20 Z" fill="#f97316" />
-                  <path d="M40 35 C33 45 32 55 36 60 C39 63 41 63 44 60 C48 55 47 45 40 35 Z" fill="#facc15" />
+                <svg
+                  className="fire-svg"
+                  viewBox="0 0 80 80"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    x="15"
+                    y="65"
+                    width="50"
+                    height="12"
+                    rx="5"
+                    transform="rotate(10 40 70)"
+                    fill="#451a03"
+                  />
+                  <rect
+                    x="15"
+                    y="65"
+                    width="50"
+                    height="12"
+                    rx="5"
+                    transform="rotate(-10 40 70)"
+                    fill="#78350f"
+                  />
+                  <path
+                    d="M40 10 C20 30 15 50 25 65 C35 70 45 70 55 65 C65 50 60 30 40 10 Z"
+                    fill="#ef4444"
+                  />
+                  <path
+                    d="M40 20 C28 35 25 50 32 62 C38 66 42 66 48 62 C55 50 52 35 40 20 Z"
+                    fill="#f97316"
+                  />
+                  <path
+                    d="M40 35 C33 45 32 55 36 60 C39 63 41 63 44 60 C48 55 47 45 40 35 Z"
+                    fill="#facc15"
+                  />
                 </svg>
               )}
             </div>
           )}
 
           {/* 2D Collectible Carrots */}
-          {gameState === 'playing' && !isWaitingForAnswer && coins.map(coin => !coin.collected && (
-            <div key={coin.id} className="collectible-node" style={{ left: `${coin.pos}%` }}>
-              <svg className="carrot-svg" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M30 25 C20 15 22 5 25 5 C28 5 30 12 30 18 C30 12 32 5 35 5 C38 5 40 15 30 25 Z" fill="#22c55e" />
-                <path d="M30 22 C36 22 35 35 30 55 C25 35 24 22 30 22 Z" fill="#f97316" />
-                <line x1="28" y1="28" x2="32" y2="28" stroke="#fdba74" strokeWidth="2" strokeLinecap="round" />
-                <line x1="29" y1="36" x2="31" y2="36" stroke="#fdba74" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </div>
-          ))}
+          {gameState === 'playing' &&
+            !isWaitingForAnswer &&
+            coins.map(
+              (coin) =>
+                !coin.collected && (
+                  <div key={coin.id} className="collectible-node" style={{ left: `${coin.pos}%` }}>
+                    <svg
+                      className="carrot-svg"
+                      viewBox="0 0 60 60"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M30 25 C20 15 22 5 25 5 C28 5 30 12 30 18 C30 12 32 5 35 5 C38 5 40 15 30 25 Z"
+                        fill="#22c55e"
+                      />
+                      <path d="M30 22 C36 22 35 35 30 55 C25 35 24 22 30 22 Z" fill="#f97316" />
+                      <line
+                        x1="28"
+                        y1="28"
+                        x2="32"
+                        y2="28"
+                        stroke="#fdba74"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                      <line
+                        x1="29"
+                        y1="36"
+                        x2="31"
+                        y2="36"
+                        stroke="#fdba74"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </div>
+                ),
+            )}
 
           {isWaitingForAnswer && (
             <div className="math-overlay-modern" style={{ zIndex: 10 }}>
@@ -433,7 +522,11 @@ const BunnyRun = () => {
                   <div className="math-title">Quick Solve!</div>
                   {question.text === 'ABACUS_GRID' && question.gridRows ? (
                     <div className="racer-abacus-grid-view">
-                      <table className="racer-abacus-display-table" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>
+                      <table
+                        className="racer-abacus-display-table"
+                        dir="ltr"
+                        style={{ direction: 'ltr', unicodeBidi: 'isolate' }}
+                      >
                         <tbody>
                           {question.gridRows.map((row, i) => (
                             <tr key={i}>
@@ -445,7 +538,11 @@ const BunnyRun = () => {
                       </table>
                     </div>
                   ) : (
-                    <div className="math-q" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}>
+                    <div
+                      className="math-q"
+                      dir="ltr"
+                      style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}
+                    >
                       {question.text}
                     </div>
                   )}
@@ -453,7 +550,9 @@ const BunnyRun = () => {
                 <div className="math-answer-section">
                   <div className="math-opts">
                     {options.map((opt, i) => (
-                      <button key={i} onClick={() => handleAnswer(opt)}>{opt}</button>
+                      <button key={i} onClick={() => handleAnswer(opt)}>
+                        {opt}
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -462,20 +561,38 @@ const BunnyRun = () => {
           )}
 
           {gameState === 'ready' && (
-            <div 
-              className="game-overlay-screen" 
+            <div
+              className="game-overlay-screen"
               style={{ zIndex: 10, background: 'rgba(255,255,255,0.88)', cursor: 'pointer' }}
               onClick={startRunning}
-              onTouchStart={(e) => { e.preventDefault(); startRunning(); }}
+              onTouchStart={(e) => {
+                e.preventDefault();
+                startRunning();
+              }}
             >
               <div className="menu-inner">
-                <div className="game-logo" style={{ fontSize: '3rem', marginBottom: '1.2rem' }}>READY TO RUN?</div>
-                <p style={{ fontSize: '1.25rem', color: '#334155', marginBottom: '2rem', fontWeight: 600 }}>
+                <div className="game-logo" style={{ fontSize: '3rem', marginBottom: '1.2rem' }}>
+                  READY TO RUN?
+                </div>
+                <p
+                  style={{
+                    fontSize: '1.25rem',
+                    color: '#334155',
+                    marginBottom: '2rem',
+                    fontWeight: 600,
+                  }}
+                >
                   👉 {t('bunnyRun.tapToStart')}
                 </p>
-                <button 
-                  className="retry-btn" 
-                  style={{ margin: '0 auto', background: 'linear-gradient(135deg, #10b981, #059669)', padding: '1.2rem 3.5rem', fontSize: '1.6rem', borderRadius: '20px' }}
+                <button
+                  className="retry-btn"
+                  style={{
+                    margin: '0 auto',
+                    background: 'linear-gradient(135deg, #10b981, #059669)',
+                    padding: '1.2rem 3.5rem',
+                    fontSize: '1.6rem',
+                    borderRadius: '20px',
+                  }}
                   onClick={startRunning}
                 >
                   🚀 START RUNNING
@@ -493,9 +610,15 @@ const BunnyRun = () => {
                 <WorksheetChoice worksheet={worksheet} onChange={chooseWorksheet} color="#8b5cf6" />
 
                 {customQuestions && (
-                  <button 
+                  <button
                     className="retry-btn"
-                    style={{ margin: '0 auto', background: 'linear-gradient(135deg, #10b981, #059669)', padding: '1rem 3rem', fontSize: '1.5rem', borderRadius: '16px' }}
+                    style={{
+                      margin: '0 auto',
+                      background: 'linear-gradient(135deg, #10b981, #059669)',
+                      padding: '1rem 3rem',
+                      fontSize: '1.5rem',
+                      borderRadius: '16px',
+                    }}
                     onClick={() => startGame('0')}
                   >
                     🚀 {t('bunnyRun.start')}

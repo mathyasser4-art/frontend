@@ -1,7 +1,16 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, BookOpen, RotateCcw, Volume2, VolumeX, ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookOpen,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+} from 'lucide-react';
 import getUnit from '../../api/unit/getUnit.api';
 import {
   getProgress,
@@ -106,22 +115,54 @@ export const UNIT_THEME_PALETTE = [
 
 // ── Master Archipelago Waypoints (For Math, History, English, Default) ──
 const ARCHIPELAGO_WAYPOINTS = [
-  { x: 11, y: 74 }, { x: 8,  y: 63 }, { x: 9,  y: 52 }, { x: 14, y: 44 },
-  { x: 23, y: 37 }, { x: 27, y: 30 }, { x: 29, y: 44 }, { x: 26, y: 58 },
-  { x: 33, y: 58 }, { x: 38, y: 54 }, { x: 42, y: 73 }, { x: 47, y: 64 },
-  { x: 41, y: 49 }, { x: 48, y: 48 }, { x: 53, y: 47 }, { x: 57, y: 55 },
-  { x: 60, y: 41 }, { x: 64, y: 36 }, { x: 62, y: 29 }, { x: 67, y: 26 },
-  { x: 74, y: 31 }, { x: 72, y: 44 }, { x: 73, y: 63 }, { x: 77, y: 71 },
-  { x: 86, y: 76 }, { x: 91, y: 61 }
+  { x: 11, y: 74 },
+  { x: 8, y: 63 },
+  { x: 9, y: 52 },
+  { x: 14, y: 44 },
+  { x: 23, y: 37 },
+  { x: 27, y: 30 },
+  { x: 29, y: 44 },
+  { x: 26, y: 58 },
+  { x: 33, y: 58 },
+  { x: 38, y: 54 },
+  { x: 42, y: 73 },
+  { x: 47, y: 64 },
+  { x: 41, y: 49 },
+  { x: 48, y: 48 },
+  { x: 53, y: 47 },
+  { x: 57, y: 55 },
+  { x: 60, y: 41 },
+  { x: 64, y: 36 },
+  { x: 62, y: 29 },
+  { x: 67, y: 26 },
+  { x: 74, y: 31 },
+  { x: 72, y: 44 },
+  { x: 73, y: 63 },
+  { x: 77, y: 71 },
+  { x: 86, y: 76 },
+  { x: 91, y: 61 },
 ];
 
 // ── Space Waypoints (Tailored to Science Cosmic Map Stations) ──
 const SCIENCE_SPACE_WAYPOINTS = [
-  { x: 9,  y: 81 }, { x: 13, y: 68 }, { x: 20, y: 54 }, { x: 28, y: 43 },
-  { x: 33, y: 35 }, { x: 40, y: 44 }, { x: 46, y: 49 }, { x: 50, y: 25 },
-  { x: 55, y: 15 }, { x: 65, y: 19 }, { x: 51, y: 80 }, { x: 58, y: 73 },
-  { x: 66, y: 60 }, { x: 72, y: 47 }, { x: 78, y: 32 }, { x: 84, y: 35 },
-  { x: 81, y: 67 }, { x: 85, y: 75 }
+  { x: 9, y: 81 },
+  { x: 13, y: 68 },
+  { x: 20, y: 54 },
+  { x: 28, y: 43 },
+  { x: 33, y: 35 },
+  { x: 40, y: 44 },
+  { x: 46, y: 49 },
+  { x: 50, y: 25 },
+  { x: 55, y: 15 },
+  { x: 65, y: 19 },
+  { x: 51, y: 80 },
+  { x: 58, y: 73 },
+  { x: 66, y: 60 },
+  { x: 72, y: 47 },
+  { x: 78, y: 32 },
+  { x: 84, y: 35 },
+  { x: 81, y: 67 },
+  { x: 85, y: 75 },
 ];
 
 // Continuous Spline / Polyline Interpolator helper
@@ -283,7 +324,6 @@ export function detectSubjectWorld(subjectName) {
   return WORLD_CONFIGS.math;
 }
 
-
 export function getScoreTierData(score, status, isArabic) {
   if (status === 'locked') {
     return {
@@ -407,7 +447,9 @@ const LearningPath = () => {
 
   // ── 2. Load saved subject preference on mount (with guest fallback) ──
   useEffect(() => {
-    const saved = safeLocalStorage.getItem('lp_selected_subject') || safeLocalStorage.getItem('learning_path_last_subject');
+    const saved =
+      safeLocalStorage.getItem('lp_selected_subject') ||
+      safeLocalStorage.getItem('learning_path_last_subject');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -425,7 +467,7 @@ const LearningPath = () => {
     const defaultSubject = {
       subjectId: '6aac4579568208683c425dbb',
       subjectName: 'Mathematics (School Book)',
-      systemName: 'Grade 4'
+      systemName: 'Grade 4',
     };
     setSavedSubjectId(defaultSubject.subjectId);
     setSavedSubjectName(defaultSubject.subjectName);
@@ -437,10 +479,12 @@ const LearningPath = () => {
     if (!savedSubjectId) return;
     setMapLoading(true);
     getUnit(
-      (loading) => { if (!loading) setMapLoading(false); },
+      (loading) => {
+        if (!loading) setMapLoading(false);
+      },
       setUnitData,
       questionTypeID,
-      savedSubjectId
+      savedSubjectId,
     );
   }, [savedSubjectId]);
 
@@ -474,7 +518,7 @@ const LearningPath = () => {
 
       // Assign distinct visual unit theme from palette
       const unitTheme = UNIT_THEME_PALETTE[chapter.unitIndex % UNIT_THEME_PALETTE.length];
-      const isUnitFirstStage = (idx === 0 || chapter.unitIndex !== allChapters[idx - 1].unitIndex);
+      const isUnitFirstStage = idx === 0 || chapter.unitIndex !== allChapters[idx - 1].unitIndex;
 
       return {
         ...chapter,
@@ -594,7 +638,6 @@ const LearningPath = () => {
     };
   }, []);
 
-
   // Set initial character position to current active stage
   useEffect(() => {
     if (mappedStages.length > 0) {
@@ -605,7 +648,7 @@ const LearningPath = () => {
         // If all completed, stand on the last one; else first
         const lastCompleted = mappedStages.reduce(
           (max, s) => (s.status === 'completed' ? Math.max(max, s.index) : max),
-          0
+          0,
         );
         setCharacterIndex(lastCompleted);
       }
@@ -622,7 +665,7 @@ const LearningPath = () => {
       const el = mapAreaRef.current;
       if (!el || !el.scrollWidth) return;
       const stagePixelX = (currentStage.x / 100) * el.scrollWidth;
-      const scrollTarget = Math.max(0, stagePixelX - (el.clientWidth / 2));
+      const scrollTarget = Math.max(0, stagePixelX - el.clientWidth / 2);
       el.scrollTo({ left: scrollTarget, behavior: 'smooth' });
     };
 
@@ -637,21 +680,24 @@ const LearningPath = () => {
   }, [currentStage?.score, currentStage?.status, isArabic]);
 
   // ── Play sound helper (Crash Bandicoot Wumpa Audio System + Wildlife) ──
-  const playSfx = useCallback((type) => {
-    if (soundMuted) return;
-    if (type === 'wumpa') soundEffects.playWumpaFruit();
-    else if (type === 'crate') soundEffects.playWoodenCrate();
-    else if (type === 'hop') soundEffects.playMascotHop();
-    else if (type === 'fanfare') soundEffects.playTikiFanfare();
-    else if (type === 'win') soundEffects.playWinSound();
-    else if (type === 'wrong') soundEffects.playWrong();
-    else if (type === 'bird') soundEffects.playBirdChirp();
-    else if (type === 'elephant') soundEffects.playElephantTrumpet();
-    else if (type === 'monkey') soundEffects.playMonkeyChatter();
-    else if (type === 'parrot') soundEffects.playParrotCall();
-    else if (type === 'wildlife') soundEffects.playRandomWildlife();
-    else soundEffects.playWoodenCrate();
-  }, [soundMuted]);
+  const playSfx = useCallback(
+    (type) => {
+      if (soundMuted) return;
+      if (type === 'wumpa') soundEffects.playWumpaFruit();
+      else if (type === 'crate') soundEffects.playWoodenCrate();
+      else if (type === 'hop') soundEffects.playMascotHop();
+      else if (type === 'fanfare') soundEffects.playTikiFanfare();
+      else if (type === 'win') soundEffects.playWinSound();
+      else if (type === 'wrong') soundEffects.playWrong();
+      else if (type === 'bird') soundEffects.playBirdChirp();
+      else if (type === 'elephant') soundEffects.playElephantTrumpet();
+      else if (type === 'monkey') soundEffects.playMonkeyChatter();
+      else if (type === 'parrot') soundEffects.playParrotCall();
+      else if (type === 'wildlife') soundEffects.playRandomWildlife();
+      else soundEffects.playWoodenCrate();
+    },
+    [soundMuted],
+  );
 
   // Sound mute/unmute toggle handler
   const handleToggleSound = useCallback(() => {
@@ -694,41 +740,49 @@ const LearningPath = () => {
     setTimeout(() => setIsHopping(false), 380);
   }, []);
 
-  const showLockedToast = useCallback((msg) => {
-    playSfx('wrong');
-    setLockedSpeech(msg);
-    if (speechTimerRef.current) clearTimeout(speechTimerRef.current);
-    speechTimerRef.current = setTimeout(() => setLockedSpeech(null), 3000);
-  }, [playSfx]);
+  const showLockedToast = useCallback(
+    (msg) => {
+      playSfx('wrong');
+      setLockedSpeech(msg);
+      if (speechTimerRef.current) clearTimeout(speechTimerRef.current);
+      speechTimerRef.current = setTimeout(() => setLockedSpeech(null), 3000);
+    },
+    [playSfx],
+  );
 
   // Move character to a target stage index
-  const moveToStage = useCallback((targetIdx) => {
-    if (!mappedStages[targetIdx]) return;
-    const targetStage = mappedStages[targetIdx];
+  const moveToStage = useCallback(
+    (targetIdx) => {
+      if (!mappedStages[targetIdx]) return;
+      const targetStage = mappedStages[targetIdx];
 
-    // Guest locked check for stage >= 2
-    if (!isAuth && targetIdx >= 2) {
-      playSfx('wrong');
-      setShowGuestTrialModal(true);
-      return;
-    }
-
-    if (targetStage.status === 'locked') {
-      showLockedToast(`🔒 Lesson ${targetIdx + 1} is locked! Complete Lesson ${targetIdx} first.`);
-      return;
-    }
-
-    if (targetIdx !== characterIndex) {
-      if (targetStage.status === 'completed' && targetStage.score === 100) {
-        playSfx('fanfare');
-      } else {
-        playSfx('hop');
+      // Guest locked check for stage >= 2
+      if (!isAuth && targetIdx >= 2) {
+        playSfx('wrong');
+        setShowGuestTrialModal(true);
+        return;
       }
-      triggerHop();
-      setCharacterIndex(targetIdx);
-      setLockedSpeech(null);
-    }
-  }, [mappedStages, characterIndex, isAuth, playSfx, triggerHop, showLockedToast]);
+
+      if (targetStage.status === 'locked') {
+        showLockedToast(
+          `🔒 Lesson ${targetIdx + 1} is locked! Complete Lesson ${targetIdx} first.`,
+        );
+        return;
+      }
+
+      if (targetIdx !== characterIndex) {
+        if (targetStage.status === 'completed' && targetStage.score === 100) {
+          playSfx('fanfare');
+        } else {
+          playSfx('hop');
+        }
+        triggerHop();
+        setCharacterIndex(targetIdx);
+        setLockedSpeech(null);
+      }
+    },
+    [mappedStages, characterIndex, isAuth, playSfx, triggerHop, showLockedToast],
+  );
 
   // Launch quiz for current stage
   const launchCurrentStage = useCallback(() => {
@@ -749,7 +803,16 @@ const LearningPath = () => {
     navigate(`/question/${currentStage.chapterId}/${questionTypeID}/${savedSubjectId}`, {
       state: { fromLearningPath: true },
     });
-  }, [currentStage, characterIndex, isAuth, navigate, questionTypeID, savedSubjectId, playSfx, showLockedToast]);
+  }, [
+    currentStage,
+    characterIndex,
+    isAuth,
+    navigate,
+    questionTypeID,
+    savedSubjectId,
+    playSfx,
+    showLockedToast,
+  ]);
 
   // ── Keyboard Controller (Arrows / WASD / Enter / Space) ──
   useEffect(() => {
@@ -776,8 +839,6 @@ const LearningPath = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [characterIndex, mappedStages.length, moveToStage, launchCurrentStage]);
-
-
 
   // ── Dev Progress Reset ──
   const handleReset = useCallback(() => {
@@ -814,7 +875,9 @@ const LearningPath = () => {
   }, '');
 
   return (
-    <div className={`learning-path-page gamified-adventure-view ${activeWorld.filterClass} ${isAuth ? 'has-mobile-nav' : ''}`}>
+    <div
+      className={`learning-path-page gamified-adventure-view ${activeWorld.filterClass} ${isAuth ? 'has-mobile-nav' : ''}`}
+    >
       {/* ── TOP ADVENTURE HUD BANNER (Subject-Themed) ── */}
       <div className="wumpa-top-hud">
         {/* Left Stats: Lives & Back */}
@@ -837,7 +900,9 @@ const LearningPath = () => {
             <span className="wumpa-badge-icon">🏆</span>
             <div className="wumpa-badge-text">
               <span className="badge-lbl">STAGES</span>
-              <span className="badge-val">{stats.completed}/{stats.total}</span>
+              <span className="badge-val">
+                {stats.completed}/{stats.total}
+              </span>
             </div>
           </div>
         </div>
@@ -868,7 +933,10 @@ const LearningPath = () => {
             </h1>
             <p className="wumpa-sub-title">
               {savedSystemName ? `${savedSystemName} — ` : ''}
-              {savedSubjectName || (isArabic && activeWorld.worldSubtitleAr ? activeWorld.worldSubtitleAr : activeWorld.worldSubtitle)}
+              {savedSubjectName ||
+                (isArabic && activeWorld.worldSubtitleAr
+                  ? activeWorld.worldSubtitleAr
+                  : activeWorld.worldSubtitle)}
             </p>
           </div>
           <button
@@ -893,7 +961,9 @@ const LearningPath = () => {
             <span className="wumpa-badge-icon">{activeWorld.statTokens.starsIcon}</span>
             <div className="wumpa-badge-text">
               <span className="badge-lbl">{activeWorld.statTokens.starsLabel}</span>
-              <span className="badge-val">{stats.totalStars}/{stats.maxStars}</span>
+              <span className="badge-val">
+                {stats.totalStars}/{stats.maxStars}
+              </span>
             </div>
           </div>
 
@@ -925,22 +995,34 @@ const LearningPath = () => {
                 soundEffects.playRandomWildlife();
               }
             }}
-            title={isArabic ? 'أصوات كائنات الجزيرة (طيور، فيل، قرود)' : 'Tap for Island Wildlife (Birds, Elephant, Monkeys)'}
+            title={
+              isArabic
+                ? 'أصوات كائنات الجزيرة (طيور، فيل، قرود)'
+                : 'Tap for Island Wildlife (Birds, Elephant, Monkeys)'
+            }
           >
-            <span role="img" aria-label="Wildlife" style={{ fontSize: '1.1rem' }}>🌴</span>
+            <span role="img" aria-label="Wildlife" style={{ fontSize: '1.1rem' }}>
+              🌴
+            </span>
           </button>
 
           <button
             className={`wumpa-icon-btn ${soundMuted ? 'muted' : ''}`}
             onClick={handleToggleSound}
-            title={soundMuted ? (isArabic ? 'تشغيل الصوت' : 'Unmute Audio') : (isArabic ? 'كتم الصوت' : 'Mute Audio')}
+            title={
+              soundMuted
+                ? isArabic
+                  ? 'تشغيل الصوت'
+                  : 'Unmute Audio'
+                : isArabic
+                  ? 'كتم الصوت'
+                  : 'Mute Audio'
+            }
           >
             {soundMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
           </button>
         </div>
       </div>
-
-
 
       {/* ── THE INTERACTIVE WORLD MAP VIEWPORT ── */}
       <div className="wumpa-viewport-frame">
@@ -1002,8 +1084,8 @@ const LearningPath = () => {
           </div>
         )}
 
-        <div 
-          className="wumpa-world-container" 
+        <div
+          className="wumpa-world-container"
           ref={mapAreaRef}
           onTouchStart={() => setShowSwipeHint(false)}
           onMouseDown={() => setShowSwipeHint(false)}
@@ -1013,254 +1095,245 @@ const LearningPath = () => {
               <span>↔️ {isArabic ? 'اسحب الخريطة للمغامرة' : 'Swipe map to explore'}</span>
             </div>
           )}
-        <div className="wumpa-map-stage">
-          {/* Background Map Art */}
-          <img
-            src={activeWorld.bgImage}
-            alt={activeWorld.worldTitle}
-            className={`wumpa-bg-map-image ${activeWorld.filterClass}`}
-          />
-
-          {/* Golden Trail Connecting Nodes */}
-          <svg className="wumpa-trails-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-            {/* Trail shadow */}
-            <path
-              d={pathD}
-              fill="none"
-              stroke="rgba(0, 0, 0, 0.45)"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeDasharray="1.5 1.5"
+          <div className="wumpa-map-stage">
+            {/* Background Map Art */}
+            <img
+              src={activeWorld.bgImage}
+              alt={activeWorld.worldTitle}
+              className={`wumpa-bg-map-image ${activeWorld.filterClass}`}
             />
-            {/* Golden glowing trail */}
-            <path
-              d={pathD}
-              fill="none"
-              stroke="rgba(251, 191, 36, 0.85)"
-              strokeWidth="0.9"
-              strokeLinecap="round"
-              strokeDasharray="1.2 1.2"
-              className="wumpa-trail-glow"
-            />
-          </svg>
 
-          {/* ── UNIT REALM ARCHWAYS / GATEWAY MILESTONES ── */}
-          {mappedStages.map((stage) => {
-            if (!stage.isUnitFirstStage) return null;
-            return (
-              <div
-                key={`archway-${stage.unitId || stage.unitIndex}`}
-                className="wumpa-unit-archway"
-                style={{
-                  left: `${stage.x}%`,
-                  top: `${stage.y}%`,
-                  '--unit-color': stage.unitTheme.color,
-                  '--unit-glow': stage.unitTheme.colorGlow,
-                  '--unit-grad': stage.unitTheme.colorBg,
-                  '--unit-border': stage.unitTheme.accentBorder,
-                }}
-              >
-                <div className="archway-plank">
-                  <span className="archway-icon">{stage.unitTheme.icon}</span>
-                  <div className="archway-text-col">
-                    
-                    <span className="archway-name">{stage.unitName}</span>
-                  </div>
-                </div>
-                <div className="archway-pole" />
-              </div>
-            );
-          })}
+            {/* Golden Trail Connecting Nodes */}
+            <svg className="wumpa-trails-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              {/* Trail shadow */}
+              <path
+                d={pathD}
+                fill="none"
+                stroke="rgba(0, 0, 0, 0.45)"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeDasharray="1.5 1.5"
+              />
+              {/* Golden glowing trail */}
+              <path
+                d={pathD}
+                fill="none"
+                stroke="rgba(251, 191, 36, 0.85)"
+                strokeWidth="0.9"
+                strokeLinecap="round"
+                strokeDasharray="1.2 1.2"
+                className="wumpa-trail-glow"
+              />
+            </svg>
 
-          {/* ── STAGE PORTAL NODES (Unit Differentiated) ── */}
-          {mappedStages.map((stage) => {
-            const isCharacterHere = stage.index === characterIndex;
-            const isCompleted = stage.status === 'completed';
-            const isCurrent = stage.status === 'current';
-            const isLocked = stage.status === 'locked';
-
-            return (
-              <div
-                key={stage.chapterId}
-                className={`wumpa-portal-node ${stage.status} ${isCharacterHere ? 'active-target' : ''} theme-${stage.unitTheme.id}`}
-                data-index={stage.index}
-                style={{
-                  left: `${stage.x}%`,
-                  top: `${stage.y}%`,
-                  '--stage-color': stage.unitTheme.color,
-                  '--stage-glow': stage.unitTheme.colorGlow,
-                  '--stage-grad': stage.unitTheme.colorBg,
-                  '--stage-border': stage.unitTheme.accentBorder,
-                }}
-                onClick={() => {
-                  playSfx('crate');
-                  moveToStage(stage.index);
-                }}
-              >
-                {/* Glowing Ground Pedestal with Unit Colors */}
-                <div className="portal-pedestal">
-                  <div
-                    className="pedestal-outer-ring"
-                    style={{
-                      borderColor: stage.unitTheme.accentBorder,
-                      boxShadow: `0 0 14px ${stage.unitTheme.colorGlow}`,
-                    }}
-                  />
-                  <div
-                    className="pedestal-inner-core"
-                    style={{
-                      background: stage.unitTheme.colorBg,
-                    }}
-                  />
-                  <div className="pedestal-glow" />
-                </div>
-
-                {/* Stage Badge / Lock */}
+            {/* ── UNIT REALM ARCHWAYS / GATEWAY MILESTONES ── */}
+            {mappedStages.map((stage) => {
+              if (!stage.isUnitFirstStage) return null;
+              return (
                 <div
-                  className="portal-center-badge"
-                  style={
-                    isCompleted
-                      ? {
-                          background: stage.unitTheme.colorBg,
-                          borderColor: stage.unitTheme.accentBorder,
-                          boxShadow: `0 0 15px ${stage.unitTheme.colorGlow}`,
-                        }
-                      : isCurrent
-                      ? {
-                          borderColor: stage.unitTheme.accentBorder,
-                          boxShadow: `0 0 18px ${stage.unitTheme.colorGlow}`,
-                        }
-                      : {}
-                  }
-                >
-                  {isCompleted ? (
-                    <span className="badge-check">✓</span>
-                  ) : isLocked ? (
-                    <span className="badge-lock">🔒</span>
-                  ) : (
-                    <span className="badge-num">{stage.index + 1}</span>
-                  )}
-                </div>
-
-                {/* Stars for Completed Stages */}
-                {isCompleted && (
-                  <div className="portal-floating-stars">
-                    {[1, 2, 3].map((starNum) => (
-                      <span
-                        key={starNum}
-                        className={`mini-star ${starNum <= stage.stars ? 'gold' : 'dim'}`}
-                      >
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Score Percentage Pill */}
-                {isCompleted && stage.score > 0 && (
-                  <div className="portal-score-pill">
-                    {stage.score}%
-                  </div>
-                )}
-
-                {/* Current Beacon Glow Ring */}
-                {isCurrent && (
-                  <div
-                    className="portal-beacon-pulse"
-                    style={{
-                      borderColor: stage.unitTheme.color,
-                    }}
-                  />
-                )}
-
-                {/* Mini Label on Hover/Select */}
-                <div
-                  className="portal-label-tag"
+                  key={`archway-${stage.unitId || stage.unitIndex}`}
+                  className="wumpa-unit-archway"
                   style={{
-                    borderLeftColor: stage.unitTheme.color,
+                    left: `${stage.x}%`,
+                    top: `${stage.y}%`,
+                    '--unit-color': stage.unitTheme.color,
+                    '--unit-glow': stage.unitTheme.colorGlow,
+                    '--unit-grad': stage.unitTheme.colorBg,
+                    '--unit-border': stage.unitTheme.accentBorder,
                   }}
                 >
-                  <div className="tag-header-row">
-                    <span
-                      className="tag-index"
-                      style={{ color: stage.unitTheme.color }}
-                    >
-                      {stage.unitTheme.icon} Lesson {stage.chapterIndex + 1}
-                    </span>
-                    {stage.score > 0 && (
-                      <span className="tag-score-pill">
-                        {stage.score === 100 ? '🏆 100%' : `🎯 ${stage.score}%`}
-                      </span>
+                  <div className="archway-plank">
+                    <span className="archway-icon">{stage.unitTheme.icon}</span>
+                    <div className="archway-text-col">
+                      <span className="archway-name">{stage.unitName}</span>
+                    </div>
+                  </div>
+                  <div className="archway-pole" />
+                </div>
+              );
+            })}
+
+            {/* ── STAGE PORTAL NODES (Unit Differentiated) ── */}
+            {mappedStages.map((stage) => {
+              const isCharacterHere = stage.index === characterIndex;
+              const isCompleted = stage.status === 'completed';
+              const isCurrent = stage.status === 'current';
+              const isLocked = stage.status === 'locked';
+
+              return (
+                <div
+                  key={stage.chapterId}
+                  className={`wumpa-portal-node ${stage.status} ${isCharacterHere ? 'active-target' : ''} theme-${stage.unitTheme.id}`}
+                  data-index={stage.index}
+                  style={{
+                    left: `${stage.x}%`,
+                    top: `${stage.y}%`,
+                    '--stage-color': stage.unitTheme.color,
+                    '--stage-glow': stage.unitTheme.colorGlow,
+                    '--stage-grad': stage.unitTheme.colorBg,
+                    '--stage-border': stage.unitTheme.accentBorder,
+                  }}
+                  onClick={() => {
+                    playSfx('crate');
+                    moveToStage(stage.index);
+                  }}
+                >
+                  {/* Glowing Ground Pedestal with Unit Colors */}
+                  <div className="portal-pedestal">
+                    <div
+                      className="pedestal-outer-ring"
+                      style={{
+                        borderColor: stage.unitTheme.accentBorder,
+                        boxShadow: `0 0 14px ${stage.unitTheme.colorGlow}`,
+                      }}
+                    />
+                    <div
+                      className="pedestal-inner-core"
+                      style={{
+                        background: stage.unitTheme.colorBg,
+                      }}
+                    />
+                    <div className="pedestal-glow" />
+                  </div>
+
+                  {/* Stage Badge / Lock */}
+                  <div
+                    className="portal-center-badge"
+                    style={
+                      isCompleted
+                        ? {
+                            background: stage.unitTheme.colorBg,
+                            borderColor: stage.unitTheme.accentBorder,
+                            boxShadow: `0 0 15px ${stage.unitTheme.colorGlow}`,
+                          }
+                        : isCurrent
+                          ? {
+                              borderColor: stage.unitTheme.accentBorder,
+                              boxShadow: `0 0 18px ${stage.unitTheme.colorGlow}`,
+                            }
+                          : {}
+                    }
+                  >
+                    {isCompleted ? (
+                      <span className="badge-check">✓</span>
+                    ) : isLocked ? (
+                      <span className="badge-lock">🔒</span>
+                    ) : (
+                      <span className="badge-num">{stage.index + 1}</span>
                     )}
                   </div>
-                  <span className="tag-name">{stage.chapterName}</span>
-                </div>
-              </div>
-            );
-          })}
 
-          {/* ── CONTROLLABLE MASCOT HERO CHARACTER ── */}
-          {currentStage && (
-            <div
-              ref={characterRef}
-              className={`wumpa-hero-mascot ${isHopping ? 'is-hopping' : 'is-idle'}`}
-              style={{
-                left: `${currentStage.x}%`,
-                top: `${currentStage.y}%`,
-              }}
-              onClick={launchCurrentStage}
-            >
-              {/* Energy Halo & Shadow with Unit Tint */}
+                  {/* Stars for Completed Stages */}
+                  {isCompleted && (
+                    <div className="portal-floating-stars">
+                      {[1, 2, 3].map((starNum) => (
+                        <span
+                          key={starNum}
+                          className={`mini-star ${starNum <= stage.stars ? 'gold' : 'dim'}`}
+                        >
+                          ★
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Score Percentage Pill */}
+                  {isCompleted && stage.score > 0 && (
+                    <div className="portal-score-pill">{stage.score}%</div>
+                  )}
+
+                  {/* Current Beacon Glow Ring */}
+                  {isCurrent && (
+                    <div
+                      className="portal-beacon-pulse"
+                      style={{
+                        borderColor: stage.unitTheme.color,
+                      }}
+                    />
+                  )}
+
+                  {/* Mini Label on Hover/Select */}
+                  <div
+                    className="portal-label-tag"
+                    style={{
+                      borderLeftColor: stage.unitTheme.color,
+                    }}
+                  >
+                    <div className="tag-header-row">
+                      <span className="tag-index" style={{ color: stage.unitTheme.color }}>
+                        {stage.unitTheme.icon} Lesson {stage.chapterIndex + 1}
+                      </span>
+                      {stage.score > 0 && (
+                        <span className="tag-score-pill">
+                          {stage.score === 100 ? '🏆 100%' : `🎯 ${stage.score}%`}
+                        </span>
+                      )}
+                    </div>
+                    <span className="tag-name">{stage.chapterName}</span>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* ── CONTROLLABLE MASCOT HERO CHARACTER ── */}
+            {currentStage && (
               <div
-                className="hero-ground-halo"
+                ref={characterRef}
+                className={`wumpa-hero-mascot ${isHopping ? 'is-hopping' : 'is-idle'}`}
                 style={{
-                  background: `radial-gradient(ellipse at center, ${currentStage.unitTheme.colorGlow} 0%, transparent 80%)`,
+                  left: `${currentStage.x}%`,
+                  top: `${currentStage.y}%`,
                 }}
-              />
-              <div className="hero-ground-shadow" />
-
-              {/* Cartoon Speech Bubble (when locked or clicked) */}
-              {lockedSpeech && (
-                <div className="hero-speech-bubble">
-                  <span>{lockedSpeech}</span>
-                  <div className="speech-arrow" />
-                </div>
-              )}
-
-              {/* Mascot Character Sprite */}
-              <div className="hero-sprite-wrapper">
-                <img
-                  src={heroSpriteUrl || heroCharacterImg}
-                  alt="Hero Character Mascot"
-                  className="hero-sprite-img"
-                />
-              </div>
-
-              {/* Ready / Highest Score Floating Pill Above Mascot Head */}
-              <div className="hero-ready-beacon">
-                <div 
-                  className={`hero-score-pill ${currentScoreTier.colorClass}`}
+                onClick={launchCurrentStage}
+              >
+                {/* Energy Halo & Shadow with Unit Tint */}
+                <div
+                  className="hero-ground-halo"
                   style={{
-                    borderColor: currentScoreTier.accentColor,
+                    background: `radial-gradient(ellipse at center, ${currentStage.unitTheme.colorGlow} 0%, transparent 80%)`,
                   }}
-                >
-                  <span className="hero-score-icon">{currentScoreTier.icon}</span>
-                  <span className="hero-score-val">
-                    {currentStage?.score > 0 ? `${currentStage.score}%` : currentScoreTier.text}
+                />
+                <div className="hero-ground-shadow" />
+
+                {/* Cartoon Speech Bubble (when locked or clicked) */}
+                {lockedSpeech && (
+                  <div className="hero-speech-bubble">
+                    <span>{lockedSpeech}</span>
+                    <div className="speech-arrow" />
+                  </div>
+                )}
+
+                {/* Mascot Character Sprite */}
+                <div className="hero-sprite-wrapper">
+                  <img
+                    src={heroSpriteUrl || heroCharacterImg}
+                    alt="Hero Character Mascot"
+                    className="hero-sprite-img"
+                  />
+                </div>
+
+                {/* Ready / Highest Score Floating Pill Above Mascot Head */}
+                <div className="hero-ready-beacon">
+                  <div
+                    className={`hero-score-pill ${currentScoreTier.colorClass}`}
+                    style={{
+                      borderColor: currentScoreTier.accentColor,
+                    }}
+                  >
+                    <span className="hero-score-icon">{currentScoreTier.icon}</span>
+                    <span className="hero-score-val">
+                      {currentStage?.score > 0 ? `${currentStage.score}%` : currentScoreTier.text}
+                    </span>
+                  </div>
+                  <span className="beacon-bounce" style={{ color: currentScoreTier.accentColor }}>
+                    ▼
                   </span>
                 </div>
-                <span
-                  className="beacon-bounce"
-                  style={{ color: currentScoreTier.accentColor }}
-                >
-                  ▼
-                </span>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
-    </div>
 
       {/* ── FLOATING STAGE ACTION DIALOG & CONTROLLER BAR ── */}
       <div
@@ -1307,14 +1380,22 @@ const LearningPath = () => {
               </div>
 
               {/* Best Score Percentage Pill in HUD */}
-              <div 
+              <div
                 className={`card-highscore-badge ${currentScoreTier.colorClass}`}
-                title={isArabic ? 'أعلى نسبة تم تحقيقها في هذا الدرس' : 'Highest score achieved on this lesson'}
+                title={
+                  isArabic
+                    ? 'أعلى نسبة تم تحقيقها في هذا الدرس'
+                    : 'Highest score achieved on this lesson'
+                }
               >
                 <span className="highscore-icon">{currentScoreTier.icon}</span>
                 <span className="highscore-lbl">{isArabic ? 'النتيجة:' : 'BEST:'}</span>
                 <span className="highscore-val" style={{ color: currentScoreTier.accentColor }}>
-                  {currentStage?.score > 0 ? `${currentStage.score}%` : (isArabic ? 'غير ملعوب' : 'Not Played')}
+                  {currentStage?.score > 0
+                    ? `${currentStage.score}%`
+                    : isArabic
+                      ? 'غير ملعوب'
+                      : 'Not Played'}
                 </span>
               </div>
 
@@ -1325,15 +1406,21 @@ const LearningPath = () => {
                     currentStage?.status === 'completed'
                       ? '#34d399'
                       : currentStage?.status === 'current'
-                      ? currentStage.unitTheme.accentBorder
-                      : '#94a3b8',
+                        ? currentStage.unitTheme.accentBorder
+                        : '#94a3b8',
                 }}
               >
                 {currentStage?.status === 'completed'
-                  ? (isArabic ? '🏆 مكتمل' : '🏆 Completed')
+                  ? isArabic
+                    ? '🏆 مكتمل'
+                    : '🏆 Completed'
                   : currentStage?.status === 'current'
-                  ? (isArabic ? '✨ جاهز للبدء' : '✨ Ready to Play')
-                  : (isArabic ? '🔒 مقفل' : '🔒 Locked')}
+                    ? isArabic
+                      ? '✨ جاهز للبدء'
+                      : '✨ Ready to Play'
+                    : isArabic
+                      ? '🔒 مقفل'
+                      : '🔒 Locked'}
               </span>
             </div>
           </div>
@@ -1358,8 +1445,12 @@ const LearningPath = () => {
             <div className="play-btn-text">
               <span className="play-main-lbl">
                 {currentStage?.status === 'completed'
-                  ? (isArabic ? 'إعادة الدرس' : 'REPLAY LESSON')
-                  : (isArabic ? 'ابدأ الدرس' : 'START LESSON')}
+                  ? isArabic
+                    ? 'إعادة الدرس'
+                    : 'REPLAY LESSON'
+                  : isArabic
+                    ? 'ابدأ الدرس'
+                    : 'START LESSON'}
               </span>
               <span className="play-hint-lbl">Press [SPACE] or [ENTER]</span>
             </div>
@@ -1412,7 +1503,7 @@ const LearningPath = () => {
             <p className="guest-modal-desc">
               {t(
                 'learningPath.unlockModalDesc',
-                'You are currently exploring Level 1 for free. Start your 3-Day Free Trial to unlock all mathematical realms, save your stars & XP, compete on the leaderboard, and earn official mastery certificates!'
+                'You are currently exploring Level 1 for free. Start your 3-Day Free Trial to unlock all mathematical realms, save your stars & XP, compete on the leaderboard, and earn official mastery certificates!',
               )}
             </p>
             <div className="guest-modal-actions">
@@ -1452,4 +1543,3 @@ const LearningPath = () => {
 };
 
 export default LearningPath;
-

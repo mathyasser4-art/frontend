@@ -29,7 +29,10 @@ function QuestionView({ question }) {
         </table>
       )}
       {text && (
-        <p className={`battle-question-text ${text.length > LONG_TEXT ? 'is-long' : ''}`} dir="auto">
+        <p
+          className={`battle-question-text ${text.length > LONG_TEXT ? 'is-long' : ''}`}
+          dir="auto"
+        >
           {text}
         </p>
       )}

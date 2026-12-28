@@ -5,7 +5,7 @@
   --danger-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
   --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   --info-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-  
+
   --grade-a-border: rgba(16, 185, 129, 0.45);
   --grade-a-bg: linear-gradient(180deg, rgba(240, 253, 244, 0.8) 0%, rgba(220, 252, 231, 0.5) 100%);
   --grade-a-accent: #059669;
@@ -15,7 +15,11 @@
   --grade-b-accent: #1d4ed8;
 
   --grade-cd-border: rgba(245, 158, 11, 0.4);
-  --grade-cd-bg: linear-gradient(180deg, rgba(254, 243, 199, 0.8) 0%, rgba(253, 230, 138, 0.5) 100%);
+  --grade-cd-bg: linear-gradient(
+    180deg,
+    rgba(254, 243, 199, 0.8) 0%,
+    rgba(253, 230, 138, 0.5) 100%
+  );
   --grade-cd-accent: #d97706;
 
   --grade-f-border: rgba(239, 68, 68, 0.4);
@@ -130,10 +134,22 @@
   margin-bottom: 12px;
 }
 
-.class-stat-card.stat-avg .class-stat-icon { background-color: #eff6ff; color: #2563eb; }
-.class-stat-card.stat-high .class-stat-icon { background-color: #ecfdf5; color: #059669; }
-.class-stat-card.stat-low .class-stat-icon { background-color: #fef2f2; color: #dc2626; }
-.class-stat-card.stat-submissions .class-stat-icon { background-color: #f5f3ff; color: #7c3aed; }
+.class-stat-card.stat-avg .class-stat-icon {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+.class-stat-card.stat-high .class-stat-icon {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+.class-stat-card.stat-low .class-stat-icon {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+.class-stat-card.stat-submissions .class-stat-icon {
+  background-color: #f5f3ff;
+  color: #7c3aed;
+}
 
 .class-stat-label {
   font-size: 12px;
@@ -373,10 +389,22 @@
   align-items: center;
   gap: 4px;
 }
-.grade-a .grade-trophy-badge { background: #d1fae5; color: #065f46; }
-.grade-b .grade-trophy-badge { background: #dbeafe; color: #1e40af; }
-.grade-cd .grade-trophy-badge { background: #fef3c7; color: #92400e; }
-.grade-f .grade-trophy-badge { background: #fee2e2; color: #991b1b; }
+.grade-a .grade-trophy-badge {
+  background: #d1fae5;
+  color: #065f46;
+}
+.grade-b .grade-trophy-badge {
+  background: #dbeafe;
+  color: #1e40af;
+}
+.grade-cd .grade-trophy-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+.grade-f .grade-trophy-badge {
+  background: #fee2e2;
+  color: #991b1b;
+}
 
 .student-meta-stats {
   display: flex;
@@ -397,10 +425,18 @@
   color: #64748b;
 }
 
-.grade-a .meta-stat-item i { color: var(--grade-a-accent); }
-.grade-b .meta-stat-item i { color: var(--grade-b-accent); }
-.grade-cd .meta-stat-item i { color: var(--grade-cd-accent); }
-.grade-f .meta-stat-item i { color: var(--grade-f-accent); }
+.grade-a .meta-stat-item i {
+  color: var(--grade-a-accent);
+}
+.grade-b .meta-stat-item i {
+  color: var(--grade-b-accent);
+}
+.grade-cd .meta-stat-item i {
+  color: var(--grade-cd-accent);
+}
+.grade-f .meta-stat-item i {
+  color: var(--grade-f-accent);
+}
 
 .completion-date-text {
   font-size: 12.5px;
@@ -419,14 +455,22 @@
   text-align: center;
   min-width: 100px;
   flex-shrink: 0;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.01);
   transition: all 0.3s ease;
 }
 
-.grade-a .student-score-box { border-color: var(--grade-a-border); }
-.grade-b .student-score-box { border-color: var(--grade-b-border); }
-.grade-cd .student-score-box { border-color: var(--grade-cd-border); }
-.student-report-card.grade-f .student-score-box { border-color: var(--grade-f-border); }
+.grade-a .student-score-box {
+  border-color: var(--grade-a-border);
+}
+.grade-b .student-score-box {
+  border-color: var(--grade-b-border);
+}
+.grade-cd .student-score-box {
+  border-color: var(--grade-cd-border);
+}
+.student-report-card.grade-f .student-score-box {
+  border-color: var(--grade-f-border);
+}
 
 .score-ratio {
   font-size: 1.4rem;
@@ -439,10 +483,18 @@
   font-weight: 700;
   color: #64748b;
 }
-.grade-a .score-percentage { color: var(--grade-a-accent); }
-.grade-b .score-percentage { color: var(--grade-b-accent); }
-.grade-cd .score-percentage { color: var(--grade-cd-accent); }
-.grade-f .score-percentage { color: var(--grade-f-accent); }
+.grade-a .score-percentage {
+  color: var(--grade-a-accent);
+}
+.grade-b .score-percentage {
+  color: var(--grade-b-accent);
+}
+.grade-cd .score-percentage {
+  color: var(--grade-cd-accent);
+}
+.grade-f .score-percentage {
+  color: var(--grade-f-accent);
+}
 
 /* Unified Action Buttons Grid */
 .student-action-buttons {
@@ -540,13 +592,23 @@
 
 /* Keyframes */
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive Overrides */
@@ -576,25 +638,25 @@
   .reports-header h1 {
     font-size: 1.7rem;
   }
-  
+
   .combined-reports-section,
   .detailed-reports-section {
     padding: 20px 15px;
   }
-  
+
   .sorting-toolbar {
     padding: 10px;
   }
-  
+
   .class-stats-grid {
     grid-template-columns: 1fr 1fr;
   }
-  
+
   .bulk-actions-wrapper {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .bulk-selectors {
     width: 100%;
   }
@@ -604,20 +666,20 @@
     text-align: center;
     justify-content: center;
   }
-  
+
   .btn-download-combined {
     width: 100%;
     justify-content: center;
   }
-  
+
   .student-report-card {
     padding: 15px;
   }
-  
+
   .student-profile-summary {
     width: 100%;
   }
-  
+
   .student-score-box {
     width: 100%;
     box-sizing: border-box;
@@ -712,7 +774,8 @@
 }
 
 @keyframes pulse-border {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.2);
   }
   50% {

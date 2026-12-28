@@ -83,9 +83,7 @@ function StudentPicker({ event, students, onClose, onSaved }) {
             {t(isAllShown ? 'competitionEvents.deselectAll' : 'competitionEvents.selectAll')}
           </button>
         </div>
-        {shown.length === 0 && (
-          <p className="event-empty">{t('competitionEvents.noStudents')}</p>
-        )}
+        {shown.length === 0 && <p className="event-empty">{t('competitionEvents.noStudents')}</p>}
         <ul>
           {shown.map((student) => {
             const id = String(student._id);

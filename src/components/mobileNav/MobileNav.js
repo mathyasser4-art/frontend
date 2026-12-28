@@ -30,8 +30,8 @@ const MobileNav = () => {
 
   return (
     <nav className="mobile-bottom-nav">
-      <Link 
-        to="/" 
+      <Link
+        to="/"
         className={`mobile-nav-item ${location.pathname === '/' ? 'active' : ''}`}
         onClick={() => soundEffects.playClick()}
       >
@@ -39,8 +39,8 @@ const MobileNav = () => {
         <span>{t('mobileNav.home')}</span>
       </Link>
 
-      <Link 
-        to={getDashboardPath()} 
+      <Link
+        to={getDashboardPath()}
         className={`mobile-nav-item ${location.pathname.includes('/dashboard') ? 'active' : ''}`}
         onClick={() => soundEffects.playClick()}
       >
@@ -49,9 +49,9 @@ const MobileNav = () => {
       </Link>
 
       {role === 'Student' && (
-        <Link 
-          to="/student/journey-hub" 
-          className={`mobile-nav-item ${(location.pathname.includes('/learning-path') || location.pathname.includes('/journey-hub')) ? 'active' : ''}`}
+        <Link
+          to="/student/journey-hub"
+          className={`mobile-nav-item ${location.pathname.includes('/learning-path') || location.pathname.includes('/journey-hub') ? 'active' : ''}`}
           onClick={() => soundEffects.playClick()}
         >
           <span style={{ fontSize: '20px', lineHeight: 1 }}>🗺️</span>
@@ -60,8 +60,8 @@ const MobileNav = () => {
       )}
 
       {(role === 'School' || role === 'IT' || role === 'Teacher') && (
-        <Link 
-          to="/dashboard-school/class" 
+        <Link
+          to="/dashboard-school/class"
           className={`mobile-nav-item ${location.pathname.includes('/class') ? 'active' : ''}`}
           onClick={() => soundEffects.playClick()}
         >
@@ -70,8 +70,8 @@ const MobileNav = () => {
         </Link>
       )}
 
-      <Link 
-        to="/user/info" 
+      <Link
+        to="/user/info"
         className={`mobile-nav-item ${location.pathname === '/user/info' ? 'active' : ''}`}
         onClick={() => soundEffects.playClick()}
       >

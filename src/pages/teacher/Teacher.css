@@ -1,399 +1,405 @@
 .teacher-container {
-    padding: 0rem 2.2rem;
-    padding-bottom: 7rem;
-    position: relative;
+  padding: 0rem 2.2rem;
+  padding-bottom: 7rem;
+  position: relative;
 }
 
 .teacher-header {
-    margin-top: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .teacher-header input {
-    flex: 1;
-    padding: 1rem;
-    border-radius: 10px;
-    border: 1px solid gray;
+  flex: 1;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid gray;
 }
 
 .teacher-header .add-squer {
-    font-size: 23px;
-    background-color: #5d17eb;
-    color: #fff;
-    min-width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  font-size: 23px;
+  background-color: #5d17eb;
+  color: #fff;
+  min-width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .teacher-header .export-btn {
-    font-size: 16px;
-    min-width: fit-content;
-    border-radius: 10px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    padding: 0 15px;
-    cursor: pointer;
-    white-space: nowrap;
+  font-size: 16px;
+  min-width: fit-content;
+  border-radius: 10px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .teacher-body {
-    margin-top: 2rem;
+  margin-top: 2rem;
 }
 
 .teacher-name img {
-    width: 22px;
-    margin-right: 0.3rem;
+  width: 22px;
+  margin-right: 0.3rem;
 }
 
 .teacher-body table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
 }
 
 .teacher-header-body tr {
-    color: gray;
-    font-size: 17px;
+  color: gray;
+  font-size: 17px;
 }
 
 .teacher-header-body::after {
-    content: "@";
-    display: block;
-    line-height: 20px;
-    text-indent: -99999px;
+  content: '@';
+  display: block;
+  line-height: 20px;
+  text-indent: -99999px;
 }
 
 .teacher-header-body td {
-    padding: 0rem 1rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
+  padding: 0rem 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .teacher-row {
-    font-size: 18px;
-    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.19);
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.85);
+  font-size: 18px;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.1),
+    0 6px 15px 0 rgba(0, 0, 0, 0.19);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .teacher-row td {
-    padding: 1rem 1rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    overflow: hidden;
+  padding: 1rem 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .teacher-action i {
-    font-size: 23px;
-    margin-right: 0.7rem;
-    cursor: pointer;
+  font-size: 23px;
+  margin-right: 0.7rem;
+  cursor: pointer;
 }
 
 .teacher-action i:first-child {
-    color: #5d17eb;
+  color: #5d17eb;
 }
 
 .teacher-action i:last-child {
-    color: #ff3131;
+  color: #ff3131;
 }
 
 .teacher-footer {
-    position: absolute;
-    bottom: 40px;
+  position: absolute;
+  bottom: 40px;
 }
 
 .teacher-footer button {
-    background: none;
-    text-decoration: inherit;
-    font-family: system-ui;
-    font-size: 1.1rem;
-    cursor: pointer;
-    width: 120px;
-    height: 50px;
-    margin-right: 0.7rem;
-    border: 2px solid transparent;
-    background:
-        linear-gradient(to right, white, white),
-        linear-gradient(to right, #5d17eb, #ff3131);
-    background-clip: padding-box, border-box;
-    background-origin: padding-box, border-box;
-    border-radius: 20px;
+  background: none;
+  text-decoration: inherit;
+  font-family: system-ui;
+  font-size: 1.1rem;
+  cursor: pointer;
+  width: 120px;
+  height: 50px;
+  margin-right: 0.7rem;
+  border: 2px solid transparent;
+  background: linear-gradient(to right, white, white), linear-gradient(to right, #5d17eb, #ff3131);
+  background-clip: padding-box, border-box;
+  background-origin: padding-box, border-box;
+  border-radius: 20px;
 }
 
 .update-student-popup,
 .add-student-popup,
 .remove-student-popup {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    background-color: rgba(5, 5, 5, 0.5);
-    transition: 0.5s;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: rgba(5, 5, 5, 0.5);
+  transition: 0.5s;
 }
 
 .student-popup-hide {
-    background-color: transparent !important;
-    transition: 0.5s;
+  background-color: transparent !important;
+  transition: 0.5s;
 }
 
 .update-student-container,
 .add-student-container,
 .remove-student-container {
-    position: absolute;
-    background-color: #fff;
-    width: 40%;
-    padding: 1rem;
-    border-radius: 10px;
-    top: 120px;
-    overflow-y: scroll;
-    max-height: 80vh;
-    transition: 0.7s;
+  position: absolute;
+  background-color: #fff;
+  width: 40%;
+  padding: 1rem;
+  border-radius: 10px;
+  top: 120px;
+  overflow-y: scroll;
+  max-height: 80vh;
+  transition: 0.7s;
 }
 
 .update-top {
-    top: -1200px;
-    transition: 0.7s;
+  top: -1200px;
+  transition: 0.7s;
 }
 
 .update-popup-head,
 .add-popup-head {
-    padding-bottom: 0.7rem;
-    border-bottom: 1px solid rgb(181, 180, 180);
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgb(181, 180, 180);
 }
 
 .update-popup-head p,
 .add-popup-head p {
-    font-size: 25px;
+  font-size: 25px;
 }
 
 .update-popup-body,
 .add-popup-body {
-    padding: 0.8rem 0rem;
+  padding: 0.8rem 0rem;
 }
 
 .update-popup-body label,
-.add-popup-body label{
-    display: block;
-    color: rgb(27, 27, 27);
-    margin-bottom: 0.3rem;
+.add-popup-body label {
+  display: block;
+  color: rgb(27, 27, 27);
+  margin-bottom: 0.3rem;
 }
 
 .update-popup-body input,
-.add-popup-body input{
-    box-sizing: border-box;
-    width: 100%;
-    padding: 0.7rem 0.6rem;
-    border-radius: 10px;
-    border: 1px solid gray;
-    margin-bottom: 0.5rem;
+.add-popup-body input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.7rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid gray;
+  margin-bottom: 0.5rem;
 }
 
-.show-password input{
-    width: 18px;
+.show-password input {
+  width: 18px;
 }
 
-.show-password p{
-    margin-bottom: 0.3rem;
-    font-size: 15px;
-    color: black;
+.show-password p {
+  margin-bottom: 0.3rem;
+  font-size: 15px;
+  color: black;
 }
 
 .update-popup-select-class select,
 .add-popup-select-class select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    text-indent: 1px;
-    text-overflow: '';
-    appearance: none;
-    outline: 10px red;
-    border: 0;
-    box-shadow: none;
-    flex: 1;
-    background-color: #fff;
-    background-image: none;
-    cursor: pointer;
-    font-size: 16.5px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  text-indent: 1px;
+  text-overflow: '';
+  appearance: none;
+  outline: 10px red;
+  border: 0;
+  box-shadow: none;
+  flex: 1;
+  background-color: #fff;
+  background-image: none;
+  cursor: pointer;
+  font-size: 16.5px;
 }
 
 .update-popup-select-class,
 .add-popup-select-class {
-    position: relative;
-    display: flex;
-    width: 100%;
-    height: 2.5em;
-    padding-left: 0.5rem;
-    border-radius: .40em;
-    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.2);
-    overflow: hidden;
-    margin: 0.5rem 0rem;
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 2.5em;
+  padding-left: 0.5rem;
+  border-radius: 0.4em;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.1),
+    0 6px 15px 0 rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  margin: 0.5rem 0rem;
 }
 
 .update-popup-select-class::after,
 .add-popup-select-class::after {
-    content: '\25BC';
-    position: absolute;
-    top: 0;
-    right: 0;
-    padding: 0.7em;
-    background-color: #5d17eb;
-    color: #fff;
-    transition: .25s all ease;
-    pointer-events: none;
+  content: '\25BC';
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.7em;
+  background-color: #5d17eb;
+  color: #fff;
+  transition: 0.25s all ease;
+  pointer-events: none;
 }
 
 .popup-btn {
-    background-color: #ff3131;
+  background-color: #ff3131;
 }
 
 .popup-btn2 {
-    background-color: #5d17eb;
-    margin-left: 0.5rem;
-    width: 100px;
+  background-color: #5d17eb;
+  margin-left: 0.5rem;
+  width: 100px;
 }
 
-.class-info{
-    cursor: pointer;
-    font-size: 20px;
+.class-info {
+  cursor: pointer;
+  font-size: 20px;
 }
 
 /* Large devices (laptops/desktops, 992px and up) */
 @media only screen and (max-width: 992px) {
-    .update-student-container,
-    .add-student-container,
-    .remove-student-container {
-        width: 50%;
-    }
+  .update-student-container,
+  .add-student-container,
+  .remove-student-container {
+    width: 50%;
+  }
 }
 
 /* Medium devices (landscape tablets, 768px and up) */
 @media only screen and (max-width: 768px) {
-    .teacher-container {
-        padding: 0rem 1.2rem;
-        padding-bottom: 12rem;
-    }
+  .teacher-container {
+    padding: 0rem 1.2rem;
+    padding-bottom: 12rem;
+  }
 
-    .teacher-body {
-        overflow-x: auto;
-    }
+  .teacher-body {
+    overflow-x: auto;
+  }
 
-    .teacher-footer {
-        bottom: 120px;
-    }
+  .teacher-footer {
+    bottom: 120px;
+  }
 
-    .update-student-container,
-    .add-student-container,
-    .remove-student-container {
-        width: 70%;
-    }
+  .update-student-container,
+  .add-student-container,
+  .remove-student-container {
+    width: 70%;
+  }
 }
 
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media only screen and (max-width: 600px) {
-    .teacher-container {
-        padding: 0rem 1rem;
-        padding-bottom: 12rem;
-    }
+  .teacher-container {
+    padding: 0rem 1rem;
+    padding-bottom: 12rem;
+  }
 
-    .update-student-container,
-    .add-student-container,
-    .remove-student-container {
-        width: 95%;
-    }
+  .update-student-container,
+  .add-student-container,
+  .remove-student-container {
+    width: 95%;
+  }
 
-    .teacher-header div{
-        height: 47px;
-    }
+  .teacher-header div {
+    height: 47px;
+  }
 }
 
 /* Accordion Styles for Teacher Classes */
 .teacher-row.expanded {
-    box-shadow: 0 4px 15px 0 rgba(93, 23, 235, 0.2), 0 6px 20px 0 rgba(93, 23, 235, 0.15);
-    border: 2px solid #5d17eb;
+  box-shadow:
+    0 4px 15px 0 rgba(93, 23, 235, 0.2),
+    0 6px 20px 0 rgba(93, 23, 235, 0.15);
+  border: 2px solid #5d17eb;
 }
 
 .teacher-row.expanded td {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 .expanded-content-row td {
-    padding: 0;
+  padding: 0;
 }
 
 .teacher-classes-container {
-    padding: 1.5rem;
-    background: #f8f9fa;
-    border-top: 1px solid #eaeaea;
-    border-bottom-left-radius: 8px;
-    border-bottom-right-radius: 8px;
-    animation: slideDown 0.3s ease-out forwards;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-top: 1px solid #eaeaea;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+  animation: slideDown 0.3s ease-out forwards;
 }
 
 .classes-title {
-    margin: 0 0 1rem 0;
-    color: #333;
-    font-size: 1.1rem;
-    font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .classes-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .class-pill {
-    display: flex;
-    align-items: center;
-    background: white;
-    border: 1px solid #e0e0e0;
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #e0e0e0;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
 
 .class-pill:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    border-color: #5d17eb;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-color: #5d17eb;
 }
 
 .class-icon {
-    margin-right: 0.5rem;
-    font-size: 1.2rem;
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
 }
 
 .class-name {
-    font-weight: 500;
-    color: #444;
+  font-weight: 500;
+  color: #444;
 }
 
 .no-classes-msg {
-    color: #666;
-    font-style: italic;
-    background: #fff;
-    padding: 1rem;
-    border-radius: 8px;
-    border: 1px dashed #ccc;
-    text-align: center;
+  color: #666;
+  font-style: italic;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px dashed #ccc;
+  text-align: center;
 }
 
 @keyframes slideDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

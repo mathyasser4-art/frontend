@@ -80,7 +80,9 @@ function SummonStudents({ players, onSummon }) {
       </div>
       {!students && <span className="battle-spinner is-small" />}
       {students && shown.length === 0 && (
-        <p className="battle-muted">{t(search ? 'battle.host.nobodyFound' : 'battle.host.allIn')}</p>
+        <p className="battle-muted">
+          {t(search ? 'battle.host.nobodyFound' : 'battle.host.allIn')}
+        </p>
       )}
       <ul className="battle-student-list">
         {shown.map((student) => (

@@ -13,7 +13,7 @@ const SavedNotesBoxModal = ({
   onClose,
   onDeleteNote,
   onClearAllNotes,
-  onOpenNote
+  onOpenNote,
 }) => {
   const [isExporting, setIsExporting] = useState(false);
   const [exportMessage, setExportMessage] = useState('');
@@ -44,10 +44,19 @@ const SavedNotesBoxModal = ({
         orientation: isFirstLandscape ? 'landscape' : 'portrait',
         unit: 'px',
         format: [firstProps.width, firstProps.height],
-        hotfixes: ['px_scaling']
+        hotfixes: ['px_scaling'],
       });
 
-      pdf.addImage(firstNote.imageData, 'PNG', 0, 0, firstProps.width, firstProps.height, undefined, 'SLOW');
+      pdf.addImage(
+        firstNote.imageData,
+        'PNG',
+        0,
+        0,
+        firstProps.width,
+        firstProps.height,
+        undefined,
+        'SLOW',
+      );
 
       for (let i = 1; i < validNotes.length; i++) {
         const note = validNotes[i];
@@ -55,10 +64,14 @@ const SavedNotesBoxModal = ({
         const isLandscape = props.width > props.height;
         pdf.addPage([props.width, props.height], isLandscape ? 'landscape' : 'portrait');
         pdf.addImage(note.imageData, 'PNG', 0, 0, props.width, props.height, undefined, 'SLOW');
-        setExportMessage(`Adding Question ${note.questionIndex + 1} (${i + 1}/${validNotes.length})...`);
+        setExportMessage(
+          `Adding Question ${note.questionIndex + 1} (${i + 1}/${validNotes.length})...`,
+        );
       }
 
-      const cleanTitle = (examTitle || 'Exam').replace(/[^a-zA-Z0-9_\- ]/g, '').replace(/\s+/g, '_');
+      const cleanTitle = (examTitle || 'Exam')
+        .replace(/[^a-zA-Z0-9_\- ]/g, '')
+        .replace(/\s+/g, '_');
       const filename = `${cleanTitle}_Teacher_Solutions_Notes.pdf`;
 
       return { pdf, filename };
@@ -81,7 +94,9 @@ const SavedNotesBoxModal = ({
 
   const handleDownloadSingleScreenshot = (note) => {
     if (!note || !note.imageData) return;
-    const cleanTitle = (examTitle || 'Question').replace(/[^a-zA-Z0-9_\- ]/g, '').replace(/\s+/g, '_');
+    const cleanTitle = (examTitle || 'Question')
+      .replace(/[^a-zA-Z0-9_\- ]/g, '')
+      .replace(/\s+/g, '_');
     const link = document.createElement('a');
     link.href = note.imageData;
     link.download = `Question_${note.questionIndex + 1}_${cleanTitle}_Solution.png`;
@@ -119,20 +134,23 @@ const SavedNotesBoxModal = ({
         await navigator.share({
           files: [pdfFile],
           title: `${examTitle} - Solution Notes`,
-          text: `Here are the annotated question solution notes for ${examTitle} (${savedNotes.length} questions).`
+          text: `Here are the annotated question solution notes for ${examTitle} (${savedNotes.length} questions).`,
         });
         return;
       }
     } catch (shareErr) {
-      console.error('Web Share not completed or not supported, falling back to direct link:', shareErr);
+      console.error(
+        'Web Share not completed or not supported, falling back to direct link:',
+        shareErr,
+      );
     }
 
     // Fallback: Download file and open WhatsApp Web/App with message
     result.pdf.save(result.filename);
     const message = encodeURIComponent(
       `📚 *${examTitle} - Teacher Solution Notes*\n` +
-      `Includes detailed handwritten annotations for ${savedNotes.length} question(s).\n` +
-      `The PDF has been downloaded to your device to send as an attachment!`
+        `Includes detailed handwritten annotations for ${savedNotes.length} question(s).\n` +
+        `The PDF has been downloaded to your device to send as an attachment!`,
     );
     window.open(`https://api.whatsapp.com/send?text=${message}`, '_blank');
   };
@@ -149,7 +167,8 @@ const SavedNotesBoxModal = ({
                 Question Notes Box
               </h3>
               <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#94a3b8' }}>
-                {savedNotes.length} annotated {savedNotes.length === 1 ? 'question' : 'questions'} saved
+                {savedNotes.length} annotated {savedNotes.length === 1 ? 'question' : 'questions'}{' '}
+                saved
               </p>
             </div>
           </div>
@@ -158,7 +177,13 @@ const SavedNotesBoxModal = ({
             className="drawer-close-btn"
             onClick={onClose}
             title="Close"
-            style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '18px' }}
+            style={{
+              background: 'none',
+              border: 'none',
+              color: '#94a3b8',
+              cursor: 'pointer',
+              fontSize: '18px',
+            }}
           >
             ✕
           </button>
@@ -170,7 +195,8 @@ const SavedNotesBoxModal = ({
             <div style={{ fontSize: '40px', marginBottom: '12px' }}>📝</div>
             <h4 style={{ color: '#ffffff', margin: '0 0 6px' }}>No notes in the box yet</h4>
             <p style={{ fontSize: '13px', margin: 0 }}>
-              Click <strong>"PDF Note"</strong> on any question while solving to write explanations and save them here!
+              Click <strong>"PDF Note"</strong> on any question while solving to write explanations
+              and save them here!
             </p>
           </div>
         ) : (
@@ -190,14 +216,25 @@ const SavedNotesBoxModal = ({
                       Question #{note.questionIndex + 1}
                     </strong>
                     <span style={{ fontSize: '11px', color: '#64748b' }}>
-                      {new Date(note.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      {new Date(note.timestamp).toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
                     </span>
                   </div>
                   <div style={{ display: 'flex', gap: '4px' }}>
                     <button
                       type="button"
                       onClick={() => handleDownloadSingleScreenshot(note)}
-                      style={{ background: '#0284c7', border: 'none', color: '#fff', borderRadius: '4px', padding: '4px 8px', fontSize: '11px', cursor: 'pointer' }}
+                      style={{
+                        background: '#0284c7',
+                        border: 'none',
+                        color: '#fff',
+                        borderRadius: '4px',
+                        padding: '4px 8px',
+                        fontSize: '11px',
+                        cursor: 'pointer',
+                      }}
                       title="Download Screenshot (PNG)"
                     >
                       📸
@@ -206,7 +243,15 @@ const SavedNotesBoxModal = ({
                       <button
                         type="button"
                         onClick={() => onOpenNote(note)}
-                        style={{ background: '#3b82f6', border: 'none', color: '#fff', borderRadius: '4px', padding: '4px 8px', fontSize: '11px', cursor: 'pointer' }}
+                        style={{
+                          background: '#3b82f6',
+                          border: 'none',
+                          color: '#fff',
+                          borderRadius: '4px',
+                          padding: '4px 8px',
+                          fontSize: '11px',
+                          cursor: 'pointer',
+                        }}
                         title="Edit note"
                       >
                         ✏️
@@ -216,7 +261,15 @@ const SavedNotesBoxModal = ({
                       <button
                         type="button"
                         onClick={() => onDeleteNote(note.id)}
-                        style={{ background: '#ef4444', border: 'none', color: '#fff', borderRadius: '4px', padding: '4px 8px', fontSize: '11px', cursor: 'pointer' }}
+                        style={{
+                          background: '#ef4444',
+                          border: 'none',
+                          color: '#fff',
+                          borderRadius: '4px',
+                          padding: '4px 8px',
+                          fontSize: '11px',
+                          cursor: 'pointer',
+                        }}
                         title="Delete note"
                       >
                         🗑️
@@ -286,7 +339,8 @@ const SavedNotesBoxModal = ({
                   </>
                 ) : (
                   <>
-                    <i className="fa-solid fa-file-pdf"></i> Download Combined PDF ({savedNotes.length})
+                    <i className="fa-solid fa-file-pdf"></i> Download Combined PDF (
+                    {savedNotes.length})
                   </>
                 )}
               </button>

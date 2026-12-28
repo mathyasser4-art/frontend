@@ -4,7 +4,11 @@ const player = (id, facts) => ({ student: { _id: id, userName: `Name ${id}` }, .
 
 test('news that arrived in the meantime beat an older answer of the server', () => {
   const current = [player('a', { score: 4, liveAt: 200 }), player('b', { score: 1, liveAt: 50 })];
-  const fromServer = [player('a', { score: 3 }), player('b', { score: 2 }), player('c', { score: 0 })];
+  const fromServer = [
+    player('a', { score: 3 }),
+    player('b', { score: 2 }),
+    player('c', { score: 0 }),
+  ];
   expect(mergePlayers(current, fromServer, 100).map((item) => item.score)).toEqual([4, 2, 0]);
 });
 

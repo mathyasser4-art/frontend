@@ -1,5 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Calendar, Download, Edit2, FileText, Plus, Swords, Trash2, Trophy, Users } from 'lucide-react';
+import {
+  Calendar,
+  Download,
+  Edit2,
+  FileText,
+  Plus,
+  Swords,
+  Trash2,
+  Trophy,
+  Users,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import {
@@ -76,7 +86,13 @@ function CardForm({ event, onClose, onSaved }) {
             {t('competitionEvents.cancelBtn')}
           </button>
           <button type="submit" disabled={isSaving || !title.trim()}>
-            {t(isSaving ? 'competitionEvents.saving' : event ? 'common.save' : 'competitionEvents.publishBtn')}
+            {t(
+              isSaving
+                ? 'competitionEvents.saving'
+                : event
+                  ? 'common.save'
+                  : 'competitionEvents.publishBtn',
+            )}
           </button>
         </footer>
       </form>

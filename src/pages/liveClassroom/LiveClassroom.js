@@ -3,11 +3,39 @@ import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  Mic, MicOff, Video, VideoOff, Shield, Users, MessageSquare,
-  Monitor, Square, Smile, Edit3, RotateCcw, Copy, Check, Share2,
-  Maximize2, Minimize2, LayoutGrid, Send, X,
-  Eye, EyeOff, Trash2, ExternalLink, ArrowLeft, ChevronDown, ChevronUp, Minus,
-  MousePointer, Eraser, Undo2, Pause, Play
+  Mic,
+  MicOff,
+  Video,
+  VideoOff,
+  Shield,
+  Users,
+  MessageSquare,
+  Monitor,
+  Square,
+  Smile,
+  Edit3,
+  RotateCcw,
+  Copy,
+  Check,
+  Share2,
+  Maximize2,
+  Minimize2,
+  LayoutGrid,
+  Send,
+  X,
+  Eye,
+  EyeOff,
+  Trash2,
+  ExternalLink,
+  ArrowLeft,
+  ChevronDown,
+  ChevronUp,
+  Minus,
+  MousePointer,
+  Eraser,
+  Undo2,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { joinGameRoom } from '../../realtime/gameRoom';
 import { safeLocalStorage } from '../../utils/safeStorage';
@@ -45,7 +73,10 @@ export default function LiveClassroom() {
   // User identity
   const role = safeLocalStorage.getItem('auth_role') || 'Student';
   const isTeacher = role === 'Teacher' || role === 'School' || role === 'Admin';
-  const userName = safeLocalStorage.getItem('pp_name') || safeLocalStorage.getItem('auth_userName') || (isTeacher ? 'Teacher' : 'Hero');
+  const userName =
+    safeLocalStorage.getItem('pp_name') ||
+    safeLocalStorage.getItem('auth_userName') ||
+    (isTeacher ? 'Teacher' : 'Hero');
   const rawId = safeLocalStorage.getItem('pp_id') || safeLocalStorage.getItem('auth_id') || '';
   const [myClientId] = useState(() => {
     const base = rawId ? rawId.slice(-6) : Math.random().toString(36).substring(2, 8);
@@ -117,13 +148,17 @@ export default function LiveClassroom() {
     { upper: 0, lower: 0 },
     { upper: 0, lower: 0 },
     { upper: 0, lower: 0 },
-    { upper: 0, lower: 0 }
+    { upper: 0, lower: 0 },
   ]);
   const [mathDigits, setMathDigits] = useState(1);
   const [mathRows, setMathRows] = useState(3);
   const [currentQuestion, setCurrentQuestion] = useState({
-    terms: [{ op: '+', val: 5 }, { op: '+', val: 3 }, { op: '-', val: 2 }],
-    answer: 6
+    terms: [
+      { op: '+', val: 5 },
+      { op: '+', val: 3 },
+      { op: '-', val: 2 },
+    ],
+    answer: 6,
   });
   const [showAnswer, setShowAnswer] = useState(false);
 
@@ -185,14 +220,28 @@ export default function LiveClassroom() {
 
   useEffect(() => {
     syncLocalVideoElements();
-  }, [isVideoOff, isScreenSharing, activeStageTool, viewMode, floatingCamMode, docPipWindow, syncLocalVideoElements]);
+  }, [
+    isVideoOff,
+    isScreenSharing,
+    activeStageTool,
+    viewMode,
+    floatingCamMode,
+    docPipWindow,
+    syncLocalVideoElements,
+  ]);
 
   useEffect(() => {
     if (showScreenPreview && screenStreamRef.current) {
-      if (localScreenPreviewRef.current && localScreenPreviewRef.current.srcObject !== screenStreamRef.current) {
+      if (
+        localScreenPreviewRef.current &&
+        localScreenPreviewRef.current.srcObject !== screenStreamRef.current
+      ) {
         localScreenPreviewRef.current.srcObject = screenStreamRef.current;
       }
-      if (docPipPreviewRef.current && docPipPreviewRef.current.srcObject !== screenStreamRef.current) {
+      if (
+        docPipPreviewRef.current &&
+        docPipPreviewRef.current.srcObject !== screenStreamRef.current
+      ) {
         docPipPreviewRef.current.srcObject = screenStreamRef.current;
       }
     }
@@ -235,11 +284,12 @@ export default function LiveClassroom() {
         // When sharing Entire Monitor AND focused on the HeroTalk browser window itself after the initial capture,
         // we freeze the canvas feed so HeroTalk never renders a recursive hall-of-mirrors loop of itself.
         const isFocusedOnSelf = document.hasFocus() && !document.hidden;
-        const allowMonitorFrame = !isFocusedOnSelf || !hasInitialMonitorFrameRef.current || (now - startTimestamp < 320);
+        const allowMonitorFrame =
+          !isFocusedOnSelf || !hasInitialMonitorFrameRef.current || now - startTimestamp < 320;
 
         if (!isMonitorShareRef.current || allowMonitorFrame) {
           ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-          if (isMonitorShareRef.current && (now - startTimestamp >= 250)) {
+          if (isMonitorShareRef.current && now - startTimestamp >= 250) {
             hasInitialMonitorFrameRef.current = true;
           }
         }
@@ -254,9 +304,12 @@ export default function LiveClassroom() {
   }, [isScreenSharing, isSharePaused]);
 
   // Tells everybody else in the room
-  const broadcastRoomEvent = useCallback((eventName, payload) => {
-    roomRef.current?.send(eventName, { ...payload, senderId: myClientId, timestamp: Date.now() });
-  }, [myClientId]);
+  const broadcastRoomEvent = useCallback(
+    (eventName, payload) => {
+      roomRef.current?.send(eventName, { ...payload, senderId: myClientId, timestamp: Date.now() });
+    },
+    [myClientId],
+  );
 
   // What the others should know about me, always the newest state
   const myStateRef = useRef({});
@@ -265,7 +318,7 @@ export default function LiveClassroom() {
     role: isTeacher ? 'Host' : 'Student',
     isMuted,
     isVideoOff,
-    handRaised
+    handRaised,
   };
   const annotateHistoryRef = useRef(annotateHistory);
   annotateHistoryRef.current = annotateHistory;
@@ -303,7 +356,7 @@ export default function LiveClassroom() {
           start.x * canvas.width,
           start.y * canvas.height,
           (end.x - start.x) * canvas.width,
-          (end.y - start.y) * canvas.height
+          (end.y - start.y) * canvas.height,
         );
       } else {
         ctx.beginPath();
@@ -325,32 +378,45 @@ export default function LiveClassroom() {
   }, [annotateHistory, redrawAnnotationLayer, isScreenSharing, remoteScreenStream]);
 
   // Call a remote peer with our camera (and screen if currently sharing)
-  const callRemotePeer = useCallback((targetPeerId) => {
-    const peer = peerRef.current;
-    if (!peer || !targetPeerId || targetPeerId === myPeerIdRef.current) return;
+  const callRemotePeer = useCallback(
+    (targetPeerId) => {
+      const peer = peerRef.current;
+      if (!peer || !targetPeerId || targetPeerId === myPeerIdRef.current) return;
 
-    if (localStreamRef.current) {
-      try {
-        const call = peer.call(targetPeerId, localStreamRef.current, {
-          metadata: { clientId: myClientId, name: userName, role: isTeacher ? 'Host' : 'Student', streamType: 'camera' }
-        });
-        if (call) {
-          call.on('stream', (remoteStream) => {
-            setRemoteCameraStreams((prev) => ({ ...prev, [targetPeerId]: remoteStream }));
+      if (localStreamRef.current) {
+        try {
+          const call = peer.call(targetPeerId, localStreamRef.current, {
+            metadata: {
+              clientId: myClientId,
+              name: userName,
+              role: isTeacher ? 'Host' : 'Student',
+              streamType: 'camera',
+            },
           });
-          activeCallsRef.current[targetPeerId] = call;
-        }
-      } catch (e) {}
-    }
+          if (call) {
+            call.on('stream', (remoteStream) => {
+              setRemoteCameraStreams((prev) => ({ ...prev, [targetPeerId]: remoteStream }));
+            });
+            activeCallsRef.current[targetPeerId] = call;
+          }
+        } catch (e) {}
+      }
 
-    if (screenStreamRef.current) {
-      try {
-        peer.call(targetPeerId, screenStreamRef.current, {
-          metadata: { clientId: myClientId, name: userName, role: isTeacher ? 'Host' : 'Student', streamType: 'screen' }
-        });
-      } catch (e) {}
-    }
-  }, [myClientId, userName, isTeacher]);
+      if (screenStreamRef.current) {
+        try {
+          peer.call(targetPeerId, screenStreamRef.current, {
+            metadata: {
+              clientId: myClientId,
+              name: userName,
+              role: isTeacher ? 'Host' : 'Student',
+              streamType: 'screen',
+            },
+          });
+        } catch (e) {}
+      }
+    },
+    [myClientId, userName, isTeacher],
+  );
 
   // Camera and microphone, video connections (PeerJS), and the room itself
   useEffect(() => {
@@ -361,7 +427,7 @@ export default function LiveClassroom() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({
           video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: 'user' },
-          audio: { echoCancellation: true, noiseSuppression: true }
+          audio: { echoCancellation: true, noiseSuppression: true },
         });
         if (!isMounted) {
           stream.getTracks().forEach((t) => t.stop());
@@ -371,7 +437,10 @@ export default function LiveClassroom() {
         syncLocalVideoElements();
       } catch (camErr) {
         try {
-          const audioStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+          const audioStream = await navigator.mediaDevices.getUserMedia({
+            audio: true,
+            video: false,
+          });
           if (isMounted) {
             localStreamRef.current = audioStream;
             setIsVideoOff(true);
@@ -394,9 +463,9 @@ export default function LiveClassroom() {
               iceServers: [
                 { urls: 'stun:stun.l.google.com:19302' },
                 { urls: 'stun:stun1.l.google.com:19302' },
-                { urls: 'stun:global.stun.twilio.com:3478' }
-              ]
-            }
+                { urls: 'stun:global.stun.twilio.com:3478' },
+              ],
+            },
           });
           peerRef.current = peer;
 
@@ -442,8 +511,8 @@ export default function LiveClassroom() {
               isMuted: !!data.isMuted,
               isVideoOff: !!data.isVideoOff,
               handRaised: !!data.handRaised,
-              isScreenSharing: !!data.isScreenSharing
-            }
+              isScreenSharing: !!data.isScreenSharing,
+            },
           }));
 
           if (eventName === 'participant-announce') {
@@ -453,11 +522,13 @@ export default function LiveClassroom() {
             broadcastRoomEvent('participant-update', {
               ...myStateRef.current,
               peerId: myPeerIdRef.current,
-              isScreenSharing: !!screenStreamRef.current
+              isScreenSharing: !!screenStreamRef.current,
             });
             // Who comes later also sees what was drawn on the shared screen before
             if (screenStreamRef.current) {
-              annotateHistoryRef.current.forEach((stroke) => broadcastRoomEvent('annotate-add', { stroke }));
+              annotateHistoryRef.current.forEach((stroke) =>
+                broadcastRoomEvent('annotate-add', { stroke }),
+              );
             }
           }
         } else if (eventName === 'participant-left') {
@@ -478,7 +549,9 @@ export default function LiveClassroom() {
           setRemoteScreenSharer(null);
           setAnnotateHistory([]);
         } else if (eventName === 'annotate-add' && data.stroke) {
-          setAnnotateHistory((prev) => prev.some((item) => item.id === data.stroke.id) ? prev : [...prev, data.stroke]);
+          setAnnotateHistory((prev) =>
+            prev.some((item) => item.id === data.stroke.id) ? prev : [...prev, data.stroke],
+          );
         } else if (eventName === 'annotate-remove') {
           setAnnotateHistory((prev) => prev.filter((item) => item.id !== data.id));
         } else if (eventName === 'annotate-clear') {
@@ -500,7 +573,9 @@ export default function LiveClassroom() {
           if (typeof data.showAnswer === 'boolean') setShowAnswer(data.showAnswer);
         } else if (eventName === 'mute-all' && !isTeacher) {
           if (localStreamRef.current) {
-            localStreamRef.current.getAudioTracks().forEach((t) => { t.enabled = false; });
+            localStreamRef.current.getAudioTracks().forEach((t) => {
+              t.enabled = false;
+            });
           }
           setIsMuted(true);
         } else if (eventName === 'end-meeting-all') {
@@ -509,7 +584,9 @@ export default function LiveClassroom() {
       };
 
       if (!isMounted) return;
-      const room = joinGameRoom(`herotalk-${roomName.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120)}`);
+      const room = joinGameRoom(
+        `herotalk-${roomName.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120)}`,
+      );
       roomRef.current = room;
       [
         'participant-announce',
@@ -523,17 +600,21 @@ export default function LiveClassroom() {
         'reaction',
         'soroban-sync',
         'mute-all',
-        'end-meeting-all'
+        'end-meeting-all',
       ].forEach((eventName) => room.on(eventName, (data) => handleIncomingEvent(eventName, data)));
       // Also after a lost connection, so the others know that I am back
       room.onOpen(() => {
-        broadcastRoomEvent('participant-announce', { ...myStateRef.current, peerId: myPeerIdRef.current });
+        broadcastRoomEvent('participant-announce', {
+          ...myStateRef.current,
+          peerId: myPeerIdRef.current,
+        });
       });
     };
 
     initMediaAndRoom();
 
-    const sayGoodbye = () => broadcastRoomEvent('participant-left', { peerId: myPeerIdRef.current });
+    const sayGoodbye = () =>
+      broadcastRoomEvent('participant-left', { peerId: myPeerIdRef.current });
     window.addEventListener('pagehide', sayGoodbye);
 
     return () => {
@@ -547,7 +628,9 @@ export default function LiveClassroom() {
         screenStreamRef.current.getTracks().forEach((t) => t.stop());
       }
       if (peerRef.current) {
-        try { peerRef.current.destroy(); } catch (e) {}
+        try {
+          peerRef.current.destroy();
+        } catch (e) {}
       }
       roomRef.current?.leave();
       roomRef.current = null;
@@ -569,7 +652,7 @@ export default function LiveClassroom() {
         }
         const pipWin = await window.documentPictureInPicture.requestWindow({
           width: 820,
-          height: 170
+          height: 170,
         });
 
         // Copy all stylesheets so the floating bar looks 100% identical to Zoom
@@ -632,7 +715,7 @@ export default function LiveClassroom() {
       isMuted: nextMuted,
       isVideoOff,
       handRaised,
-      isScreenSharing
+      isScreenSharing,
     });
   };
 
@@ -641,7 +724,10 @@ export default function LiveClassroom() {
     if (soundEffects?.playClick) soundEffects.playClick();
     const nextVideoOff = !isVideoOff;
 
-    if (!nextVideoOff && (!localStreamRef.current || localStreamRef.current.getVideoTracks().length === 0)) {
+    if (
+      !nextVideoOff &&
+      (!localStreamRef.current || localStreamRef.current.getVideoTracks().length === 0)
+    ) {
       try {
         const newVideoStream = await navigator.mediaDevices.getUserMedia({ video: true });
         const videoTrack = newVideoStream.getVideoTracks()[0];
@@ -668,7 +754,7 @@ export default function LiveClassroom() {
       isMuted,
       isVideoOff: nextVideoOff,
       handRaised,
-      isScreenSharing
+      isScreenSharing,
     });
   };
 
@@ -714,7 +800,7 @@ export default function LiveClassroom() {
       isMuted,
       isVideoOff,
       handRaised,
-      isScreenSharing: false
+      isScreenSharing: false,
     });
   }, [broadcastRoomEvent, handRaised, isMuted, isTeacher, isVideoOff, userName]);
 
@@ -733,12 +819,12 @@ export default function LiveClassroom() {
       const displayOptions = {
         video: {
           cursor: 'always',
-          frameRate: { ideal: 30, max: 60 }
+          frameRate: { ideal: 30, max: 60 },
         },
         audio: true,
         selfBrowserSurface: 'exclude',
         surfaceSwitching: 'include',
-        systemAudio: 'include'
+        systemAudio: 'include',
       };
       if (captureController) {
         displayOptions.controller = captureController;
@@ -776,8 +862,8 @@ export default function LiveClassroom() {
                   clientId: myClientId,
                   name: userName,
                   role: isTeacher ? 'Host' : 'Student',
-                  streamType: 'screen'
-                }
+                  streamType: 'screen',
+                },
               });
             } catch (e) {}
           }
@@ -794,7 +880,7 @@ export default function LiveClassroom() {
         isMuted,
         isVideoOff,
         handRaised,
-        isScreenSharing: true
+        isScreenSharing: true,
       });
     } catch (err) {
       // User cancelled screen picker
@@ -827,7 +913,7 @@ export default function LiveClassroom() {
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     return {
       x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
-      y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+      y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height)),
     };
   };
 
@@ -840,7 +926,7 @@ export default function LiveClassroom() {
     currentStrokeRef.current = {
       tool: annotateTool,
       color: annotateColor,
-      points: [pt]
+      points: [pt],
     };
     redrawAnnotationLayer(canvas, annotateHistory, currentStrokeRef.current);
   };
@@ -862,7 +948,7 @@ export default function LiveClassroom() {
     const stroke = {
       ...currentStrokeRef.current,
       id: `${myClientId}_${Date.now()}`,
-      points: currentStrokeRef.current.points.map(({ x, y }) => ({ x: round(x), y: round(y) }))
+      points: currentStrokeRef.current.points.map(({ x, y }) => ({ x: round(x), y: round(y) })),
     };
     currentStrokeRef.current = null;
     setAnnotateHistory((prev) => [...prev, stroke]);
@@ -896,15 +982,27 @@ export default function LiveClassroom() {
       startX: clientX,
       startY: clientY,
       origX: rect.left,
-      origY: rect.top
+      origY: rect.top,
     };
 
     const handleMove = (moveEv) => {
       if (!dragStateRef.current.dragging) return;
       const mx = moveEv.touches ? moveEv.touches[0].clientX : moveEv.clientX;
       const my = moveEv.touches ? moveEv.touches[0].clientY : moveEv.clientY;
-      const nextX = Math.max(8, Math.min(window.innerWidth - 180, dragStateRef.current.origX + (mx - dragStateRef.current.startX)));
-      const nextY = Math.max(8, Math.min(window.innerHeight - 60, dragStateRef.current.origY + (my - dragStateRef.current.startY)));
+      const nextX = Math.max(
+        8,
+        Math.min(
+          window.innerWidth - 180,
+          dragStateRef.current.origX + (mx - dragStateRef.current.startX),
+        ),
+      );
+      const nextY = Math.max(
+        8,
+        Math.min(
+          window.innerHeight - 60,
+          dragStateRef.current.origY + (my - dragStateRef.current.startY),
+        ),
+      );
       setCamBoxPos({ x: nextX, y: nextY });
     };
 
@@ -945,7 +1043,7 @@ export default function LiveClassroom() {
       isMuted,
       isVideoOff,
       handRaised: nextHand,
-      isScreenSharing
+      isScreenSharing,
     });
     setShowReactionsPopover(false);
   };
@@ -959,7 +1057,7 @@ export default function LiveClassroom() {
       name: userName,
       role: isTeacher ? 'Host' : 'Student',
       text: chatInput.trim(),
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
     setChatMessages((prev) => [...prev, msgObj]);
     broadcastRoomEvent('chat-message', msgObj);
@@ -988,9 +1086,15 @@ export default function LiveClassroom() {
   // Fullscreen toggle
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().then(() => setIsFullscreen(true)).catch(() => {});
+      document.documentElement
+        .requestFullscreen()
+        .then(() => setIsFullscreen(true))
+        .catch(() => {});
     } else {
-      document.exitFullscreen().then(() => setIsFullscreen(false)).catch(() => {});
+      document
+        .exitFullscreen()
+        .then(() => setIsFullscreen(false))
+        .catch(() => {});
     }
   };
 
@@ -1014,7 +1118,7 @@ export default function LiveClassroom() {
     let total = 0;
     const multipliers = [10000, 1000, 100, 10, 1];
     abacusRods.forEach((rod, idx) => {
-      total += ((rod.upper * 5) + rod.lower) * multipliers[idx];
+      total += (rod.upper * 5 + rod.lower) * multipliers[idx];
     });
     return total;
   };
@@ -1048,7 +1152,7 @@ export default function LiveClassroom() {
       { upper: 0, lower: 0 },
       { upper: 0, lower: 0 },
       { upper: 0, lower: 0 },
-      { upper: 0, lower: 0 }
+      { upper: 0, lower: 0 },
     ];
     setAbacusRods(empty);
     broadcastRoomEvent('soroban-sync', { rods: empty });
@@ -1130,22 +1234,42 @@ export default function LiveClassroom() {
   const renderZoomShareDock = (inPipWindow = false) => (
     <div
       className="zoom-floating-share-bar-wrapper"
-      style={inPipWindow ? { position: 'relative', top: 0, left: 0, transform: 'none', width: '100%' } : undefined}
+      style={
+        inPipWindow
+          ? { position: 'relative', top: 0, left: 0, transform: 'none', width: '100%' }
+          : undefined
+      }
     >
       {/* Top Row: Full Zoom Floating Control Bar */}
       <div className="zoom-share-main-dock">
-        <button className={`zoom-dock-btn ${isMuted ? 'danger-text' : ''}`} onClick={handleToggleMute}>
+        <button
+          className={`zoom-dock-btn ${isMuted ? 'danger-text' : ''}`}
+          onClick={handleToggleMute}
+        >
           <div className="zoom-dock-icon">
             {isMuted ? <MicOff size={18} color="#ff5c5c" /> : <Mic size={18} color="#23d959" />}
           </div>
-          <span>{isMuted ? (isArabic ? 'إلغاء الكتم' : 'Unmute') : (isArabic ? 'كتم الصوت' : 'Mute')}</span>
+          <span>
+            {isMuted ? (isArabic ? 'إلغاء الكتم' : 'Unmute') : isArabic ? 'كتم الصوت' : 'Mute'}
+          </span>
         </button>
 
-        <button className={`zoom-dock-btn ${isVideoOff ? 'danger-text' : ''}`} onClick={handleToggleVideo}>
+        <button
+          className={`zoom-dock-btn ${isVideoOff ? 'danger-text' : ''}`}
+          onClick={handleToggleVideo}
+        >
           <div className="zoom-dock-icon">
             {isVideoOff ? <VideoOff size={18} color="#ff5c5c" /> : <Video size={18} />}
           </div>
-          <span>{isVideoOff ? (isArabic ? 'تشغيل الفيديو' : 'Start Video') : (isArabic ? 'إيقاف الفيديو' : 'Stop Video')}</span>
+          <span>
+            {isVideoOff
+              ? isArabic
+                ? 'تشغيل الفيديو'
+                : 'Start Video'
+              : isArabic
+                ? 'إيقاف الفيديو'
+                : 'Stop Video'}
+          </span>
         </button>
 
         <button
@@ -1186,8 +1310,12 @@ export default function LiveClassroom() {
           </div>
           <span>
             {isSharePaused
-              ? (isArabic ? 'استئناف' : 'Resume Share')
-              : (isArabic ? 'إيقاف مؤقت' : 'Pause Share')}
+              ? isArabic
+                ? 'استئناف'
+                : 'Resume Share'
+              : isArabic
+                ? 'إيقاف مؤقت'
+                : 'Pause Share'}
           </span>
         </button>
 
@@ -1226,7 +1354,11 @@ export default function LiveClassroom() {
           <button
             className="zoom-dock-btn"
             onClick={openAlwaysOnTopFloatingBar}
-            title={isArabic ? 'تثبيت الشريط عائماً فوق سطح المكتب دائماً' : 'Keep bar floating on top of Desktop'}
+            title={
+              isArabic
+                ? 'تثبيت الشريط عائماً فوق سطح المكتب دائماً'
+                : 'Keep bar floating on top of Desktop'
+            }
           >
             <div className="zoom-dock-icon">
               <ExternalLink size={17} color="#38bdf8" />
@@ -1242,8 +1374,12 @@ export default function LiveClassroom() {
           <Shield size={14} />
           <span>
             {isSharePaused
-              ? (isArabic ? 'مشاركة الشاشة متوقفة مؤقتاً' : 'Screen sharing is paused')
-              : (isArabic ? 'أنت تشارك شاشتك الآن' : 'You are screen sharing')}
+              ? isArabic
+                ? 'مشاركة الشاشة متوقفة مؤقتاً'
+                : 'Screen sharing is paused'
+              : isArabic
+                ? 'أنت تشارك شاشتك الآن'
+                : 'You are screen sharing'}
           </span>
           <button
             type="button"
@@ -1350,7 +1486,11 @@ export default function LiveClassroom() {
           <div className="zoom-screen-preview-header">
             <div className="zoom-preview-title">
               <Monitor size={14} color="#23d959" />
-              <span>{isArabic ? 'معاينة شاشة المشاركين (ما يشاهده الطلاب الآن)' : 'Participants Screen Preview (Live)'}</span>
+              <span>
+                {isArabic
+                  ? 'معاينة شاشة المشاركين (ما يشاهده الطلاب الآن)'
+                  : 'Participants Screen Preview (Live)'}
+              </span>
             </div>
             <button
               type="button"
@@ -1371,7 +1511,11 @@ export default function LiveClassroom() {
           </div>
           <div className="zoom-screen-preview-footer">
             <span className="zoom-live-dot" style={{ width: 6, height: 6 }}></span>
-            <span>{isArabic ? 'بث مباشر لشاشتك كما يشاهدها الحاضرون' : 'Live preview of your screen as seen by attendees'}</span>
+            <span>
+              {isArabic
+                ? 'بث مباشر لشاشتك كما يشاهدها الحاضرون'
+                : 'Live preview of your screen as seen by attendees'}
+            </span>
           </div>
         </div>
       )}
@@ -1386,23 +1530,47 @@ export default function LiveClassroom() {
         autoPlay
         playsInline
         muted
-        style={{ position: 'fixed', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none', bottom: 0, right: 0 }}
+        style={{
+          position: 'fixed',
+          width: '1px',
+          height: '1px',
+          opacity: 0,
+          pointerEvents: 'none',
+          bottom: 0,
+          right: 0,
+        }}
       />
       <video
         ref={screenCaptureVideoRef}
         autoPlay
         playsInline
         muted
-        style={{ position: 'fixed', width: '1px', height: '1px', opacity: 0, pointerEvents: 'none', bottom: 0, left: 0 }}
+        style={{
+          position: 'fixed',
+          width: '1px',
+          height: '1px',
+          opacity: 0,
+          pointerEvents: 'none',
+          bottom: 0,
+          left: 0,
+        }}
       />
 
       {/* Always-On-Top OS Window Portal (when Document PiP is open, stays visible over Desktop even when Chrome is minimized!) */}
       {docPipWindow &&
         createPortal(
-          <div dir={isArabic ? 'rtl' : 'ltr'} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '6px' }}>
+          <div
+            dir={isArabic ? 'rtl' : 'ltr'}
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              padding: '6px',
+            }}
+          >
             {renderZoomShareDock(true)}
           </div>,
-          docPipWindow.document.body
+          docPipWindow.document.body,
         )}
 
       {/* ====================================================================
@@ -1446,7 +1614,15 @@ export default function LiveClassroom() {
 
             <button className="zoom-top-btn" onClick={handleCopyInvite}>
               {copied ? <Check size={13} color="#23d959" /> : <Copy size={13} />}
-              <span>{copied ? (isArabic ? 'تم نسخ الرابط!' : 'Copied!') : (isArabic ? 'نسخ رابط الدعوة' : 'Copy Invite Link')}</span>
+              <span>
+                {copied
+                  ? isArabic
+                    ? 'تم نسخ الرابط!'
+                    : 'Copied!'
+                  : isArabic
+                    ? 'نسخ رابط الدعوة'
+                    : 'Copy Invite Link'}
+              </span>
             </button>
 
             <button className="zoom-top-btn whatsapp-invite" onClick={handleWhatsAppInvite}>
@@ -1463,8 +1639,12 @@ export default function LiveClassroom() {
               <LayoutGrid size={14} />
               <span>
                 {viewMode === 'speaker'
-                  ? (isArabic ? 'طريقة العرض: المتحدث' : 'View: Speaker')
-                  : (isArabic ? 'طريقة العرض: المعرض' : 'View: Gallery')}
+                  ? isArabic
+                    ? 'طريقة العرض: المتحدث'
+                    : 'View: Speaker'
+                  : isArabic
+                    ? 'طريقة العرض: المعرض'
+                    : 'View: Gallery'}
               </span>
             </button>
 
@@ -1487,7 +1667,9 @@ export default function LiveClassroom() {
               </div>
               <div className="zoom-info-row">
                 <span>{isArabic ? 'التشفير:' : 'Encryption:'}</span>
-                <strong style={{ color: '#23d959' }}>{isArabic ? 'مفعل (WebRTC P2P)' : 'Enabled (WebRTC P2P)'}</strong>
+                <strong style={{ color: '#23d959' }}>
+                  {isArabic ? 'مفعل (WebRTC P2P)' : 'Enabled (WebRTC P2P)'}
+                </strong>
               </div>
               <button
                 className="zoom-sidebar-btn"
@@ -1495,7 +1677,15 @@ export default function LiveClassroom() {
                 onClick={handleCopyInvite}
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
-                <span>{copied ? (isArabic ? 'تم النسخ!' : 'Link Copied!') : (isArabic ? 'نسخ رابط الانضمام' : 'Copy Join Link')}</span>
+                <span>
+                  {copied
+                    ? isArabic
+                      ? 'تم النسخ!'
+                      : 'Link Copied!'
+                    : isArabic
+                      ? 'نسخ رابط الانضمام'
+                      : 'Copy Join Link'}
+                </span>
               </button>
             </div>
           )}
@@ -1524,7 +1714,9 @@ export default function LiveClassroom() {
                     onClick={() => setActiveStageTool('soroban')}
                   >
                     <span>🧮</span>
-                    <span>{isArabic ? 'العداد الصيني ومولد المسائل' : 'Virtual Soroban & Flash Math'}</span>
+                    <span>
+                      {isArabic ? 'العداد الصيني ومولد المسائل' : 'Virtual Soroban & Flash Math'}
+                    </span>
                   </button>
                 </div>
 
@@ -1543,14 +1735,16 @@ export default function LiveClassroom() {
                   <div className="zoom-whiteboard-container">
                     <div className="zoom-wb-toolbar">
                       <div className="zoom-wb-colors">
-                        {['#0e71eb', '#111827', '#e02828', '#16a34a', '#d97706', '#9333ea'].map((c) => (
-                          <div
-                            key={c}
-                            className={`zoom-color-dot ${penColor === c ? 'active' : ''}`}
-                            style={{ backgroundColor: c }}
-                            onClick={() => setPenColor(c)}
-                          />
-                        ))}
+                        {['#0e71eb', '#111827', '#e02828', '#16a34a', '#d97706', '#9333ea'].map(
+                          (c) => (
+                            <div
+                              key={c}
+                              className={`zoom-color-dot ${penColor === c ? 'active' : ''}`}
+                              style={{ backgroundColor: c }}
+                              onClick={() => setPenColor(c)}
+                            />
+                          ),
+                        )}
                       </div>
                       <button className="zoom-top-btn" onClick={handleClearCanvas}>
                         <Trash2 size={14} />
@@ -1577,9 +1771,17 @@ export default function LiveClassroom() {
                   <div className="zoom-soroban-math-grid">
                     {/* Soroban Card */}
                     <div className="zoom-soroban-card">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '12px' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          width: '100%',
+                          marginBottom: '12px',
+                        }}
+                      >
                         <strong style={{ fontSize: '16px' }}>
-                          🧮 {isArabic ? 'العداد التفاعلي (السوروبان)' : 'Interactive Soroban Abacus'}
+                          🧮{' '}
+                          {isArabic ? 'العداد التفاعلي (السوروبان)' : 'Interactive Soroban Abacus'}
                         </strong>
                         <button className="zoom-top-btn" onClick={resetAbacus}>
                           <RotateCcw size={13} />
@@ -1618,7 +1820,14 @@ export default function LiveClassroom() {
 
                     {/* Mental Math Generator Card */}
                     <div className="zoom-math-card">
-                      <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', marginBottom: '12px' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          width: '100%',
+                          marginBottom: '12px',
+                        }}
+                      >
                         <strong style={{ fontSize: '16px' }}>
                           ⚡ {isArabic ? 'مولد المسائل السريعة' : 'Flash Mental Math'}
                         </strong>
@@ -1631,7 +1840,14 @@ export default function LiveClassroom() {
                         </button>
                       </div>
 
-                      <div style={{ display: 'flex', gap: '12px', marginBottom: '10px', flexWrap: 'wrap' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          gap: '12px',
+                          marginBottom: '10px',
+                          flexWrap: 'wrap',
+                        }}
+                      >
                         {[1, 2, 3].map((d) => (
                           <button
                             key={d}
@@ -1665,13 +1881,38 @@ export default function LiveClassroom() {
                           <div className="math-line-separator"></div>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '8px' }}>
-                          <button className="zoom-top-btn" onClick={() => setShowAnswer(!showAnswer)}>
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '14px',
+                            marginTop: '8px',
+                          }}
+                        >
+                          <button
+                            className="zoom-top-btn"
+                            onClick={() => setShowAnswer(!showAnswer)}
+                          >
                             {showAnswer ? <EyeOff size={14} /> : <Eye size={14} />}
-                            <span>{showAnswer ? (isArabic ? 'إخفاء الناتج' : 'Hide Answer') : (isArabic ? 'إظهار الناتج' : 'Show Answer')}</span>
+                            <span>
+                              {showAnswer
+                                ? isArabic
+                                  ? 'إخفاء الناتج'
+                                  : 'Hide Answer'
+                                : isArabic
+                                  ? 'إظهار الناتج'
+                                  : 'Show Answer'}
+                            </span>
                           </button>
                           {showAnswer && (
-                            <span style={{ fontSize: '28px', fontWeight: 900, color: '#23d959', fontFamily: 'monospace' }}>
+                            <span
+                              style={{
+                                fontSize: '28px',
+                                fontWeight: 900,
+                                color: '#23d959',
+                                fontFamily: 'monospace',
+                              }}
+                            >
                               = {currentQuestion.answer}
                             </span>
                           )}
@@ -1746,10 +1987,10 @@ export default function LiveClassroom() {
                 totalParticipantCount === 1
                   ? 'count-1'
                   : totalParticipantCount === 2
-                  ? 'count-2'
-                  : totalParticipantCount <= 4
-                  ? 'count-4'
-                  : 'count-many'
+                    ? 'count-2'
+                    : totalParticipantCount <= 4
+                      ? 'count-4'
+                      : 'count-many'
               }`}
             >
               {/* Local Participant Tile */}
@@ -1775,8 +2016,14 @@ export default function LiveClassroom() {
                   </div>
                 )}
                 <div className="zoom-tile-nametag">
-                  {isMuted ? <MicOff size={13} color="#ff5c5c" /> : <Mic size={13} color="#23d959" />}
-                  <span>{userName} ({isArabic ? 'أنت' : 'Me'})</span>
+                  {isMuted ? (
+                    <MicOff size={13} color="#ff5c5c" />
+                  ) : (
+                    <Mic size={13} color="#23d959" />
+                  )}
+                  <span>
+                    {userName} ({isArabic ? 'أنت' : 'Me'})
+                  </span>
                 </div>
               </div>
 
@@ -1841,9 +2088,14 @@ export default function LiveClassroom() {
                 )}
 
                 <div className="zoom-tile-nametag">
-                  {isMuted ? <MicOff size={14} color="#ff5c5c" /> : <Mic size={14} color="#23d959" />}
+                  {isMuted ? (
+                    <MicOff size={14} color="#ff5c5c" />
+                  ) : (
+                    <Mic size={14} color="#23d959" />
+                  )}
                   <span>
-                    {userName} ({isTeacher ? (isArabic ? 'المضيف، أنت' : 'Host, Me') : (isArabic ? 'أنت' : 'Me')})
+                    {userName} (
+                    {isTeacher ? (isArabic ? 'المضيف، أنت' : 'Host, Me') : isArabic ? 'أنت' : 'Me'})
                   </span>
                 </div>
               </div>
@@ -1858,7 +2110,12 @@ export default function LiveClassroom() {
               className={`zoom-floating-corner-cam mode-${floatingCamMode}`}
               style={
                 camBoxPos.x !== null && camBoxPos.y !== null
-                  ? { left: `${camBoxPos.x}px`, top: `${camBoxPos.y}px`, right: 'auto', bottom: 'auto' }
+                  ? {
+                      left: `${camBoxPos.x}px`,
+                      top: `${camBoxPos.y}px`,
+                      right: 'auto',
+                      bottom: 'auto',
+                    }
                   : undefined
               }
             >
@@ -1870,7 +2127,11 @@ export default function LiveClassroom() {
               >
                 <div className="zoom-float-cam-drag-title">
                   {floatingCamMode === 'minimized' ? (
-                    isMuted ? <MicOff size={13} color="#ff5c5c" /> : <Mic size={13} color="#23d959" />
+                    isMuted ? (
+                      <MicOff size={13} color="#ff5c5c" />
+                    ) : (
+                      <Mic size={13} color="#23d959" />
+                    )
                   ) : (
                     <span className="zoom-live-dot" style={{ width: 6, height: 6 }}></span>
                   )}
@@ -1878,8 +2139,10 @@ export default function LiveClassroom() {
                     {floatingCamMode === 'minimized'
                       ? `${isArabic ? 'المتحدث:' : 'Talking:'} ${userName}`
                       : floatingCamMode === 'grid'
-                      ? (isArabic ? 'الكاميرات' : 'Cameras')
-                      : userName}
+                        ? isArabic
+                          ? 'الكاميرات'
+                          : 'Cameras'
+                        : userName}
                   </span>
                 </div>
                 <div className="zoom-float-cam-controls">
@@ -1932,8 +2195,14 @@ export default function LiveClassroom() {
                       <div className="zoom-avatar-circle mini">{userName.charAt(0)}</div>
                     )}
                     <div className="zoom-tile-nametag mini">
-                      {isMuted ? <MicOff size={10} color="#ff5c5c" /> : <Mic size={10} color="#23d959" />}
-                      <span>{userName} ({isArabic ? 'أنت' : 'Me'})</span>
+                      {isMuted ? (
+                        <MicOff size={10} color="#ff5c5c" />
+                      ) : (
+                        <Mic size={10} color="#23d959" />
+                      )}
+                      <span>
+                        {userName} ({isArabic ? 'أنت' : 'Me'})
+                      </span>
                     </div>
                   </div>
 
@@ -1955,7 +2224,11 @@ export default function LiveClassroom() {
                           <div className="zoom-avatar-circle mini">{(p.name || 'H').charAt(0)}</div>
                         )}
                         <div className="zoom-tile-nametag mini">
-                          {p.isMuted ? <MicOff size={10} color="#ff5c5c" /> : <Mic size={10} color="#23d959" />}
+                          {p.isMuted ? (
+                            <MicOff size={10} color="#ff5c5c" />
+                          ) : (
+                            <Mic size={10} color="#23d959" />
+                          )}
                           <span>{p.name}</span>
                         </div>
                       </div>
@@ -1977,8 +2250,15 @@ export default function LiveClassroom() {
                   ) : (
                     <div className="zoom-avatar-circle small">{userName.charAt(0)}</div>
                   )}
-                  <div className="zoom-tile-nametag" style={{ padding: '2px 7px', fontSize: '11px' }}>
-                    {isMuted ? <MicOff size={11} color="#ff5c5c" /> : <Mic size={11} color="#23d959" />}
+                  <div
+                    className="zoom-tile-nametag"
+                    style={{ padding: '2px 7px', fontSize: '11px' }}
+                  >
+                    {isMuted ? (
+                      <MicOff size={11} color="#ff5c5c" />
+                    ) : (
+                      <Mic size={11} color="#23d959" />
+                    )}
                     <span>{userName}</span>
                   </div>
                 </div>
@@ -1994,7 +2274,9 @@ export default function LiveClassroom() {
           <aside className="zoom-right-sidebar">
             <div className="zoom-sidebar-header">
               <h3>
-                {isArabic ? `المشاركون (${totalParticipantCount})` : `Participants (${totalParticipantCount})`}
+                {isArabic
+                  ? `المشاركون (${totalParticipantCount})`
+                  : `Participants (${totalParticipantCount})`}
               </h3>
               <button className="zoom-sidebar-close" onClick={() => setRightSidebar(null)}>
                 <X size={18} />
@@ -2011,14 +2293,28 @@ export default function LiveClassroom() {
                       {userName} ({isArabic ? 'أنت' : 'Me'})
                     </div>
                     <div className="zoom-participant-role">
-                      {isTeacher ? (isArabic ? 'المضيف (Host)' : 'Host') : (isArabic ? 'طالب' : 'Participant')}
+                      {isTeacher
+                        ? isArabic
+                          ? 'المضيف (Host)'
+                          : 'Host'
+                        : isArabic
+                          ? 'طالب'
+                          : 'Participant'}
                     </div>
                   </div>
                 </div>
                 <div className="zoom-participant-icons">
                   {handRaised && <span>✋</span>}
-                  {isMuted ? <MicOff size={15} color="#ff5c5c" /> : <Mic size={15} color="#23d959" />}
-                  {isVideoOff ? <VideoOff size={15} color="#ff5c5c" /> : <Video size={15} color="#94a3b8" />}
+                  {isMuted ? (
+                    <MicOff size={15} color="#ff5c5c" />
+                  ) : (
+                    <Mic size={15} color="#23d959" />
+                  )}
+                  {isVideoOff ? (
+                    <VideoOff size={15} color="#ff5c5c" />
+                  ) : (
+                    <Video size={15} color="#94a3b8" />
+                  )}
                 </div>
               </div>
 
@@ -2035,8 +2331,16 @@ export default function LiveClassroom() {
                   <div className="zoom-participant-icons">
                     {p.handRaised && <span>✋</span>}
                     {p.isScreenSharing && <Monitor size={15} color="#23d959" />}
-                    {p.isMuted ? <MicOff size={15} color="#ff5c5c" /> : <Mic size={15} color="#23d959" />}
-                    {p.isVideoOff ? <VideoOff size={15} color="#ff5c5c" /> : <Video size={15} color="#94a3b8" />}
+                    {p.isMuted ? (
+                      <MicOff size={15} color="#ff5c5c" />
+                    ) : (
+                      <Mic size={15} color="#23d959" />
+                    )}
+                    {p.isVideoOff ? (
+                      <VideoOff size={15} color="#ff5c5c" />
+                    ) : (
+                      <Video size={15} color="#94a3b8" />
+                    )}
                   </div>
                 </div>
               ))}
@@ -2045,7 +2349,9 @@ export default function LiveClassroom() {
             <div className="zoom-sidebar-footer">
               <button className="zoom-sidebar-btn" onClick={handleCopyInvite}>
                 <Copy size={13} />
-                <span>{copied ? (isArabic ? 'تم النسخ!' : 'Copied!') : (isArabic ? 'دعوة' : 'Invite')}</span>
+                <span>
+                  {copied ? (isArabic ? 'تم النسخ!' : 'Copied!') : isArabic ? 'دعوة' : 'Invite'}
+                </span>
               </button>
               {isTeacher && (
                 <button
@@ -2083,7 +2389,9 @@ export default function LiveClassroom() {
                     className={`zoom-chat-bubble ${m.senderId === myClientId ? 'mine' : ''}`}
                   >
                     <div className="zoom-chat-meta">
-                      <strong>{m.senderId === myClientId ? (isArabic ? 'أنت' : 'Me') : m.name}</strong>
+                      <strong>
+                        {m.senderId === myClientId ? (isArabic ? 'أنت' : 'Me') : m.name}
+                      </strong>
                       <span>{m.time}</span>
                     </div>
                     <div className="zoom-chat-text">{m.text}</div>
@@ -2133,7 +2441,7 @@ export default function LiveClassroom() {
                 {isMuted ? <MicOff size={21} color="#ff5c5c" /> : <Mic size={21} />}
               </div>
               <span className="zoom-ctrl-label">
-                {isMuted ? (isArabic ? 'إلغاء الكتم' : 'Unmute') : (isArabic ? 'كتم الصوت' : 'Mute')}
+                {isMuted ? (isArabic ? 'إلغاء الكتم' : 'Unmute') : isArabic ? 'كتم الصوت' : 'Mute'}
               </span>
             </button>
 
@@ -2145,7 +2453,13 @@ export default function LiveClassroom() {
                 {isVideoOff ? <VideoOff size={21} color="#ff5c5c" /> : <Video size={21} />}
               </div>
               <span className="zoom-ctrl-label">
-                {isVideoOff ? (isArabic ? 'تشغيل الفيديو' : 'Start Video') : (isArabic ? 'إيقاف الفيديو' : 'Stop Video')}
+                {isVideoOff
+                  ? isArabic
+                    ? 'تشغيل الفيديو'
+                    : 'Start Video'
+                  : isArabic
+                    ? 'إيقاف الفيديو'
+                    : 'Stop Video'}
               </span>
             </button>
           </div>
@@ -2166,7 +2480,9 @@ export default function LiveClassroom() {
 
             <button
               className={`zoom-ctrl-btn ${rightSidebar === 'participants' ? 'active-panel' : ''}`}
-              onClick={() => setRightSidebar(rightSidebar === 'participants' ? null : 'participants')}
+              onClick={() =>
+                setRightSidebar(rightSidebar === 'participants' ? null : 'participants')
+              }
             >
               <div className="zoom-ctrl-icon-wrap">
                 <Users size={20} />
@@ -2199,18 +2515,28 @@ export default function LiveClassroom() {
               onClick={handleToggleScreenShare}
             >
               <div className="zoom-ctrl-icon-wrap">
-                {isScreenSharing ? <Square size={20} fill="#ffffff" /> : <Monitor size={21} strokeWidth={2.4} />}
+                {isScreenSharing ? (
+                  <Square size={20} fill="#ffffff" />
+                ) : (
+                  <Monitor size={21} strokeWidth={2.4} />
+                )}
               </div>
               <span className="zoom-ctrl-label">
                 {isScreenSharing
-                  ? (isArabic ? 'إيقاف المشاركة' : 'Stop Share')
-                  : (isArabic ? 'مشاركة الشاشة' : 'Share Screen')}
+                  ? isArabic
+                    ? 'إيقاف المشاركة'
+                    : 'Stop Share'
+                  : isArabic
+                    ? 'مشاركة الشاشة'
+                    : 'Share Screen'}
               </span>
             </button>
 
             <button
               className={`zoom-ctrl-btn ${activeStageTool === 'whiteboard' ? 'active-panel' : ''}`}
-              onClick={() => setActiveStageTool(activeStageTool === 'whiteboard' ? null : 'whiteboard')}
+              onClick={() =>
+                setActiveStageTool(activeStageTool === 'whiteboard' ? null : 'whiteboard')
+              }
             >
               <div className="zoom-ctrl-icon-wrap">
                 <Edit3 size={20} />
@@ -2241,11 +2567,8 @@ export default function LiveClassroom() {
 
           {/* Right: Zoom Red "End" Button */}
           <div className="zoom-toolbar-right">
-            <button
-              className="zoom-end-btn"
-              onClick={() => setShowEndPopover(!showEndPopover)}
-            >
-              {isTeacher ? (isArabic ? 'إنهاء' : 'End') : (isArabic ? 'مغادرة' : 'Leave')}
+            <button className="zoom-end-btn" onClick={() => setShowEndPopover(!showEndPopover)}>
+              {isTeacher ? (isArabic ? 'إنهاء' : 'End') : isArabic ? 'مغادرة' : 'Leave'}
             </button>
           </div>
 
@@ -2254,7 +2577,11 @@ export default function LiveClassroom() {
             <div className="zoom-reactions-popover">
               <div className="zoom-emoji-row">
                 {['👏', '👍', '❤️', '😂', '😮', '🎉'].map((em) => (
-                  <button key={em} className="zoom-emoji-btn" onClick={() => handleSendReaction(em)}>
+                  <button
+                    key={em}
+                    className="zoom-emoji-btn"
+                    onClick={() => handleSendReaction(em)}
+                  >
                     {em}
                   </button>
                 ))}
@@ -2266,8 +2593,12 @@ export default function LiveClassroom() {
                 <span>✋</span>
                 <span>
                   {handRaised
-                    ? (isArabic ? 'خفض اليد (Lower Hand)' : 'Lower Hand')
-                    : (isArabic ? 'رفع اليد (Raise Hand)' : 'Raise Hand')}
+                    ? isArabic
+                      ? 'خفض اليد (Lower Hand)'
+                      : 'Lower Hand'
+                    : isArabic
+                      ? 'رفع اليد (Raise Hand)'
+                      : 'Raise Hand'}
                 </span>
               </button>
             </div>
@@ -2305,12 +2636,7 @@ function RemoteVideoTile({ participant, stream, isArabic, isFilmstrip = false })
   return (
     <div className={isFilmstrip ? 'zoom-filmstrip-tile' : 'zoom-gallery-tile'}>
       {stream && !participant.isVideoOff ? (
-        <video
-          ref={videoRef}
-          autoPlay
-          playsInline
-          className="zoom-video-element"
-        />
+        <video ref={videoRef} autoPlay playsInline className="zoom-video-element" />
       ) : (
         <div className="zoom-avatar-placeholder">
           <div className={`zoom-avatar-circle ${isFilmstrip ? 'small' : ''}`}>
@@ -2321,12 +2647,18 @@ function RemoteVideoTile({ participant, stream, isArabic, isFilmstrip = false })
       )}
 
       {participant.handRaised && (
-        <div className="zoom-hand-badge" style={isFilmstrip ? { padding: '2px 6px', fontSize: '11px' } : {}}>
+        <div
+          className="zoom-hand-badge"
+          style={isFilmstrip ? { padding: '2px 6px', fontSize: '11px' } : {}}
+        >
           <span>✋</span>
         </div>
       )}
 
-      <div className="zoom-tile-nametag" style={isFilmstrip ? { padding: '2px 6px', fontSize: '11px' } : {}}>
+      <div
+        className="zoom-tile-nametag"
+        style={isFilmstrip ? { padding: '2px 6px', fontSize: '11px' } : {}}
+      >
         {participant.isMuted ? (
           <MicOff size={12} color="#ff5c5c" />
         ) : (

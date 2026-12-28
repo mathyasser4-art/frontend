@@ -28,7 +28,11 @@ function QuestionSetup({ worksheet, questionCount, onPick, onChangeCount, onPrev
       ) : (
         <div className="qs-dropdowns">
           <div className="qs-group">
-            <WorksheetPicker onPick={onPick} selectClassName="qs-select" textClassName="qs-loading" />
+            <WorksheetPicker
+              onPick={onPick}
+              selectClassName="qs-select"
+              textClassName="qs-loading"
+            />
           </div>
         </div>
       )}
@@ -41,7 +45,9 @@ function QuestionSetup({ worksheet, questionCount, onPick, onChangeCount, onPrev
           max={MAX_QUESTIONS}
           value={questionCount}
           onChange={(event) =>
-            onChangeCount(Math.min(MAX_QUESTIONS, Math.max(1, parseInt(event.target.value, 10) || 1)))
+            onChangeCount(
+              Math.min(MAX_QUESTIONS, Math.max(1, parseInt(event.target.value, 10) || 1)),
+            )
           }
         />
       </label>

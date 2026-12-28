@@ -46,7 +46,11 @@ function AnswerKeypad({ value, onChange, onSubmit, keypad = {}, isLast }) {
     keypad.fraction && digit('/'),
   ].filter(Boolean);
 
-  const rows = [['7', '8', '9'], ['4', '5', '6'], ['1', '2', '3']].map((row) => row.map(digit));
+  const rows = [
+    ['7', '8', '9'],
+    ['4', '5', '6'],
+    ['1', '2', '3'],
+  ].map((row) => row.map(digit));
   const keys = signs.length
     ? [
         ...rows[0],

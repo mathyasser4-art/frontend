@@ -45,7 +45,10 @@ export const parseSum = (question) => {
 /** One line of plain text, for lists and reports: "8 − 5 + 2". */
 export const questionLine = (question) => {
   const rows = parseSum(question);
-  if (!rows) return String(question ?? '').replace(/\s+/g, ' ').trim();
+  if (!rows)
+    return String(question ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
   return rows
     .map(({ sign, value }, index) => (index === 0 ? `${sign}${value}` : `${sign} ${value}`))
     .join(' ');
@@ -67,7 +70,9 @@ export const parseGridRows = (question) => {
   try {
     const rows = JSON.parse(text);
     const first = Array.isArray(rows) ? rows[0] : null;
-    return first && ['op', 'OP', 'val', 'VAL'].some((key) => first[key] !== undefined) ? rows : null;
+    return first && ['op', 'OP', 'val', 'VAL'].some((key) => first[key] !== undefined)
+      ? rows
+      : null;
   } catch (error) {
     return null;
   }
@@ -101,7 +106,10 @@ export const asColumn = (question) => {
       .map((line) => line.trim())
       .join('\n');
   }
-  const parts = text.replace(/=\s*\?$/, '').trim().split(/\s+/);
+  const parts = text
+    .replace(/=\s*\?$/, '')
+    .trim()
+    .split(/\s+/);
   if (parts.length < 3 || !parts.some((part) => part === '+' || part === '-')) return text;
 
   const lines = [];

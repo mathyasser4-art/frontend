@@ -38,14 +38,20 @@
   background: white;
   padding: 3rem;
   border-radius: 32px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
   text-align: center;
   animation: slideUp 0.5s ease-out;
 }
 
 @keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .game-badge {
@@ -90,13 +96,21 @@
 
 .diff-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
 }
 
-.diff-card.easy:hover { border-color: #4ade80; }
-.diff-card.medium:hover { border-color: #fbbf24; }
-.diff-card.hard:hover { border-color: #f87171; }
-.diff-card.expert:hover { border-color: #818cf8; }
+.diff-card.easy:hover {
+  border-color: #4ade80;
+}
+.diff-card.medium:hover {
+  border-color: #fbbf24;
+}
+.diff-card.hard:hover {
+  border-color: #f87171;
+}
+.diff-card.expert:hover {
+  border-color: #818cf8;
+}
 
 .lvl {
   font-size: 1.5rem;
@@ -110,10 +124,18 @@
   font-weight: 600;
 }
 
-.easy .lvl { color: #22c55e; }
-.medium .lvl { color: #f59e0b; }
-.hard .lvl { color: #ef4444; }
-.expert .lvl { color: #4f46e5; }
+.easy .lvl {
+  color: #22c55e;
+}
+.medium .lvl {
+  color: #f59e0b;
+}
+.hard .lvl {
+  color: #ef4444;
+}
+.expert .lvl {
+  color: #4f46e5;
+}
 
 /* Game Area */
 .game-view-area {
@@ -124,7 +146,7 @@
   background: #000;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
 }
 
 .super-mario-iframe {
@@ -160,7 +182,7 @@
   flex-direction: row;
   align-items: stretch;
   gap: 1.5rem;
-  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
   border: 3px solid #ef4444;
   position: relative;
   direction: ltr !important;
@@ -232,8 +254,10 @@
   color: #1e293b;
   border-radius: 14px;
   cursor: pointer;
-  transition: transform 0.1s, border-color 0.1s;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+  transition:
+    transform 0.1s,
+    border-color 0.1s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
 }
 
 .mario-option-btn:active {
@@ -294,9 +318,16 @@
 }
 
 @media (max-width: 768px) {
-  .super-mario-menu { padding: 2rem 1rem; }
-  .super-mario-menu h1 { font-size: 2.2rem; }
-  .game-view-area { aspect-ratio: 4 / 3; min-height: 400px; }
+  .super-mario-menu {
+    padding: 2rem 1rem;
+  }
+  .super-mario-menu h1 {
+    font-size: 2.2rem;
+  }
+  .game-view-area {
+    aspect-ratio: 4 / 3;
+    min-height: 400px;
+  }
   .mario-math-card {
     flex-direction: column;
     gap: 1rem;
@@ -304,6 +335,11 @@
     max-height: 90vh;
     overflow-y: auto;
   }
-  .mario-math-text { font-size: 1.4rem; }
-  .mario-option-btn { font-size: 1.15rem; padding: 0.75rem 0.4rem; }
+  .mario-math-text {
+    font-size: 1.4rem;
+  }
+  .mario-option-btn {
+    font-size: 1.15rem;
+    padding: 0.75rem 0.4rem;
+  }
 }

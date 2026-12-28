@@ -22,8 +22,7 @@ import useHostBattle from './useHostBattle';
 
 const NOTICE_MS = 5000;
 /** Where the host sees all competitions. */
-const hostHome = () =>
-  getRole() === 'Teacher' ? '/dashboard/teacher' : '/teacher/competitions';
+const hostHome = () => (getRole() === 'Teacher' ? '/dashboard/teacher' : '/teacher/competitions');
 
 function Message({ text }) {
   const { t } = useTranslation();

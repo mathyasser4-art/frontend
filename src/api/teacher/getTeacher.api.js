@@ -4,30 +4,30 @@ import { safeLocalStorage } from '../../utils/safeStorage';
 const URL = `${API_BASE_URL}/teacher/getTeachers`;
 
 const getTeacher = (setLoading, setAllTeacher, pageNumber, setTeacherNumber, setTotalPage) => {
-    const token = safeLocalStorage.getItem('O_authWEB')
-    setLoading(true)
-    fetch(`${URL}/${pageNumber}`, {
-        method: 'get',
-        headers: {
-            'Content-Type': 'application/json',
-            'authrization': `pracYas09${token}`
-        },
+  const token = safeLocalStorage.getItem('O_authWEB');
+  setLoading(true);
+  fetch(`${URL}/${pageNumber}`, {
+    method: 'get',
+    headers: {
+      'Content-Type': 'application/json',
+      authrization: `pracYas09${token}`,
+    },
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      if (responseJson.message === 'success') {
+        setLoading(false);
+        setAllTeacher(responseJson.allTeachers);
+        setTeacherNumber(responseJson.numberOfTeacher);
+        setTotalPage(responseJson.totalPage);
+      } else {
+        setLoading(false);
+      }
     })
-        .then((response) => response.json())
-        .then((responseJson) => {
-            if (responseJson.message === 'success') {
-                setLoading(false)
-                setAllTeacher(responseJson.allTeachers)
-                setTeacherNumber(responseJson.numberOfTeacher)
-                setTotalPage(responseJson.totalPage)
-            } else {
-                setLoading(false)
-            }
-        })
-        .catch((error) => {
-            console.error(error.message)
-            setLoading(false)
-        });
-}
+    .catch((error) => {
+      console.error(error.message);
+      setLoading(false);
+    });
+};
 
 export default getTeacher;

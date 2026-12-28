@@ -112,9 +112,7 @@ function HostResults({ competition, isBusy, home, onReport, onRematch, onDelete,
                   </td>
                   <td className="is-bad">{player.wrongAnswers}</td>
                   <td className="is-info">{formatElapsed(player.finishedAt, startedAt)}</td>
-                  <td>
-                    {questionsCount ? Math.round((player.score / questionsCount) * 100) : 0}%
-                  </td>
+                  <td>{questionsCount ? Math.round((player.score / questionsCount) * 100) : 0}%</td>
                   <td>
                     {getsCertificate(player) ? (
                       <button

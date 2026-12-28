@@ -192,8 +192,7 @@ export const createArena = ({ tanks: players, myId, onEvent = () => {}, random =
       bullets = bullets.filter((bullet) => {
         bullet.x += bullet.vx * frames;
         bullet.y += bullet.vy * frames;
-        const isOutside =
-          bullet.x < 0 || bullet.x > WIDTH || bullet.y < 0 || bullet.y > HEIGHT;
+        const isOutside = bullet.x < 0 || bullet.x > WIDTH || bullet.y < 0 || bullet.y > HEIGHT;
         if (isOutside || isBlocked(bullet.x, bullet.y, 4)) {
           burst(bullet.x, bullet.y, bullet.color, 8);
           return false;
@@ -243,7 +242,8 @@ export const createArena = ({ tanks: players, myId, onEvent = () => {}, random =
       isShielded: me.shieldMs > 0,
     }),
 
-    isOver: () => alive().length <= 1 || Boolean(me && me.isDefeated && !alive().some((t) => !t.isBot)),
+    isOver: () =>
+      alive().length <= 1 || Boolean(me && me.isDefeated && !alive().some((t) => !t.isBot)),
     /** Who is left first, then the others, the last one out before the first one. */
     ranking: () => [...alive().map((tank) => tank.id), ...[...defeated].reverse()].map(find),
 

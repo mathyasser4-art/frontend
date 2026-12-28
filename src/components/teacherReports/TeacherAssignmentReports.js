@@ -24,7 +24,13 @@ function TeacherAssignmentReports() {
 
   // ✅ Time formatting utility to convert "0:00" or "0 00" to "Untimed" and others to "2m 15s"
   const formatTimeSpent = (timeStr) => {
-    if (!timeStr || timeStr === '0:00' || timeStr === '0 00' || timeStr === '00:00' || timeStr === '—') {
+    if (
+      !timeStr ||
+      timeStr === '0:00' ||
+      timeStr === '0 00' ||
+      timeStr === '00:00' ||
+      timeStr === '—'
+    ) {
       return 'Untimed';
     }
     if (timeStr.includes('m') || timeStr.includes('s')) return timeStr;
@@ -43,12 +49,11 @@ function TeacherAssignmentReports() {
   const fetchStudentResults = async (isManual = false) => {
     if (isManual) setIsSyncing(true);
     try {
-
       const token = safeLocalStorage.getItem('O_authWEB');
       if (!token) {
         setError({
           type: 'auth',
-          message: 'You are not logged in. Please login as a teacher to view reports.'
+          message: 'You are not logged in. Please login as a teacher to view reports.',
         });
         setLoading(false);
         setIsSyncing(false);
@@ -58,16 +63,17 @@ function TeacherAssignmentReports() {
       const response = await fetch(`${API_BASE_URL}/assignment/${assignmentID}/student-results`, {
         headers: {
           authrization: 'pracYas09' + token,
-        }
+        },
       });
 
       const data = await response.json();
-      
+
       if (response.status === 502 || response.status === 401 || response.status === 403) {
         setError({
           type: 'auth',
-          message: 'Authentication failed. Your session may have expired or you may not have teacher permissions.',
-          details: data.message
+          message:
+            'Authentication failed. Your session may have expired or you may not have teacher permissions.',
+          details: data.message,
         });
         setLoading(false);
         setIsSyncing(false);
@@ -75,12 +81,11 @@ function TeacherAssignmentReports() {
       }
 
       if (data.message === 'success') {
-        
         // Include all students who have started/answered
-        const studentList = (data.students || []).filter(student => 
-          student.score !== undefined && student.score !== null
+        const studentList = (data.students || []).filter(
+          (student) => student.score !== undefined && student.score !== null,
         );
-        
+
         setStudents(studentList);
         setAssignment(data.assignment);
         setLastSyncedTime(new Date());
@@ -88,7 +93,7 @@ function TeacherAssignmentReports() {
         setError({
           type: 'api',
           message: 'Failed to load student results',
-          details: data.message
+          details: data.message,
         });
       }
     } catch (error) {
@@ -97,7 +102,7 @@ function TeacherAssignmentReports() {
         setError({
           type: 'network',
           message: 'Network error occurred while fetching results',
-          details: error.message
+          details: error.message,
         });
       }
     } finally {
@@ -123,15 +128,13 @@ function TeacherAssignmentReports() {
   };
 
   const toggleStudentSelection = (studentId) => {
-    setSelectedStudents(prev =>
-      prev.includes(studentId)
-        ? prev.filter(id => id !== studentId)
-        : [...prev, studentId]
+    setSelectedStudents((prev) =>
+      prev.includes(studentId) ? prev.filter((id) => id !== studentId) : [...prev, studentId],
     );
   };
 
   const selectAllStudents = () => {
-    setSelectedStudents(students.map(student => student._id));
+    setSelectedStudents(students.map((student) => student._id));
   };
 
   const deselectAllStudents = () => {
@@ -147,7 +150,7 @@ function TeacherAssignmentReports() {
         month: 'short',
         day: 'numeric',
         hour: '2-digit',
-        minute: '2-digit'
+        minute: '2-digit',
       });
     } catch (e) {
       return dateString;
@@ -189,7 +192,9 @@ function TeacherAssignmentReports() {
         const parseTime = (t) => {
           if (!t || t === '0:00' || t === '0 00' || t === '—') return 999999;
           const parts = t.split(':');
-          return parts.length === 2 ? parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10) : parseInt(t, 10) || 999999;
+          return parts.length === 2
+            ? parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10)
+            : parseInt(t, 10) || 999999;
         };
         return parseTime(a.timeSpent) - parseTime(b.timeSpent);
       }
@@ -202,12 +207,14 @@ function TeacherAssignmentReports() {
   const generateStudentPDF = async (student) => {
     try {
       const studentName = student.userName || 'Unknown Student';
-      
+
       // Show loading message
       const singleLoadingDiv = document.createElement('div');
       singleLoadingDiv.id = 'pdf-loading-single';
-      singleLoadingDiv.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 10000; text-align: center;';
-      singleLoadingDiv.innerHTML = '<i class="fa fa-spinner fa-spin" style="font-size: 36px; color: #28a745;"></i><p style="margin-top: 15px; font-size: 16px;">Generating PDF Report...</p>';
+      singleLoadingDiv.style.cssText =
+        'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 10000; text-align: center;';
+      singleLoadingDiv.innerHTML =
+        '<i class="fa fa-spinner fa-spin" style="font-size: 36px; color: #28a745;"></i><p style="margin-top: 15px; font-size: 16px;">Generating PDF Report...</p>';
       document.body.appendChild(singleLoadingDiv);
 
       const gradeLetter = getGradeLetter(student.percentage);
@@ -220,7 +227,7 @@ function TeacherAssignmentReports() {
       tempDiv.style.backgroundColor = 'white';
       tempDiv.style.width = '800px';
       tempDiv.style.fontFamily = 'Arial, sans-serif';
-      
+
       tempDiv.innerHTML = `
         <div style="text-align: center; margin-bottom: 30px; border-bottom: 3px solid #28a745; padding-bottom: 20px;">
           <h1 style="color: #28a745; margin-bottom: 10px; font-size: 32px;">Student Assignment Report</h1>
@@ -284,13 +291,13 @@ function TeacherAssignmentReports() {
       `;
 
       document.body.appendChild(tempDiv);
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
 
       const canvas = await html2canvas(tempDiv, {
         scale: 2,
         useCORS: true,
         backgroundColor: '#ffffff',
-        logging: false
+        logging: false,
       });
 
       document.body.removeChild(tempDiv);
@@ -299,7 +306,7 @@ function TeacherAssignmentReports() {
       const pdf = new jsPDF('p', 'mm', 'a4');
       const imgWidth = 190;
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      
+
       let heightLeft = imgHeight;
       let position = 10;
 
@@ -317,11 +324,10 @@ function TeacherAssignmentReports() {
       pdf.save(fileName);
 
       document.body.removeChild(singleLoadingDiv);
-      
     } catch (error) {
       console.error('❌ Error generating PDF:', error);
       alert('❌ Failed to generate PDF. Please try again.');
-      
+
       const singleLoadingDiv = document.getElementById('pdf-loading-single');
       if (singleLoadingDiv && document.body.contains(singleLoadingDiv)) {
         document.body.removeChild(singleLoadingDiv);
@@ -337,27 +343,27 @@ function TeacherAssignmentReports() {
     }
 
     try {
-      
       const combinedLoadingDiv = document.createElement('div');
       combinedLoadingDiv.id = 'pdf-loading-combined';
-      combinedLoadingDiv.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 10000; text-align: center;';
+      combinedLoadingDiv.style.cssText =
+        'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 10000; text-align: center;';
       combinedLoadingDiv.innerHTML = `<i class="fa fa-spinner fa-spin" style="font-size: 36px; color: #28a745;"></i><p style="margin-top: 15px; font-size: 16px;">Generating Combined PDF for ${selectedStudents.length} student(s)...</p>`;
       document.body.appendChild(combinedLoadingDiv);
 
       const combinedPDF = new jsPDF('p', 'mm', 'a4');
-      const selectedStudentsData = students.filter(student =>
-        selectedStudents.includes(student._id)
+      const selectedStudentsData = students.filter((student) =>
+        selectedStudents.includes(student._id),
       );
 
       const totalStudents = selectedStudentsData.length;
       const averageScore = Math.round(
-        selectedStudentsData.reduce((sum, s) => sum + s.score, 0) / totalStudents
+        selectedStudentsData.reduce((sum, s) => sum + s.score, 0) / totalStudents,
       );
       const averagePercentage = Math.round(
-        selectedStudentsData.reduce((sum, s) => sum + s.percentage, 0) / totalStudents
+        selectedStudentsData.reduce((sum, s) => sum + s.percentage, 0) / totalStudents,
       );
-      const highestScore = Math.max(...selectedStudentsData.map(s => s.score));
-      const lowestScore = Math.min(...selectedStudentsData.map(s => s.score));
+      const highestScore = Math.max(...selectedStudentsData.map((s) => s.score));
+      const lowestScore = Math.min(...selectedStudentsData.map((s) => s.score));
 
       // Cover Page
       combinedPDF.setFontSize(24);
@@ -367,10 +373,12 @@ function TeacherAssignmentReports() {
       combinedPDF.setFontSize(16);
       combinedPDF.setTextColor(0, 0, 0);
       combinedPDF.text(`Assignment: ${assignment?.title || 'N/A'}`, 105, 55, { align: 'center' });
-      
+
       combinedPDF.setFontSize(12);
       combinedPDF.setTextColor(100, 100, 100);
-      combinedPDF.text(`Generated: ${new Date().toLocaleDateString()}`, 105, 65, { align: 'center' });
+      combinedPDF.text(`Generated: ${new Date().toLocaleDateString()}`, 105, 65, {
+        align: 'center',
+      });
 
       // Statistics Box
       combinedPDF.setDrawColor(40, 167, 69);
@@ -384,7 +392,11 @@ function TeacherAssignmentReports() {
       combinedPDF.setFontSize(11);
       combinedPDF.setTextColor(0, 0, 0);
       combinedPDF.text(`Total Students: ${totalStudents}`, 30, 105);
-      combinedPDF.text(`Average Score: ${averageScore}/${assignment?.totalPoints || 'N/A'}`, 30, 115);
+      combinedPDF.text(
+        `Average Score: ${averageScore}/${assignment?.totalPoints || 'N/A'}`,
+        30,
+        115,
+      );
       combinedPDF.text(`Average Percentage: ${averagePercentage}%`, 30, 125);
       combinedPDF.text(`Highest Score: ${highestScore}`, 120, 105);
       combinedPDF.text(`Lowest Score: ${lowestScore}`, 120, 115);
@@ -438,7 +450,7 @@ function TeacherAssignmentReports() {
           ['Points Earned', student.score.toString()],
           ['Total Possible Points', student.totalPossible.toString()],
           ['Time Duration', timeSpentFormatted],
-          ['Percentage Score', `${student.percentage}%`]
+          ['Percentage Score', `${student.percentage}%`],
         ];
 
         let yPos = startY + 8;
@@ -454,7 +466,9 @@ function TeacherAssignmentReports() {
 
         combinedPDF.setFontSize(8);
         combinedPDF.setTextColor(150, 150, 150);
-        combinedPDF.text(`Page ${currentPage} of ${selectedStudentsData.length + 1}`, 105, 285, { align: 'center' });
+        combinedPDF.text(`Page ${currentPage} of ${selectedStudentsData.length + 1}`, 105, 285, {
+          align: 'center',
+        });
       }
 
       const timestamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
@@ -464,11 +478,10 @@ function TeacherAssignmentReports() {
       if (combinedLoadingDiv && document.body.contains(combinedLoadingDiv)) {
         document.body.removeChild(combinedLoadingDiv);
       }
-      
     } catch (error) {
       console.error('❌ Error generating combined PDF:', error);
       alert('❌ Failed to generate combined PDF. Please try again.');
-      
+
       const combinedLoadingDivCleanup = document.getElementById('pdf-loading-combined');
       if (combinedLoadingDivCleanup && document.body.contains(combinedLoadingDivCleanup)) {
         document.body.removeChild(combinedLoadingDivCleanup);
@@ -480,10 +493,16 @@ function TeacherAssignmentReports() {
     return (
       <div className="teacher-reports-container">
         <nav>
-          <div className='nav-container d-flex justify-content-space-between align-items-center'>
-            <Link to={'/'}><img src="/logo.png" alt="Logo" /></Link>
-            <div className='nav-right-side d-flex align-items-center'>
-              <Link to={'/dashboard/teacher'} className="back-btn" onClick={() => soundEffects.playClick()}>
+          <div className="nav-container d-flex justify-content-space-between align-items-center">
+            <Link to={'/'}>
+              <img src="/logo.png" alt="Logo" />
+            </Link>
+            <div className="nav-right-side d-flex align-items-center">
+              <Link
+                to={'/dashboard/teacher'}
+                className="back-btn"
+                onClick={() => soundEffects.playClick()}
+              >
                 <i className="fa fa-arrow-left" aria-hidden="true"></i> Back to Dashboard
               </Link>
             </div>
@@ -491,9 +510,12 @@ function TeacherAssignmentReports() {
         </nav>
         <div className="reports-content">
           <div className="loading-state" style={{ textAlign: 'center', padding: '100px 0' }}>
-            <i className="fa fa-spinner fa-spin" style={{ fontSize: '48px', color: '#4f46e5', marginBottom: '20px' }}></i>
-            <h2 style={{color: '#1e1b4b'}}>Loading reports hub...</h2>
-            <p style={{color: '#64748b'}}>Please wait while we gather assignment details</p>
+            <i
+              className="fa fa-spinner fa-spin"
+              style={{ fontSize: '48px', color: '#4f46e5', marginBottom: '20px' }}
+            ></i>
+            <h2 style={{ color: '#1e1b4b' }}>Loading reports hub...</h2>
+            <p style={{ color: '#64748b' }}>Please wait while we gather assignment details</p>
           </div>
         </div>
       </div>
@@ -505,31 +527,43 @@ function TeacherAssignmentReports() {
     return (
       <div className="teacher-reports-container">
         <nav>
-          <div className='nav-container d-flex justify-content-space-between align-items-center'>
-            <Link to={'/'}><img src="/logo.png" alt="Logo" /></Link>
-            <div className='nav-right-side d-flex align-items-center'>
-              <Link to={'/dashboard/teacher'} className="back-btn" onClick={() => soundEffects.playClick()}>
+          <div className="nav-container d-flex justify-content-space-between align-items-center">
+            <Link to={'/'}>
+              <img src="/logo.png" alt="Logo" />
+            </Link>
+            <div className="nav-right-side d-flex align-items-center">
+              <Link
+                to={'/dashboard/teacher'}
+                className="back-btn"
+                onClick={() => soundEffects.playClick()}
+              >
                 <i className="fa fa-arrow-left" aria-hidden="true"></i> Back to Dashboard
               </Link>
             </div>
           </div>
         </nav>
         <div className="reports-content">
-          <div className="error-state" style={{
-            maxWidth: '600px',
-            margin: '50px auto',
-            padding: '30px',
-            backgroundColor: '#fff3cd',
-            border: '1px solid #ffc107',
-            borderRadius: '16px',
-            textAlign: 'center',
-            boxShadow: '0 8px 30px rgba(0,0,0,0.05)'
-          }}>
-            <i className="fa fa-exclamation-triangle" style={{
-              fontSize: '48px',
-              color: '#ff6b6b',
-              marginBottom: '20px'
-            }}></i>
+          <div
+            className="error-state"
+            style={{
+              maxWidth: '600px',
+              margin: '50px auto',
+              padding: '30px',
+              backgroundColor: '#fff3cd',
+              border: '1px solid #ffc107',
+              borderRadius: '16px',
+              textAlign: 'center',
+              boxShadow: '0 8px 30px rgba(0,0,0,0.05)',
+            }}
+          >
+            <i
+              className="fa fa-exclamation-triangle"
+              style={{
+                fontSize: '48px',
+                color: '#ff6b6b',
+                marginBottom: '20px',
+              }}
+            ></i>
             <h2 style={{ color: '#856404', marginBottom: '15px' }}>
               {error.type === 'auth' ? '🔒 Authentication Error' : '⚠️ Error Loading Reports'}
             </h2>
@@ -537,14 +571,28 @@ function TeacherAssignmentReports() {
               {error.message}
             </p>
             {error.details && (
-              <p style={{ fontSize: '14px', color: '#666', marginBottom: '20px', fontFamily: 'monospace' }}>
+              <p
+                style={{
+                  fontSize: '14px',
+                  color: '#666',
+                  marginBottom: '20px',
+                  fontFamily: 'monospace',
+                }}
+              >
                 Technical details: {error.details}
               </p>
             )}
-            
+
             {error.type === 'auth' && (
-              <div style={{ marginTop: '25px', display: 'flex', gap: '12px', justifyContent: 'center' }}>
-                <button 
+              <div
+                style={{
+                  marginTop: '25px',
+                  display: 'flex',
+                  gap: '12px',
+                  justifyContent: 'center',
+                }}
+              >
+                <button
                   onClick={handleLogout}
                   className="button"
                   style={{
@@ -555,12 +603,12 @@ function TeacherAssignmentReports() {
                     borderRadius: '8px',
                     fontSize: '15px',
                     cursor: 'pointer',
-                    fontWeight: 'bold'
+                    fontWeight: 'bold',
                   }}
                 >
                   <i className="fa fa-sign-out" aria-hidden="true"></i> Logout & Login Again
                 </button>
-                <button 
+                <button
                   onClick={() => window.location.reload()}
                   className="button"
                   style={{
@@ -571,7 +619,7 @@ function TeacherAssignmentReports() {
                     borderRadius: '8px',
                     fontSize: '15px',
                     cursor: 'pointer',
-                    fontWeight: 'bold'
+                    fontWeight: 'bold',
                   }}
                 >
                   <i className="fa fa-refresh" aria-hidden="true"></i> Try Again
@@ -585,29 +633,33 @@ function TeacherAssignmentReports() {
   }
 
   const sortedStudents = getSortedStudents();
-  
+
   // Calculate dynamic stats for overview
   const totalSubmissions = students.length;
-  const classAverageScore = totalSubmissions > 0 
-    ? Math.round(students.reduce((sum, s) => sum + s.score, 0) / totalSubmissions)
-    : 0;
-  const classAveragePercentage = totalSubmissions > 0 
-    ? Math.round(students.reduce((sum, s) => sum + s.percentage, 0) / totalSubmissions)
-    : 0;
-  const classHighestScore = totalSubmissions > 0 
-    ? Math.max(...students.map(s => s.score))
-    : 0;
-  const classLowestScore = totalSubmissions > 0 
-    ? Math.min(...students.map(s => s.score))
-    : 0;
+  const classAverageScore =
+    totalSubmissions > 0
+      ? Math.round(students.reduce((sum, s) => sum + s.score, 0) / totalSubmissions)
+      : 0;
+  const classAveragePercentage =
+    totalSubmissions > 0
+      ? Math.round(students.reduce((sum, s) => sum + s.percentage, 0) / totalSubmissions)
+      : 0;
+  const classHighestScore = totalSubmissions > 0 ? Math.max(...students.map((s) => s.score)) : 0;
+  const classLowestScore = totalSubmissions > 0 ? Math.min(...students.map((s) => s.score)) : 0;
 
   return (
     <div className="teacher-reports-container">
       <nav>
-        <div className='nav-container d-flex justify-content-space-between align-items-center'>
-          <Link to={'/'}><img src="/logo.png" alt="Logo" /></Link>
-          <div className='nav-right-side d-flex align-items-center'>
-            <Link to={'/dashboard/teacher'} className="back-btn" onClick={() => soundEffects.playClick()}>
+        <div className="nav-container d-flex justify-content-space-between align-items-center">
+          <Link to={'/'}>
+            <img src="/logo.png" alt="Logo" />
+          </Link>
+          <div className="nav-right-side d-flex align-items-center">
+            <Link
+              to={'/dashboard/teacher'}
+              className="back-btn"
+              onClick={() => soundEffects.playClick()}
+            >
               <i className="fa fa-arrow-left" aria-hidden="true"></i> Back to Dashboard
             </Link>
           </div>
@@ -622,8 +674,11 @@ function TeacherAssignmentReports() {
               <p>{assignment?.title || 'Loading Homework...'}</p>
             </div>
             <div className="live-sync-container">
-              <button 
-                onClick={() => { soundEffects.playClick(); fetchStudentResults(true); }}
+              <button
+                onClick={() => {
+                  soundEffects.playClick();
+                  fetchStudentResults(true);
+                }}
                 className="btn-sync-refresh"
                 disabled={isSyncing}
                 title="Refresh to fetch latest student submissions"
@@ -632,7 +687,12 @@ function TeacherAssignmentReports() {
                 {isSyncing ? 'Syncing...' : 'Live Refresh'}
               </button>
               <span className="sync-time-text">
-                Live: {lastSyncedTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                Live:{' '}
+                {lastSyncedTime.toLocaleTimeString([], {
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  second: '2-digit',
+                })}
               </span>
             </div>
           </div>
@@ -646,7 +706,7 @@ function TeacherAssignmentReports() {
             <i className="fa fa-users" aria-hidden="true"></i>
             <h2>Combined Class Homework</h2>
           </div>
-          
+
           {totalSubmissions > 0 ? (
             <>
               <div className="class-stats-grid">
@@ -655,25 +715,31 @@ function TeacherAssignmentReports() {
                     <i className="fa fa-calculator" aria-hidden="true"></i>
                   </div>
                   <div className="class-stat-label">Class Average</div>
-                  <div className="class-stat-value">{classAverageScore} / {assignment?.totalPoints} ({classAveragePercentage}%)</div>
+                  <div className="class-stat-value">
+                    {classAverageScore} / {assignment?.totalPoints} ({classAveragePercentage}%)
+                  </div>
                 </div>
-                
+
                 <div className="class-stat-card stat-high">
                   <div className="class-stat-icon">
                     <i className="fa fa-trophy" aria-hidden="true"></i>
                   </div>
                   <div className="class-stat-label">Highest Score</div>
-                  <div className="class-stat-value">{classHighestScore} / {assignment?.totalPoints}</div>
+                  <div className="class-stat-value">
+                    {classHighestScore} / {assignment?.totalPoints}
+                  </div>
                 </div>
-                
+
                 <div className="class-stat-card stat-low">
                   <div className="class-stat-icon">
                     <i className="fa fa-chevron-down" aria-hidden="true"></i>
                   </div>
                   <div className="class-stat-label">Lowest Score</div>
-                  <div className="class-stat-value">{classLowestScore} / {assignment?.totalPoints}</div>
+                  <div className="class-stat-value">
+                    {classLowestScore} / {assignment?.totalPoints}
+                  </div>
                 </div>
-                
+
                 <div className="class-stat-card stat-submissions">
                   <div className="class-stat-icon">
                     <i className="fa fa-check-square-o" aria-hidden="true"></i>
@@ -685,20 +751,35 @@ function TeacherAssignmentReports() {
 
               <div className="bulk-actions-wrapper">
                 <div className="bulk-selectors">
-                  <button onClick={() => { soundEffects.playClick(); selectAllStudents(); }} className="btn-select-all">
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      selectAllStudents();
+                    }}
+                    className="btn-select-all"
+                  >
                     <i className="fa fa-check-square-o" aria-hidden="true"></i> Select All
                   </button>
-                  <button onClick={() => { soundEffects.playClick(); deselectAllStudents(); }} className="btn-deselect-all">
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      deselectAllStudents();
+                    }}
+                    className="btn-deselect-all"
+                  >
                     <i className="fa fa-square-o" aria-hidden="true"></i> Deselect All
                   </button>
                 </div>
-                
-                <button 
-                  onClick={() => { soundEffects.playClick(); generateCombinedPDF(); }} 
+
+                <button
+                  onClick={() => {
+                    soundEffects.playClick();
+                    generateCombinedPDF();
+                  }}
                   className="btn-download-combined"
                   disabled={selectedStudents.length === 0}
                 >
-                  <i className="fa fa-file-pdf-o" aria-hidden="true"></i> 
+                  <i className="fa fa-file-pdf-o" aria-hidden="true"></i>
                   Download Combined Class PDF ({selectedStudents.length} Selected)
                 </button>
               </div>
@@ -725,32 +806,47 @@ function TeacherAssignmentReports() {
               <div className="sorting-toolbar">
                 <span className="sort-label">Arrange Students:</span>
                 <div className="sort-buttons-group">
-                  <button 
-                    onClick={() => { soundEffects.playClick(); setSortBy('score-desc'); }}
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setSortBy('score-desc');
+                    }}
                     className={`sort-btn ${sortBy === 'score-desc' ? 'active' : ''}`}
                   >
                     🏆 Score: High to Low
                   </button>
-                  <button 
-                    onClick={() => { soundEffects.playClick(); setSortBy('score-asc'); }}
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setSortBy('score-asc');
+                    }}
                     className={`sort-btn ${sortBy === 'score-asc' ? 'active' : ''}`}
                   >
                     📈 Score: Low to High
                   </button>
-                  <button 
-                    onClick={() => { soundEffects.playClick(); setSortBy('name-asc'); }}
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setSortBy('name-asc');
+                    }}
                     className={`sort-btn ${sortBy === 'name-asc' ? 'active' : ''}`}
                   >
                     🔤 Alphabetical (A-Z)
                   </button>
-                  <button 
-                    onClick={() => { soundEffects.playClick(); setSortBy('time-asc'); }}
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setSortBy('time-asc');
+                    }}
                     className={`sort-btn ${sortBy === 'time-asc' ? 'active' : ''}`}
                   >
                     ⚡ Speed: Fastest First
                   </button>
-                  <button 
-                    onClick={() => { soundEffects.playClick(); setSortBy('date-desc'); }}
+                  <button
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setSortBy('date-desc');
+                    }}
                     className={`sort-btn ${sortBy === 'date-desc' ? 'active' : ''}`}
                   >
                     📅 Completion: Latest First
@@ -760,11 +856,11 @@ function TeacherAssignmentReports() {
 
               {/* Roster Cards Grid */}
               <div className="students-list-grid">
-                {sortedStudents.map(student => {
+                {sortedStudents.map((student) => {
                   const studentName = student.userName || 'Unknown Student';
                   const gradeClass = getGradeClass(student.percentage);
                   const timeSpentFormatted = formatTimeSpent(student.timeSpent);
-                  
+
                   return (
                     <div key={student._id} className={`student-report-card ${gradeClass}`}>
                       <div className="student-card-checkbox">
@@ -774,28 +870,38 @@ function TeacherAssignmentReports() {
                           onChange={() => toggleStudentSelection(student._id)}
                         />
                       </div>
-                      
+
                       <div className="student-card-content">
                         <div className="student-profile-summary">
                           <div className="student-name-wrapper">
                             <h3>{studentName}</h3>
                             {getGradeBadge(student.percentage)}
                             {student.isCompleted ? (
-                              <span className="status-badge status-completed" title="Student has completed and submitted this assignment">
+                              <span
+                                className="status-badge status-completed"
+                                title="Student has completed and submitted this assignment"
+                              >
                                 🟢 Completed
                               </span>
                             ) : (
-                              <span className="status-badge status-solving" title="Student is currently working on this assignment">
-                                🟡 In Progress ({student.answeredQuestions}/{student.totalQuestions || '—'} Qs)
+                              <span
+                                className="status-badge status-solving"
+                                title="Student is currently working on this assignment"
+                              >
+                                🟡 In Progress ({student.answeredQuestions}/
+                                {student.totalQuestions || '—'} Qs)
                               </span>
                             )}
                             {student.attemptNumber > 1 && (
-                              <span className="attempt-badge" title={`Attempt #${student.attemptNumber}`}>
+                              <span
+                                className="attempt-badge"
+                                title={`Attempt #${student.attemptNumber}`}
+                              >
                                 🔄 Attempt #{student.attemptNumber}
                               </span>
                             )}
                           </div>
-                          
+
                           <div className="student-meta-stats">
                             <span className="meta-stat-item">
                               <i className="fa fa-clock-o" aria-hidden="true"></i>
@@ -803,13 +909,14 @@ function TeacherAssignmentReports() {
                             </span>
                             <span className="meta-stat-item">
                               <i className="fa fa-check-circle-o" aria-hidden="true"></i>
-                              <strong>Answered:</strong> {student.answeredQuestions} / {student.totalQuestions} Qs
+                              <strong>Answered:</strong> {student.answeredQuestions} /{' '}
+                              {student.totalQuestions} Qs
                             </span>
                           </div>
-                          
+
                           <div className="completion-date-text">
                             <i className="fa fa-calendar-check-o" aria-hidden="true"></i>
-                            {student.isCompleted 
+                            {student.isCompleted
                               ? `Completed: ${formatDateTime(student.completedAt || student.startedAt)}`
                               : `Started: ${formatDateTime(student.startedAt)} (Still solving...)`}
                           </div>
@@ -817,15 +924,17 @@ function TeacherAssignmentReports() {
 
                         {/* High Contrast Score Circle/Box */}
                         <div className="student-score-box">
-                          <div className="score-ratio">{student.score} / {student.totalPossible}</div>
+                          <div className="score-ratio">
+                            {student.score} / {student.totalPossible}
+                          </div>
                           <div className="score-percentage">{student.percentage}% Score</div>
                         </div>
 
                         {/* Unified Action Buttons Hub */}
                         <div className="student-action-buttons">
                           {/* 1. DETAILED HW REPORT */}
-                          <Link 
-                            to={`/teacher/assignmentReport/${student.studentId}/${assignmentID}`} 
+                          <Link
+                            to={`/teacher/assignmentReport/${student.studentId}/${assignmentID}`}
                             className="btn-action-view"
                             onClick={() => soundEffects.playClick()}
                             title="Inspect student's question-by-question detailed answers"
@@ -834,8 +943,8 @@ function TeacherAssignmentReports() {
                           </Link>
 
                           {/* 2. HISTORICAL HOMEWORK REPORT */}
-                          <Link 
-                            to={`/teacher/student/${student.studentId}/history`} 
+                          <Link
+                            to={`/teacher/student/${student.studentId}/history`}
                             className="btn-action-history"
                             onClick={() => soundEffects.playClick()}
                             title="Inspect student's historical homework grades and pacing"
@@ -844,8 +953,11 @@ function TeacherAssignmentReports() {
                           </Link>
 
                           {/* 3. INDIVIDUAL PDF DOWNLOAD */}
-                          <button 
-                            onClick={() => { soundEffects.playClick(); generateStudentPDF(student); }} 
+                          <button
+                            onClick={() => {
+                              soundEffects.playClick();
+                              generateStudentPDF(student);
+                            }}
                             className="btn-action-download"
                             title="Download printable PDF Report Card"
                           >
@@ -862,7 +974,10 @@ function TeacherAssignmentReports() {
             <div className="no-results-panel">
               <i className="fa fa-inbox" aria-hidden="true"></i>
               <h3>No Submissions Found</h3>
-              <p>When students complete this homework, their detailed scores, PDFs, and historical homework records will gather here.</p>
+              <p>
+                When students complete this homework, their detailed scores, PDFs, and historical
+                homework records will gather here.
+              </p>
             </div>
           )}
         </div>

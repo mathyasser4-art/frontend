@@ -32,7 +32,11 @@ function Certificate({ winner, competition, teacherName }) {
         <header>
           <img src="/logo.png" alt="Abacus Heroes" />
           <span>{t('certificate.championship')}</span>
-          {isMasterminds ? <img src="/img/masterminds_logo_certificate.png" alt="Masterminds" /> : <i />}
+          {isMasterminds ? (
+            <img src="/img/masterminds_logo_certificate.png" alt="Masterminds" />
+          ) : (
+            <i />
+          )}
         </header>
 
         <section>
@@ -67,7 +71,9 @@ function Certificate({ winner, competition, teacherName }) {
             <span className="certificate-signature notranslate" translate="no" dir="auto">
               {teacherName}
             </span>
-            <small>{t(isMasterminds ? 'certificate.mastermindsHost' : 'certificate.teacher')}</small>
+            <small>
+              {t(isMasterminds ? 'certificate.mastermindsHost' : 'certificate.teacher')}
+            </small>
           </div>
         </footer>
         <time>
@@ -102,7 +108,12 @@ function Certificates({ winners, competition, teacherName, onClose }) {
   }, [onClose]);
 
   return createPortal(
-    <div className="certificates" role="dialog" aria-modal="true" aria-label={t('certificate.preview')}>
+    <div
+      className="certificates"
+      role="dialog"
+      aria-modal="true"
+      aria-label={t('certificate.preview')}
+    >
       {/* The paper size counts for the whole document, so only while this is open */}
       <style>{'@page { size: A4 landscape; margin: 0; }'}</style>
       <div className="certificates-bar">

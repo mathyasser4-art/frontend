@@ -1,13 +1,32 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Eye, EyeOff, CheckCircle2, Sliders, Layers, Search, BookOpen, Globe } from 'lucide-react';
+import {
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  CheckCircle2,
+  Sliders,
+  Layers,
+  Search,
+  BookOpen,
+  Globe,
+} from 'lucide-react';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import soundEffects from '../../utils/soundEffects';
 import getSystem from '../../api/system/getSystem.api';
 import getUnit from '../../api/unit/getUnit.api';
-import { isUnitVisible, setUnitVisibility, resetAllUnitsVisible, getHiddenUnitIds, isSystemVisible, setSystemVisibility, getHiddenSystemIds, resetAllSystemsVisible } from '../../utils/visibilityManager';
+import {
+  isUnitVisible,
+  setUnitVisibility,
+  resetAllUnitsVisible,
+  getHiddenUnitIds,
+  isSystemVisible,
+  setSystemVisibility,
+  getHiddenSystemIds,
+  resetAllSystemsVisible,
+} from '../../utils/visibilityManager';
 import './LevelVisibilityManager.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { translateCurriculumItem } from '../../utils/itemTranslator';
@@ -56,10 +75,12 @@ const LevelVisibilityManager = () => {
   }, [selectedSubject]);
 
   const translateName = (name) => {
-        if (!name) return '';
-        const isArabic = (typeof i18n !== 'undefined' && i18n.language === 'ar') || document.documentElement.dir === 'rtl';
-        return translateCurriculumItem(name, isArabic);
-    };
+    if (!name) return '';
+    const isArabic =
+      (typeof i18n !== 'undefined' && i18n.language === 'ar') ||
+      document.documentElement.dir === 'rtl';
+    return translateCurriculumItem(name, isArabic);
+  };
 
   // ========== SYSTEM TOGGLES ==========
   const handleSystemToggle = (systemId) => {
@@ -77,7 +98,7 @@ const LevelVisibilityManager = () => {
 
   const handleHideAllSystems = () => {
     soundEffects.playClick();
-    systemData.forEach(sys => {
+    systemData.forEach((sys) => {
       setSystemVisibility(sys._id, false);
     });
     setHiddenSystemIds(getHiddenSystemIds());
@@ -99,13 +120,13 @@ const LevelVisibilityManager = () => {
 
   const handleHideAll = () => {
     soundEffects.playClick();
-    unitData.forEach(unit => {
+    unitData.forEach((unit) => {
       setUnitVisibility(unit._id, false);
     });
     setHiddenIds(getHiddenUnitIds());
   };
 
-  const filteredUnits = unitData.filter(unit => {
+  const filteredUnits = unitData.filter((unit) => {
     if (!searchTerm.trim()) return true;
     const name = (unit.unitName || '').toLowerCase();
     const translated = translateName(unit.unitName).toLowerCase();
@@ -115,10 +136,30 @@ const LevelVisibilityManager = () => {
 
   const getUnitLevelBadge = (name) => {
     const raw = String(name || '').toLowerCase();
-    if (raw.includes('2') || raw.includes('صفان')) return { label: isArabic ? 'صفان (2 Rows)' : 'Level: 2 Rows', color: '#0284c7', bg: '#e0f2fe' };
-    if (raw.includes('3')) return { label: isArabic ? '٣ أصف (3 Rows)' : 'Level: 3 Rows', color: '#7c3aed', bg: '#f3e8ff' };
-    if (raw.includes('4')) return { label: isArabic ? '٤ أصف (4 Rows)' : 'Level: 4 Rows', color: '#e11d48', bg: '#ffe4e6' };
-    if (raw.includes('5')) return { label: isArabic ? '٥ أصف (5 Rows)' : 'Level: 5 Rows', color: '#b45309', bg: '#fef3c7' };
+    if (raw.includes('2') || raw.includes('صفان'))
+      return {
+        label: isArabic ? 'صفان (2 Rows)' : 'Level: 2 Rows',
+        color: '#0284c7',
+        bg: '#e0f2fe',
+      };
+    if (raw.includes('3'))
+      return {
+        label: isArabic ? '٣ أصف (3 Rows)' : 'Level: 3 Rows',
+        color: '#7c3aed',
+        bg: '#f3e8ff',
+      };
+    if (raw.includes('4'))
+      return {
+        label: isArabic ? '٤ أصف (4 Rows)' : 'Level: 4 Rows',
+        color: '#e11d48',
+        bg: '#ffe4e6',
+      };
+    if (raw.includes('5'))
+      return {
+        label: isArabic ? '٥ أصف (5 Rows)' : 'Level: 5 Rows',
+        color: '#b45309',
+        bg: '#fef3c7',
+      };
     return { label: isArabic ? 'مستوى تدريبي' : 'Practice Level', color: '#059669', bg: '#d1fae5' };
   };
 
@@ -132,8 +173,11 @@ const LevelVisibilityManager = () => {
     return '📚';
   };
 
-  const visibleSystemsCount = systemData.length - hiddenSystemIds.filter(id => systemData.some(s => s._id === id)).length;
-  const hiddenSystemsCount = hiddenSystemIds.filter(id => systemData.some(s => s._id === id)).length;
+  const visibleSystemsCount =
+    systemData.length - hiddenSystemIds.filter((id) => systemData.some((s) => s._id === id)).length;
+  const hiddenSystemsCount = hiddenSystemIds.filter((id) =>
+    systemData.some((s) => s._id === id),
+  ).length;
 
   return (
     <div className="visibility-manager-page">
@@ -150,11 +194,13 @@ const LevelVisibilityManager = () => {
           <div className="header-titles">
             <h1>
               <Sliders size={28} color="#8b5cf6" />
-              <span>{isArabic ? 'إدارة ظهور الأنظمة والمستويات' : 'System & Level Visibility'}</span>
+              <span>
+                {isArabic ? 'إدارة ظهور الأنظمة والمستويات' : 'System & Level Visibility'}
+              </span>
             </h1>
             <p>
-              {isArabic 
-                ? 'تحكم بإخفاء أو إظهار الأنظمة التعليمية بالكامل أو المستويات الفردية. الكل ظاهر افتراضياً (ON).' 
+              {isArabic
+                ? 'تحكم بإخفاء أو إظهار الأنظمة التعليمية بالكامل أو المستويات الفردية. الكل ظاهر افتراضياً (ON).'
                 : 'Control visibility of entire educational systems or individual levels. Everything is visible (ON) by default.'}
             </p>
           </div>
@@ -162,16 +208,22 @@ const LevelVisibilityManager = () => {
 
         {/* View Mode Tabs */}
         <div className="view-mode-tabs">
-          <button 
-            className={`tab-btn ${viewMode === 'systems' ? 'active' : ''}`} 
-            onClick={() => { soundEffects.playClick(); setViewMode('systems'); }}
+          <button
+            className={`tab-btn ${viewMode === 'systems' ? 'active' : ''}`}
+            onClick={() => {
+              soundEffects.playClick();
+              setViewMode('systems');
+            }}
           >
             <Globe size={18} />
             <span>{isArabic ? 'الأنظمة التعليمية' : 'Educational Systems'}</span>
           </button>
-          <button 
-            className={`tab-btn ${viewMode === 'levels' ? 'active' : ''}`} 
-            onClick={() => { soundEffects.playClick(); setViewMode('levels'); }}
+          <button
+            className={`tab-btn ${viewMode === 'levels' ? 'active' : ''}`}
+            onClick={() => {
+              soundEffects.playClick();
+              setViewMode('levels');
+            }}
           >
             <Layers size={18} />
             <span>{isArabic ? 'المستويات والوحدات' : 'Levels & Units'}</span>
@@ -185,14 +237,19 @@ const LevelVisibilityManager = () => {
             <div className="visibility-controls-card">
               <div className="bulk-actions-row" style={{ borderTop: 'none', paddingTop: 0 }}>
                 <div className="stats-indicator">
-                  <span>{isArabic ? 'إجمالي الأنظمة:' : 'Total Systems:'} <strong>{systemData.length}</strong></span>
+                  <span>
+                    {isArabic ? 'إجمالي الأنظمة:' : 'Total Systems:'}{' '}
+                    <strong>{systemData.length}</strong>
+                  </span>
                   <span> • </span>
                   <span style={{ color: '#10b981' }}>
-                    {isArabic ? 'الظاهرة (ON):' : 'Visible (ON):'} <strong>{visibleSystemsCount}</strong>
+                    {isArabic ? 'الظاهرة (ON):' : 'Visible (ON):'}{' '}
+                    <strong>{visibleSystemsCount}</strong>
                   </span>
                   <span> • </span>
                   <span style={{ color: '#ef4444' }}>
-                    {isArabic ? 'المخفية (OFF):' : 'Hidden (OFF):'} <strong>{hiddenSystemsCount}</strong>
+                    {isArabic ? 'المخفية (OFF):' : 'Hidden (OFF):'}{' '}
+                    <strong>{hiddenSystemsCount}</strong>
                   </span>
                 </div>
 
@@ -227,14 +284,21 @@ const LevelVisibilityManager = () => {
                   const sysIcon = getSystemIcon(sys.systemName);
 
                   return (
-                    <div key={sys._id} className={`unit-visibility-card system-card ${sysVisible ? 'is-visible' : 'is-hidden'}`}>
+                    <div
+                      key={sys._id}
+                      className={`unit-visibility-card system-card ${sysVisible ? 'is-visible' : 'is-hidden'}`}
+                    >
                       <div className="card-top-row">
                         <span className="system-icon-badge">{sysIcon}</span>
                         <div className="status-pill">
                           {sysVisible ? (
-                            <span className="pill visible"><Eye size={14} /> {isArabic ? 'ظاهر' : 'Visible'}</span>
+                            <span className="pill visible">
+                              <Eye size={14} /> {isArabic ? 'ظاهر' : 'Visible'}
+                            </span>
                           ) : (
-                            <span className="pill hidden"><EyeOff size={14} /> {isArabic ? 'مخفي' : 'Hidden'}</span>
+                            <span className="pill hidden">
+                              <EyeOff size={14} /> {isArabic ? 'مخفي' : 'Hidden'}
+                            </span>
                           )}
                         </div>
                       </div>
@@ -246,9 +310,13 @@ const LevelVisibilityManager = () => {
 
                       <div className="card-bottom-row">
                         <span className="visibility-hint">
-                          {sysVisible 
-                            ? (isArabic ? 'النظام كامل ظاهر للطلاب والألعاب' : 'Entire system visible to students & games') 
-                            : (isArabic ? 'النظام كامل مخفي عن الطلاب والألعاب' : 'Entire system hidden from students & games')}
+                          {sysVisible
+                            ? isArabic
+                              ? 'النظام كامل ظاهر للطلاب والألعاب'
+                              : 'Entire system visible to students & games'
+                            : isArabic
+                              ? 'النظام كامل مخفي عن الطلاب والألعاب'
+                              : 'Entire system hidden from students & games'}
                         </span>
 
                         {/* Interactive Switch */}
@@ -277,14 +345,16 @@ const LevelVisibilityManager = () => {
               <div className="selectors-row">
                 {/* System Selector */}
                 <div className="control-group">
-                  <label><Layers size={16} /> {isArabic ? 'النظام التعليمي' : 'System'}</label>
+                  <label>
+                    <Layers size={16} /> {isArabic ? 'النظام التعليمي' : 'System'}
+                  </label>
                   <select
                     value={selectedSystemId || ''}
                     onChange={(e) => {
                       soundEffects.playClick();
                       const sysId = e.target.value;
                       setSelectedSystemId(sysId);
-                      const sys = systemData.find(s => s._id === sysId);
+                      const sys = systemData.find((s) => s._id === sysId);
                       if (sys && sys.subjects && sys.subjects.length > 0) {
                         setSelectedSubject(sys.subjects[0]);
                       } else {
@@ -293,34 +363,44 @@ const LevelVisibilityManager = () => {
                       }
                     }}
                   >
-                    {systemData.map(s => (
-                      <option key={s._id} value={s._id}>{translateName(s.systemName)}</option>
+                    {systemData.map((s) => (
+                      <option key={s._id} value={s._id}>
+                        {translateName(s.systemName)}
+                      </option>
                     ))}
                   </select>
                 </div>
 
                 {/* Subject Selector */}
                 <div className="control-group">
-                  <label><BookOpen size={16} /> {isArabic ? 'المادة الدراسية' : 'Subject'}</label>
+                  <label>
+                    <BookOpen size={16} /> {isArabic ? 'المادة الدراسية' : 'Subject'}
+                  </label>
                   <select
                     value={selectedSubject?._id || ''}
                     onChange={(e) => {
                       soundEffects.playClick();
                       const subId = e.target.value;
-                      const currentSys = systemData.find(s => s._id === selectedSystemId);
-                      const sub = currentSys?.subjects?.find(sb => sb._id === subId);
+                      const currentSys = systemData.find((s) => s._id === selectedSystemId);
+                      const sub = currentSys?.subjects?.find((sb) => sb._id === subId);
                       if (sub) setSelectedSubject(sub);
                     }}
                   >
-                    {systemData.find(s => s._id === selectedSystemId)?.subjects?.map(sub => (
-                      <option key={sub._id} value={sub._id}>{translateName(sub.subjectName)}</option>
-                    ))}
+                    {systemData
+                      .find((s) => s._id === selectedSystemId)
+                      ?.subjects?.map((sub) => (
+                        <option key={sub._id} value={sub._id}>
+                          {translateName(sub.subjectName)}
+                        </option>
+                      ))}
                   </select>
                 </div>
 
                 {/* Search Input */}
                 <div className="control-group search-group">
-                  <label><Search size={16} /> {isArabic ? 'بحث بالاسم' : 'Search Level'}</label>
+                  <label>
+                    <Search size={16} /> {isArabic ? 'بحث بالاسم' : 'Search Level'}
+                  </label>
                   <input
                     type="text"
                     placeholder={isArabic ? 'ابحث عن مستوى...' : 'Search level...'}
@@ -333,14 +413,24 @@ const LevelVisibilityManager = () => {
               {/* Quick Actions Bar */}
               <div className="bulk-actions-row">
                 <div className="stats-indicator">
-                  <span>{isArabic ? 'إجمالي المستويات:' : 'Total Levels:'} <strong>{unitData.length}</strong></span>
+                  <span>
+                    {isArabic ? 'إجمالي المستويات:' : 'Total Levels:'}{' '}
+                    <strong>{unitData.length}</strong>
+                  </span>
                   <span> • </span>
                   <span style={{ color: '#10b981' }}>
-                    {isArabic ? 'الظاهرة (ON):' : 'Visible (ON):'} <strong>{unitData.length - hiddenIds.filter(id => unitData.some(u => u._id === id)).length}</strong>
+                    {isArabic ? 'الظاهرة (ON):' : 'Visible (ON):'}{' '}
+                    <strong>
+                      {unitData.length -
+                        hiddenIds.filter((id) => unitData.some((u) => u._id === id)).length}
+                    </strong>
                   </span>
                   <span> • </span>
                   <span style={{ color: '#ef4444' }}>
-                    {isArabic ? 'المخفية (OFF):' : 'Hidden (OFF):'} <strong>{hiddenIds.filter(id => unitData.some(u => u._id === id)).length}</strong>
+                    {isArabic ? 'المخفية (OFF):' : 'Hidden (OFF):'}{' '}
+                    <strong>
+                      {hiddenIds.filter((id) => unitData.some((u) => u._id === id)).length}
+                    </strong>
                   </span>
                 </div>
 
@@ -365,7 +455,11 @@ const LevelVisibilityManager = () => {
               </div>
             ) : filteredUnits.length === 0 ? (
               <div className="empty-units-card">
-                <p>{isArabic ? 'لم يتم العثور على مستويات تطابق البحث.' : 'No curriculum levels found.'}</p>
+                <p>
+                  {isArabic
+                    ? 'لم يتم العثور على مستويات تطابق البحث.'
+                    : 'No curriculum levels found.'}
+                </p>
               </div>
             ) : (
               <div className="units-visibility-grid">
@@ -375,16 +469,26 @@ const LevelVisibilityManager = () => {
                   const chaptersCount = unit.chapters ? unit.chapters.length : 0;
 
                   return (
-                    <div key={unit._id} className={`unit-visibility-card ${isVisible ? 'is-visible' : 'is-hidden'}`}>
+                    <div
+                      key={unit._id}
+                      className={`unit-visibility-card ${isVisible ? 'is-visible' : 'is-hidden'}`}
+                    >
                       <div className="card-top-row">
-                        <span className="unit-badge" style={{ color: badge.color, backgroundColor: badge.bg }}>
+                        <span
+                          className="unit-badge"
+                          style={{ color: badge.color, backgroundColor: badge.bg }}
+                        >
                           {badge.label}
                         </span>
                         <div className="status-pill">
                           {isVisible ? (
-                            <span className="pill visible"><Eye size={14} /> {isArabic ? 'ظاهر' : 'Visible'}</span>
+                            <span className="pill visible">
+                              <Eye size={14} /> {isArabic ? 'ظاهر' : 'Visible'}
+                            </span>
                           ) : (
-                            <span className="pill hidden"><EyeOff size={14} /> {isArabic ? 'مخفي' : 'Hidden'}</span>
+                            <span className="pill hidden">
+                              <EyeOff size={14} /> {isArabic ? 'مخفي' : 'Hidden'}
+                            </span>
                           )}
                         </div>
                       </div>
@@ -396,9 +500,13 @@ const LevelVisibilityManager = () => {
 
                       <div className="card-bottom-row">
                         <span className="visibility-hint">
-                          {isVisible 
-                            ? (isArabic ? 'متاح للطلاب وفي الألعاب' : 'Visible in worksheets & games') 
-                            : (isArabic ? 'مخفي عن الطلاب والألعاب' : 'Hidden from students & games')}
+                          {isVisible
+                            ? isArabic
+                              ? 'متاح للطلاب وفي الألعاب'
+                              : 'Visible in worksheets & games'
+                            : isArabic
+                              ? 'مخفي عن الطلاب والألعاب'
+                              : 'Hidden from students & games'}
                         </span>
 
                         {/* Interactive Switch */}

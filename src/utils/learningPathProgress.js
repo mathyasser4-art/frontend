@@ -5,8 +5,7 @@ import { safeLocalStorage } from './safeStorage';
 
 const STORAGE_PREFIX = 'learning_path_progress';
 
-const getStorageKey = (userId, subjectId) =>
-  `${STORAGE_PREFIX}_${userId}_${subjectId}`;
+const getStorageKey = (userId, subjectId) => `${STORAGE_PREFIX}_${userId}_${subjectId}`;
 
 /**
  * Get the full progress object for a user+subject
@@ -82,7 +81,7 @@ export const flattenChapters = (units) => {
     (a.unitName || '').localeCompare(b.unitName || '', undefined, {
       numeric: true,
       sensitivity: 'base',
-    })
+    }),
   );
 
   sorted.forEach((unit, uIdx) => {
@@ -105,7 +104,12 @@ export const flattenChapters = (units) => {
 /**
  * Determine a chapter's status: 'completed' | 'current' | 'locked'
  */
-export const getChapterStatus = (progress, chapterId, allChaptersFlat, hasFullTrialAccess = false) => {
+export const getChapterStatus = (
+  progress,
+  chapterId,
+  allChaptersFlat,
+  hasFullTrialAccess = false,
+) => {
   const index = allChaptersFlat.findIndex((c) => c.chapterId === chapterId);
   if (index === -1) return hasFullTrialAccess ? 'current' : 'locked';
 

@@ -17,7 +17,10 @@ function RaceTrack({ cars, camera, myId, feedback, isMoving }) {
       <div className="mountains-bg" />
       <div className="trees-bg" />
       <div className="road">
-        <div className="finish-line-container" style={{ left: `${onScreen(RACE_LENGTH, camera)}%` }}>
+        <div
+          className="finish-line-container"
+          style={{ left: `${onScreen(RACE_LENGTH, camera)}%` }}
+        >
           <div className="finish-pole left-pole">
             <div className="finish-flag">🏁</div>
           </div>

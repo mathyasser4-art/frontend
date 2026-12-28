@@ -57,7 +57,10 @@ function BattleInvites() {
 
   if (!invitation || isInBattle) return null;
   return (
-    <aside className={`battle-invite ${isWorking || isPlaying(pathname) ? 'is-slim' : ''}`} role="alert">
+    <aside
+      className={`battle-invite ${isWorking || isPlaying(pathname) ? 'is-slim' : ''}`}
+      role="alert"
+    >
       <button
         type="button"
         className="battle-invite-close"

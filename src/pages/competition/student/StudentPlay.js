@@ -42,9 +42,7 @@ function StudentPlay({
   onFinish,
 }) {
   const { t } = useTranslation();
-  const [index, setIndex] = useState(() =>
-    Math.max(0, nextOpenQuestion(questions, answers, -1)),
-  );
+  const [index, setIndex] = useState(() => Math.max(0, nextOpenQuestion(questions, answers, -1)));
   const [draft, setDraft] = useState('');
   const leaving = useRef(null); // the short pause after choosing an answer
   const numbers = useRef(null);
@@ -116,7 +114,9 @@ function StudentPlay({
       if (event.target.classList?.contains('battle-answer')) return; // the box handles it
 
       if (isChoice(question)) {
-        const choices = question.wrongAnswer?.length ? question.wrongAnswer : question.wrongPicAnswer;
+        const choices = question.wrongAnswer?.length
+          ? question.wrongAnswer
+          : question.wrongPicAnswer;
         const place = '1234'.includes(event.key)
           ? Number(event.key) - 1
           : 'abcd'.indexOf(event.key.toLowerCase());

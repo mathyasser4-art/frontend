@@ -34,5 +34,10 @@ test('typed answers may use Arabic digits, spaces and any letter case', () => {
 });
 
 test('writes race times', () => {
-  expect([2140, 59940, 59960, 65300].map(formatRaceTime)).toEqual(['2.1s', '59.9s', '1:00.0', '1:05.3']);
+  expect([2140, 59940, 59960, 65300].map(formatRaceTime)).toEqual([
+    '2.1s',
+    '59.9s',
+    '1:00.0',
+    '1:05.3',
+  ]);
 });

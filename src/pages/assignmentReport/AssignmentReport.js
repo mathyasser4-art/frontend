@@ -1,26 +1,26 @@
-import React, { useState, useEffect } from 'react'
-import Navbar from '../../components/navbar/Navbar'
-import MobileNav from '../../components/mobileNav/MobileNav'
-import { useParams } from 'react-router-dom'
-import getAnswers from '../../api/assignment/getAnswers.api'
-import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
-import MathInput from "react-math-keyboard";
-import '../../reusable.css'
-import './AssignmentReport.css'
-import AIAssignmentInsights from '../../components/aiInsights/AIAssignmentInsights'
+import React, { useState, useEffect } from 'react';
+import Navbar from '../../components/navbar/Navbar';
+import MobileNav from '../../components/mobileNav/MobileNav';
+import { useParams } from 'react-router-dom';
+import getAnswers from '../../api/assignment/getAnswers.api';
+import DashboardLoading from '../../components/dashboardLoading/DashboardLoading';
+import MathInput from 'react-math-keyboard';
+import '../../reusable.css';
+import './AssignmentReport.css';
+import AIAssignmentInsights from '../../components/aiInsights/AIAssignmentInsights';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { readableQuestion } from '../../utils/questionText';
 
 function AssignmentReport() {
-  const [allAnswers, setAllAnswers] = useState([])
-  const [result, setResult] = useState('')
-  const [time, setTime] = useState('')
-  const [assignmentData, setAssignmentData] = useState()
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-  const { studentID, assignmentID } = useParams()
-  let number = 1
-  const isAuth = safeLocalStorage.getItem('O_authWEB')
+  const [allAnswers, setAllAnswers] = useState([]);
+  const [result, setResult] = useState('');
+  const [time, setTime] = useState('');
+  const [assignmentData, setAssignmentData] = useState();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const { studentID, assignmentID } = useParams();
+  let number = 1;
+  const isAuth = safeLocalStorage.getItem('O_authWEB');
 
   useEffect(() => {
     const handleGetAnswer = () => {
@@ -32,22 +32,29 @@ function AssignmentReport() {
         setError,
         setLoading,
         studentID,
-        assignmentID
-      )
-    }
-    if (isAuth) handleGetAnswer()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+        assignmentID,
+      );
+    };
+    if (isAuth) handleGetAnswer();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Fallback: if API didn't return time, try localStorage (written by MyTimer)
   useEffect(() => {
     if (!time) {
-      const stored = safeLocalStorage.getItem(`time:${assignmentID}`) || safeLocalStorage.getItem('time')
-      if (stored) setTime(stored)
+      const stored =
+        safeLocalStorage.getItem(`time:${assignmentID}`) || safeLocalStorage.getItem('time');
+      if (stored) setTime(stored);
     }
-  }, [time, assignmentID])
+  }, [time, assignmentID]);
 
   const formatTimeSpent = (timeStr) => {
-    if (!timeStr || timeStr === '0:00' || timeStr === '0 00' || timeStr === '00:00' || timeStr === '—') {
+    if (
+      !timeStr ||
+      timeStr === '0:00' ||
+      timeStr === '0 00' ||
+      timeStr === '00:00' ||
+      timeStr === '—'
+    ) {
       return 'Untimed';
     }
     if (timeStr.includes('m') || timeStr.includes('s')) return timeStr;
@@ -62,7 +69,6 @@ function AssignmentReport() {
     return timeStr;
   };
 
-
   return (
     <>
       <MobileNav role="Teacher" />
@@ -71,10 +77,11 @@ function AssignmentReport() {
         {loading ? (
           <DashboardLoading />
         ) : error ? (
-          <div className='d-flex justify-content-center'><div className="error">{error}</div></div>
+          <div className="d-flex justify-content-center">
+            <div className="error">{error}</div>
+          </div>
         ) : (
-          <div className='assignment-report-body'>
-
+          <div className="assignment-report-body">
             <table>
               <thead>
                 <tr>
@@ -90,34 +97,44 @@ function AssignmentReport() {
               </thead>
 
               <tbody>
-                {allAnswers?.map(item => {
+                {allAnswers?.map((item) => {
                   return (
                     <tr key={item._id}>
                       <td>{number++}</td>
                       <td>
-                        <div className='d-flex justify-content-center'>
-                          <p className='question-assignment-title' dir="auto">{readableQuestion(item.question)}</p>
+                        <div className="d-flex justify-content-center">
+                          <p className="question-assignment-title" dir="auto">
+                            {readableQuestion(item.question)}
+                          </p>
                         </div>
                       </td>
                       <td>
                         {item.firstAnswer ? (
                           <div className="mcq-answer assignment-report-answer">
                             <div className="mcq-answer-layout">
-                              <input className='d-none' type="radio" id="berries_1" value={item.firstAnswer} name="berries" />
+                              <input
+                                className="d-none"
+                                type="radio"
+                                id="berries_1"
+                                value={item.firstAnswer}
+                                name="berries"
+                              />
                               <MathInput size="small" initialLatex={item.firstAnswer} />
                               <div className="answer-layout"></div>
                             </div>
                           </div>
-                        ) : '-'}
+                        ) : (
+                          '-'
+                        )}
                       </td>
                       {/* <td>{item.secondAnswer ? ... : '-'}</td> */}
                       {/* {item?.stepsPic ? <td onClick={() => openModelAnswer(item.stepsPic)}><img src={item.stepsPic} alt=''></img></td> : <td>-</td>} */}
                       {item.isCorrect ? (
-                        <td className='success'>Success</td>
+                        <td className="success">Success</td>
                       ) : item.notAnswer ? (
-                        <td className='wrong'>Not Answered</td>
+                        <td className="wrong">Not Answered</td>
                       ) : (
-                        <td className='wrong'>Wrong</td>
+                        <td className="wrong">Wrong</td>
                       )}
                       <td>
                         {item.isCorrect
@@ -125,17 +142,18 @@ function AssignmentReport() {
                           : `-${item.questionPoints}`}
                       </td>
                     </tr>
-                  )
+                  );
                 })}
               </tbody>
-
             </table>
 
             {/* Keep these if you still want them below; otherwise you can remove this block */}
-            <div className='d-flex'>
+            <div className="d-flex">
               <div className="result d-flex align-items-center">
                 <h4>Result:</h4>
-                <p>{result}/{assignmentData?.totalPoints}</p>
+                <p>
+                  {result}/{assignmentData?.totalPoints}
+                </p>
               </div>
               <div className="timer d-flex align-items-center">
                 <h4>Time:</h4>
@@ -147,14 +165,11 @@ function AssignmentReport() {
             {allAnswers && allAnswers.length > 0 && (
               <AIAssignmentInsights allAnswers={allAnswers} timeSpent={time} />
             )}
-
           </div>
         )}
-
       </div>
-
     </>
-  )
+  );
 }
 
-export default AssignmentReport
+export default AssignmentReport;

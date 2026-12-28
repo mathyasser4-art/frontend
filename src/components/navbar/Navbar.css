@@ -42,14 +42,17 @@ nav .nav-container img {
   font-weight: 800 !important;
   color: #fff !important;
   border-radius: 12px !important;
-  background: linear-gradient(180deg, #00D2FF 0%, #008EB8 100%) !important; /* Glossy Cyan */
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #005F7A, 
+  background: linear-gradient(180deg, #00d2ff 0%, #008eb8 100%) !important; /* Glossy Cyan */
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #005f7a,
     0 6px 12px rgba(0, 210, 255, 0.25);
   border: none !important;
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -62,78 +65,84 @@ nav .nav-container img {
 
 @keyframes redPulseGlow {
   0% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.8), 0 4px 12px rgba(239, 68, 68, 0.4);
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0.8),
+      0 4px 12px rgba(239, 68, 68, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0), 0 4px 18px rgba(239, 68, 68, 0.6);
+    box-shadow:
+      0 0 0 12px rgba(239, 68, 68, 0),
+      0 4px 18px rgba(239, 68, 68, 0.6);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0), 0 4px 12px rgba(239, 68, 68, 0.4);
+    box-shadow:
+      0 0 0 0 rgba(239, 68, 68, 0),
+      0 4px 12px rgba(239, 68, 68, 0.4);
   }
 }
 
 .nav-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #005F7A, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #005f7a,
     0 8px 16px rgba(0, 210, 255, 0.35);
 }
 
 .nav-btn:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #005F7A, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #005f7a,
     0 2px 4px rgba(0, 210, 255, 0.25);
 }
 
 .nav-btn-signup {
-  background: linear-gradient(180deg, #FFA63D 0%, #D45D00 100%) !important; /* Glossy Orange */
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #9C4500, 
+  background: linear-gradient(180deg, #ffa63d 0%, #d45d00 100%) !important; /* Glossy Orange */
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #9c4500,
     0 6px 12px rgba(255, 166, 61, 0.25);
 }
 .nav-btn-signup:hover {
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #9C4500, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #9c4500,
     0 8px 16px rgba(255, 166, 61, 0.35);
 }
 .nav-btn-signup:active {
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #9C4500, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #9c4500,
     0 2px 4px rgba(255, 166, 61, 0.25);
 }
 
 .nav-btn-join {
-  background: linear-gradient(180deg, #FF85A2 0%, #E6005C 100%) !important; /* Glossy Pink */
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #9E003C, 
+  background: linear-gradient(180deg, #ff85a2 0%, #e6005c 100%) !important; /* Glossy Pink */
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #9e003c,
     0 6px 12px rgba(255, 133, 162, 0.25);
 }
 .nav-btn-join:hover {
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #9E003C, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #9e003c,
     0 8px 16px rgba(255, 133, 162, 0.35);
 }
 .nav-btn-join:active {
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #9E003C, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #9e003c,
     0 2px 4px rgba(255, 133, 162, 0.25);
 }
 
@@ -153,18 +162,21 @@ nav .nav-container img {
   padding: 0.45rem 1.2rem !important;
   margin-right: 0.6rem !important;
   height: 40px !important;
-  background: linear-gradient(180deg, #B388FF 0%, #6200EA 100%) !important; /* Glossy Purple */
+  background: linear-gradient(180deg, #b388ff 0%, #6200ea 100%) !important; /* Glossy Purple */
   color: white !important;
   font-weight: 800 !important;
   font-size: 12px !important;
   border-radius: 12px !important;
   cursor: pointer;
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #4300A3, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #4300a3,
     0 6px 12px rgba(179, 136, 255, 0.25);
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   text-decoration: none;
   text-transform: uppercase;
   border: none;
@@ -173,19 +185,19 @@ nav .nav-container img {
 .homework-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #4300A3, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #4300a3,
     0 8px 16px rgba(179, 136, 255, 0.35);
 }
 
 .homework-btn:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #4300A3, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #4300a3,
     0 2px 4px rgba(179, 136, 255, 0.2);
 }
 
@@ -198,18 +210,21 @@ nav .nav-container img {
   padding: 0.45rem 1.2rem !important;
   margin-right: 0.6rem !important;
   height: 40px !important;
-  background: linear-gradient(180deg, #00D2FF 0%, #008EB8 100%) !important; /* Glossy Cyan */
+  background: linear-gradient(180deg, #00d2ff 0%, #008eb8 100%) !important; /* Glossy Cyan */
   color: white !important;
   font-weight: 800 !important;
   font-size: 12px !important;
   border-radius: 12px !important;
   cursor: pointer;
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #005F7A, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #005f7a,
     0 6px 12px rgba(0, 210, 255, 0.25);
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   text-decoration: none;
   text-transform: uppercase;
   border: none;
@@ -218,19 +233,19 @@ nav .nav-container img {
 .teachers-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #005F7A, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #005f7a,
     0 8px 16px rgba(0, 210, 255, 0.35);
 }
 
 .teachers-btn:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #005F7A, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #005f7a,
     0 2px 4px rgba(0, 210, 255, 0.2);
 }
 
@@ -242,35 +257,38 @@ nav .nav-container img {
   gap: 0.4rem;
   padding: 0.45rem 1.2rem !important;
   height: 40px !important;
-  background: linear-gradient(180deg, #FFA63D 0%, #D45D00 100%) !important; /* Glossy Orange */
+  background: linear-gradient(180deg, #ffa63d 0%, #d45d00 100%) !important; /* Glossy Orange */
   color: white !important;
   font-weight: 800 !important;
   border-radius: 12px !important;
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #9C4500, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #9c4500,
     0 6px 12px rgba(255, 166, 61, 0.25);
   text-transform: uppercase;
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
 }
 
 .nav-btn-profile:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #9C4500, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #9c4500,
     0 8px 16px rgba(255, 166, 61, 0.35);
 }
 
 .nav-btn-profile:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #9C4500, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #9c4500,
     0 2px 4px rgba(255, 166, 61, 0.25);
 }
 
@@ -292,7 +310,7 @@ nav .nav-container img {
 }
 
 .nav-link:hover {
-  color: #FF6B6B;
+  color: #ff6b6b;
   transform: translateY(-2px);
 }
 
@@ -313,7 +331,7 @@ nav .nav-container img {
   left: 0;
   background: white;
   min-width: 180px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   border-radius: 12px;
   padding: 0.5rem 0;
   z-index: 1000;
@@ -332,7 +350,7 @@ nav .nav-container img {
 
 .dropdown-item:hover {
   background: #f8fafc;
-  color: #FF6B6B;
+  color: #ff6b6b;
 }
 
 /* Ensure bootstrap utility classes work or provide fallbacks if they don't exist */
@@ -389,7 +407,7 @@ nav .nav-container img {
     height: 85px !important;
   }
 
-  .gear{
+  .gear {
     display: none;
   }
 }
@@ -403,18 +421,21 @@ nav .nav-container img {
   padding: 0.45rem 1.2rem !important;
   margin-right: 0.6rem !important;
   height: 40px !important;
-  background: linear-gradient(180deg, #E040FB 0%, #8C00E0 100%) !important; /* Glossy Pink/Purple */
+  background: linear-gradient(180deg, #e040fb 0%, #8c00e0 100%) !important; /* Glossy Pink/Purple */
   color: white !important;
   font-weight: 800 !important;
   font-size: 12px !important;
   border-radius: 12px !important;
   cursor: pointer;
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #5E0096, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #5e0096,
     0 6px 12px rgba(224, 64, 251, 0.25);
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   text-decoration: none;
   text-transform: uppercase;
   border: none;
@@ -423,19 +444,19 @@ nav .nav-container img {
 .games-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #5E0096, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #5e0096,
     0 8px 16px rgba(224, 64, 251, 0.35);
 }
 
 .games-btn:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #5E0096, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #5e0096,
     0 2px 4px rgba(224, 64, 251, 0.2);
 }
 
@@ -448,18 +469,21 @@ nav .nav-container img {
   padding: 0.45rem 1.2rem !important;
   margin-right: 0.6rem !important;
   height: 40px !important;
-  background: linear-gradient(180deg, #10B981 0%, #047857 100%) !important; /* Glossy Green */
+  background: linear-gradient(180deg, #10b981 0%, #047857 100%) !important; /* Glossy Green */
   color: white !important;
   font-weight: 800 !important;
   font-size: 12px !important;
   border-radius: 12px !important;
   cursor: pointer;
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #024A35, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #024a35,
     0 6px 12px rgba(16, 185, 129, 0.25);
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   text-decoration: none;
   text-transform: uppercase;
   border: none;
@@ -468,19 +492,19 @@ nav .nav-container img {
 .create-homework-nav-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #024A35, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #024a35,
     0 8px 16px rgba(16, 185, 129, 0.35);
 }
 
 .create-homework-nav-btn:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #024A35, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #024a35,
     0 2px 4px rgba(16, 185, 129, 0.25);
 }
 
@@ -506,18 +530,21 @@ nav .nav-container img {
   padding: 0.4rem 0.8rem !important;
   margin-right: 0.5rem !important;
   height: 40px !important;
-  background: linear-gradient(180deg, #FF6B6B 0%, #C0392B 100%) !important; /* Glossy Red */
+  background: linear-gradient(180deg, #ff6b6b 0%, #c0392b 100%) !important; /* Glossy Red */
   color: white !important;
   font-weight: 800 !important;
   font-size: 10px !important;
   border-radius: 12px !important;
   cursor: pointer;
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.45), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 4px 0 #8B1A1A, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.45),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 4px 0 #8b1a1a,
     0 6px 12px rgba(255, 107, 107, 0.3);
-  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease, filter 0.15s ease;
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
   text-decoration: none;
   text-transform: uppercase;
   border: none;
@@ -527,19 +554,19 @@ nav .nav-container img {
 .create-battle-nav-btn:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.08);
-  box-shadow: 
-    inset 2px 3px 4px rgba(255, 255, 255, 0.5), 
-    inset -2px -3px 5px rgba(0, 0, 0, 0.4), 
-    0 6px 0 #8B1A1A, 
+  box-shadow:
+    inset 2px 3px 4px rgba(255, 255, 255, 0.5),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.4),
+    0 6px 0 #8b1a1a,
     0 8px 16px rgba(255, 107, 107, 0.4);
 }
 
 .create-battle-nav-btn:active {
   transform: translateY(3px) scale(0.97);
-  box-shadow: 
-    inset 1px 2px 2px rgba(255, 255, 255, 0.3), 
-    inset -1px -2px 3px rgba(0, 0, 0, 0.4), 
-    0 1px 0 #8B1A1A, 
+  box-shadow:
+    inset 1px 2px 2px rgba(255, 255, 255, 0.3),
+    inset -1px -2px 3px rgba(0, 0, 0, 0.4),
+    0 1px 0 #8b1a1a,
     0 2px 4px rgba(255, 107, 107, 0.25);
 }
 
@@ -584,7 +611,7 @@ nav .nav-container img {
     -webkit-backdrop-filter: blur(10px);
     padding: 1.5rem;
     border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     border: 2px solid #f1f5f9;
     gap: 0.8rem !important;
     z-index: 1000;
@@ -602,9 +629,9 @@ nav .nav-container img {
     width: 100% !important;
   }
 
-  .nav-right-side.mobile-open .homework-btn, 
-  .nav-right-side.mobile-open .teachers-btn, 
-  .nav-right-side.mobile-open .games-btn, 
+  .nav-right-side.mobile-open .homework-btn,
+  .nav-right-side.mobile-open .teachers-btn,
+  .nav-right-side.mobile-open .games-btn,
   .nav-right-side.mobile-open .create-homework-nav-btn,
   .nav-right-side.mobile-open .create-battle-nav-btn,
   .nav-right-side.mobile-open .nav-btn,
@@ -683,157 +710,163 @@ nav .nav-container img {
   }
 
   /* Proportional 3D shadow depths on small buttons */
-  .nav-btn, .teachers-btn {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #005F7A, 
+  .nav-btn,
+  .teachers-btn {
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #005f7a,
       0 4px 8px rgba(0, 210, 255, 0.25) !important;
   }
-  .nav-btn:hover, .teachers-btn:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #005F7A, 
+  .nav-btn:hover,
+  .teachers-btn:hover {
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #005f7a,
       0 5px 10px rgba(0, 210, 255, 0.35) !important;
   }
-  .nav-btn:active, .teachers-btn:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #005F7A, 
+  .nav-btn:active,
+  .teachers-btn:active {
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #005f7a,
       0 1.5px 2.5px rgba(0, 210, 255, 0.25) !important;
   }
 
   .create-battle-nav-btn {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #8B1A1A, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #8b1a1a,
       0 4px 8px rgba(255, 107, 107, 0.3) !important;
   }
   .create-battle-nav-btn:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #8B1A1A, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #8b1a1a,
       0 5px 10px rgba(255, 107, 107, 0.4) !important;
   }
   .create-battle-nav-btn:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.5px -0.5px 1px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #8B1A1A, 
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.5px -0.5px 1px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #8b1a1a,
       0 1.5px 2.5px rgba(255, 107, 107, 0.25) !important;
   }
 
-  .nav-btn-signup, .nav-btn-profile {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #9C4500, 
+  .nav-btn-signup,
+  .nav-btn-profile {
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #9c4500,
       0 4px 8px rgba(255, 166, 61, 0.25) !important;
   }
-  .nav-btn-signup:hover, .nav-btn-profile:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #9C4500, 
+  .nav-btn-signup:hover,
+  .nav-btn-profile:hover {
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #9c4500,
       0 5px 10px rgba(255, 166, 61, 0.35) !important;
   }
-  .nav-btn-signup:active, .nav-btn-profile:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #9C4500, 
+  .nav-btn-signup:active,
+  .nav-btn-profile:active {
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #9c4500,
       0 1.5px 2.5px rgba(255, 166, 61, 0.25) !important;
   }
 
   .nav-btn-join {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #9E003C, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #9e003c,
       0 4px 8px rgba(255, 133, 162, 0.25) !important;
   }
   .nav-btn-join:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #9E003C, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #9e003c,
       0 5px 10px rgba(255, 133, 162, 0.35) !important;
   }
   .nav-btn-join:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #9E003C, 
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #9e003c,
       0 1.5px 2.5px rgba(255, 133, 162, 0.25) !important;
   }
 
   .homework-btn {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #4300A3, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #4300a3,
       0 4px 8px rgba(179, 136, 255, 0.25) !important;
   }
   .homework-btn:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #4300A3, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #4300a3,
       0 5px 10px rgba(179, 136, 255, 0.35) !important;
   }
   .homework-btn:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #4300A3, 
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #4300a3,
       0 1.5px 2.5px rgba(179, 136, 255, 0.2) !important;
   }
 
   .games-btn {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #5E0096, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #5e0096,
       0 4px 8px rgba(224, 64, 251, 0.25) !important;
   }
   .games-btn:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #5E0096, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #5e0096,
       0 5px 10px rgba(224, 64, 251, 0.35) !important;
   }
   .games-btn:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #5E0096, 
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #5e0096,
       0 1.5px 2.5px rgba(224, 64, 251, 0.2) !important;
   }
 
   .create-homework-nav-btn {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 2.5px 0 #024A35, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.45),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 2.5px 0 #024a35,
       0 4px 8px rgba(16, 185, 129, 0.25) !important;
   }
   .create-homework-nav-btn:hover {
-    box-shadow: 
-      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5), 
-      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4), 
-      0 3.5px 0 #024A35, 
+    box-shadow:
+      inset 1.5px 2px 2.5px rgba(255, 255, 255, 0.5),
+      inset -1.5px -2px 3px rgba(0, 0, 0, 0.4),
+      0 3.5px 0 #024a35,
       0 5px 10px rgba(16, 185, 129, 0.35) !important;
   }
   .create-homework-nav-btn:active {
-    box-shadow: 
-      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3), 
-      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4), 
-      0 0.8px 0 #024A35, 
+    box-shadow:
+      inset 0.8px 1px 1px rgba(255, 255, 255, 0.3),
+      inset -0.8px -1px 2px rgba(0, 0, 0, 0.4),
+      0 0.8px 0 #024a35,
       0 1.5px 2.5px rgba(16, 185, 129, 0.25) !important;
   }
 }
@@ -922,7 +955,9 @@ nav .nav-container img {
   box-shadow: 0 4px 14px rgba(236, 72, 153, 0.35) !important;
   border: none !important;
   cursor: pointer !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
   text-decoration: none !important;
   white-space: nowrap !important;
 }

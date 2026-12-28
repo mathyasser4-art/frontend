@@ -6,17 +6,17 @@ class SoundEffects {
     this.soundPaths = {
       click: '/audio/click.mp3',
       correct: '/audio/correct.mp3',
-      wrong: '/audio/wrong.mp3'
+      wrong: '/audio/wrong.mp3',
     };
-    
+
     // AudioBuffers for instant playback
     this.buffers = {};
-    
+
     // Default volumes (further reduced as requested)
     this.defaultVolumes = {
-      click: 0.08,      // Further reduced for navigation clicks
-      correct: 0.12,    // Quieter correct sound
-      wrong: 0.12       // Quieter wrong sound
+      click: 0.08, // Further reduced for navigation clicks
+      correct: 0.12, // Quieter correct sound
+      wrong: 0.12, // Quieter wrong sound
     };
 
     // Ambient soundscape reference
@@ -29,7 +29,7 @@ class SoundEffects {
     this.audioContext = null;
     this.isReady = false;
     this.isLoading = false;
-    
+
     // Unlock audio on first user interaction (required for mobile)
     this.setupAudioUnlock();
   }
@@ -276,7 +276,7 @@ class SoundEffects {
       const ctx = this.audioContext;
       const baseTime = ctx.currentTime;
       // C5, E5, G5, C6 (Tropical island arpeggio)
-      const notes = [523.25, 659.25, 783.99, 1046.50];
+      const notes = [523.25, 659.25, 783.99, 1046.5];
 
       notes.forEach((freq, idx) => {
         const noteTime = baseTime + idx * 0.07;
@@ -314,15 +314,21 @@ class SoundEffects {
       const output = noiseBuffer.getChannelData(0);
 
       // Pink/Brown noise calculation for smooth ocean waves
-      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      let b0 = 0,
+        b1 = 0,
+        b2 = 0,
+        b3 = 0,
+        b4 = 0,
+        b5 = 0,
+        b6 = 0;
       for (let i = 0; i < bufferSize; i++) {
         const white = Math.random() * 2 - 1;
         b0 = 0.99886 * b0 + white * 0.0555179;
         b1 = 0.99332 * b1 + white * 0.0750759;
-        b2 = 0.96900 * b2 + white * 0.1538520;
-        b3 = 0.86650 * b3 + white * 0.3104856;
-        b4 = 0.55000 * b4 + white * 0.5329522;
-        b5 = -0.7616 * b5 - white * 0.0168980;
+        b2 = 0.969 * b2 + white * 0.153852;
+        b3 = 0.8665 * b3 + white * 0.3104856;
+        b4 = 0.55 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.016898;
         output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
         b6 = white * 0.115926;
       }
@@ -351,7 +357,10 @@ class SoundEffects {
       // Master ambient gain node with gentle fade-in
       const masterAmbienceGain = ctx.createGain();
       masterAmbienceGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-      masterAmbienceGain.gain.exponentialRampToValueAtTime(Math.max(0.0001, targetVolume), ctx.currentTime + 1.2);
+      masterAmbienceGain.gain.exponentialRampToValueAtTime(
+        Math.max(0.0001, targetVolume),
+        ctx.currentTime + 1.2,
+      );
 
       noiseSource.connect(waveFilter);
       waveFilter.connect(masterAmbienceGain);
@@ -435,7 +444,7 @@ class SoundEffects {
       // Stereo panning across the island canopy
       if (ctx.createStereoPanner) {
         const panner = ctx.createStereoPanner();
-        panner.pan.setValueAtTime((Math.random() * 1.4) - 0.7, baseTime);
+        panner.pan.setValueAtTime(Math.random() * 1.4 - 0.7, baseTime);
         master.connect(panner);
         panner.connect(ctx.destination);
       } else {
@@ -446,7 +455,7 @@ class SoundEffects {
         // Motif 0: Double sweet chirp ("tweet-tweet!")
         const chirps = [
           { start: 0, dur: 0.08, f0: 3100, f1: 4300, f2: 3600 },
-          { start: 0.12, dur: 0.09, f0: 3400, f1: 4700, f2: 3900 }
+          { start: 0.12, dur: 0.09, f0: 3400, f1: 4700, f2: 3900 },
         ];
 
         chirps.forEach(({ start, dur, f0, f1, f2 }) => {
@@ -474,7 +483,7 @@ class SoundEffects {
         const notes = [
           { start: 0, dur: 0.065, f0: 2900, f1: 3800 },
           { start: 0.08, dur: 0.065, f0: 3600, f1: 4400 },
-          { start: 0.16, dur: 0.085, f0: 4400, f1: 3300 }
+          { start: 0.16, dur: 0.085, f0: 4400, f1: 3300 },
         ];
 
         notes.forEach(({ start, dur, f0, f1 }) => {
@@ -552,7 +561,10 @@ class SoundEffects {
       // Stereo positioning (slightly off-center in the deep jungle)
       if (ctx.createStereoPanner) {
         const panner = ctx.createStereoPanner();
-        panner.pan.setValueAtTime((Math.random() > 0.5 ? 1 : -1) * (0.3 + Math.random() * 0.4), now);
+        panner.pan.setValueAtTime(
+          (Math.random() > 0.5 ? 1 : -1) * (0.3 + Math.random() * 0.4),
+          now,
+        );
         master.connect(panner);
         panner.connect(ctx.destination);
       } else {
@@ -634,7 +646,7 @@ class SoundEffects {
 
       if (ctx.createStereoPanner) {
         const panner = ctx.createStereoPanner();
-        panner.pan.setValueAtTime((Math.random() * 1.2) - 0.6, baseTime);
+        panner.pan.setValueAtTime(Math.random() * 1.2 - 0.6, baseTime);
         master.connect(panner);
         panner.connect(ctx.destination);
       } else {
@@ -646,7 +658,7 @@ class SoundEffects {
         { start: 0, dur: 0.065, f0: 490, f1: 660 },
         { start: 0.11, dur: 0.065, f0: 530, f1: 720 },
         { start: 0.23, dur: 0.075, f0: 690, f1: 940 },
-        { start: 0.35, dur: 0.085, f0: 740, f1: 1010 }
+        { start: 0.35, dur: 0.085, f0: 740, f1: 1010 },
       ];
 
       calls.forEach(({ start, dur, f0, f1 }) => {
@@ -693,7 +705,7 @@ class SoundEffects {
 
       if (ctx.createStereoPanner) {
         const panner = ctx.createStereoPanner();
-        panner.pan.setValueAtTime((Math.random() * 1.4) - 0.7, baseTime);
+        panner.pan.setValueAtTime(Math.random() * 1.4 - 0.7, baseTime);
         master.connect(panner);
         panner.connect(ctx.destination);
       } else {
@@ -702,7 +714,7 @@ class SoundEffects {
 
       const squawks = [
         { start: 0, dur: 0.11, f0: 1650, f1: 1100 },
-        { start: 0.16, dur: 0.14, f0: 1850, f1: 1200 }
+        { start: 0.16, dur: 0.14, f0: 1850, f1: 1200 },
       ];
 
       squawks.forEach(({ start, dur, f0, f1 }) => {
@@ -772,25 +784,25 @@ class SoundEffects {
 
   // Special softer, lower-pitched sound for number/button clicks
   playNumberClick() {
-    this.playSoundWithOptions('click', { 
-      playbackRate: 0.75, 
-      volume: 0.08     // Even quieter for keyboard numbers
+    this.playSoundWithOptions('click', {
+      playbackRate: 0.75,
+      volume: 0.08, // Even quieter for keyboard numbers
     });
   }
 
   // Ending sound when exam finishes (simpler and quieter)
   playEndSound() {
-    this.playSoundWithOptions('click', { 
-      playbackRate: 0.8,   // Higher pitch for simpler sound
-      volume: 0.08         // Much quieter ending sound
+    this.playSoundWithOptions('click', {
+      playbackRate: 0.8, // Higher pitch for simpler sound
+      volume: 0.08, // Much quieter ending sound
     });
   }
 
   // Winning/success sound when results appear (quieter and simpler)
   playWinSound() {
-    this.playSoundWithOptions('correct', { 
+    this.playSoundWithOptions('correct', {
       playbackRate: 1.0,
-      volume: 0.1      // Much quieter win sound
+      volume: 0.1, // Much quieter win sound
     });
   }
 
@@ -827,10 +839,7 @@ class SoundEffects {
       return;
     }
 
-    const {
-      playbackRate = 1.0,
-      volume = null
-    } = options;
+    const { playbackRate = 1.0, volume = null } = options;
 
     try {
       // Create buffer source
@@ -856,7 +865,7 @@ class SoundEffects {
 
   setVolume(volume) {
     // Update default volumes for all sounds (volume should be between 0 and 1)
-    Object.keys(this.defaultVolumes).forEach(key => {
+    Object.keys(this.defaultVolumes).forEach((key) => {
       this.defaultVolumes[key] = volume;
     });
   }
@@ -896,6 +905,6 @@ export const useSoundEffect = () => {
     playMascotHop: () => soundEffects.playMascotHop(),
     playTikiFanfare: () => soundEffects.playTikiFanfare(),
     startIslandAmbience: () => soundEffects.startIslandAmbience(),
-    stopIslandAmbience: () => soundEffects.stopIslandAmbience()
+    stopIslandAmbience: () => soundEffects.stopIslandAmbience(),
   };
 };

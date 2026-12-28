@@ -27,7 +27,7 @@ const QuestionPdfNoterModal = ({
   onClose,
   onSaveToBox,
   onOpenBox,
-  savedNotesCount = 0
+  savedNotesCount = 0,
 }) => {
   const canvasRef = useRef(null);
   const workspaceRef = useRef(null);
@@ -173,8 +173,14 @@ const QuestionPdfNoterModal = ({
     // Arrowhead
     ctx.beginPath();
     ctx.moveTo(toX, toY);
-    ctx.lineTo(toX - headlen * Math.cos(angle - Math.PI / 6), toY - headlen * Math.sin(angle - Math.PI / 6));
-    ctx.lineTo(toX - headlen * Math.cos(angle + Math.PI / 6), toY - headlen * Math.sin(angle + Math.PI / 6));
+    ctx.lineTo(
+      toX - headlen * Math.cos(angle - Math.PI / 6),
+      toY - headlen * Math.sin(angle - Math.PI / 6),
+    );
+    ctx.lineTo(
+      toX - headlen * Math.cos(angle + Math.PI / 6),
+      toY - headlen * Math.sin(angle + Math.PI / 6),
+    );
     ctx.closePath();
     ctx.fill();
   };
@@ -186,7 +192,7 @@ const QuestionPdfNoterModal = ({
     const rect = canvas.getBoundingClientRect();
     return {
       x: e.clientX - rect.left,
-      y: e.clientY - rect.top
+      y: e.clientY - rect.top,
     };
   };
 
@@ -201,7 +207,7 @@ const QuestionPdfNoterModal = ({
         tool: activeTool,
         color: selectedColor,
         width: lineWidth,
-        points: [coords]
+        points: [coords],
       };
       setCurrentStroke(newStroke);
     } else {
@@ -211,7 +217,7 @@ const QuestionPdfNoterModal = ({
         color: selectedColor,
         width: lineWidth,
         start: coords,
-        end: coords
+        end: coords,
       };
       setCurrentStroke(newStroke);
     }
@@ -226,7 +232,7 @@ const QuestionPdfNoterModal = ({
     if (activeTool === 'pen' || activeTool === 'eraser') {
       const updatedStroke = {
         ...currentStroke,
-        points: [...currentStroke.points, coords]
+        points: [...currentStroke.points, coords],
       };
       setCurrentStroke(updatedStroke);
 
@@ -236,7 +242,7 @@ const QuestionPdfNoterModal = ({
       // Real-time preview of shape
       const updatedStroke = {
         ...currentStroke,
-        end: coords
+        end: coords,
       };
       setCurrentStroke(updatedStroke);
 
@@ -293,7 +299,7 @@ const QuestionPdfNoterModal = ({
             img.onerror = resolve;
             setTimeout(resolve, 2000);
           });
-        })
+        }),
       );
 
       // Brief settle for KaTeX / layout rendering
@@ -319,7 +325,7 @@ const QuestionPdfNoterModal = ({
         height: targetHeight,
         ignoreElements: (element) => {
           return element.classList && element.classList.contains('pdf-drawing-canvas');
-        }
+        },
       });
 
       // Restore scroll position
@@ -345,7 +351,7 @@ const QuestionPdfNoterModal = ({
           0,
           0,
           finalCanvas.width,
-          finalCanvas.height
+          finalCanvas.height,
         );
       }
 
@@ -374,7 +380,7 @@ const QuestionPdfNoterModal = ({
         examTitle,
         imageData: imgData,
         timestamp: new Date().toISOString(),
-        hasDrawing: strokes.length > 0
+        hasDrawing: strokes.length > 0,
       };
 
       if (onSaveToBox) {
@@ -400,7 +406,9 @@ const QuestionPdfNoterModal = ({
         return;
       }
 
-      const cleanTitle = (examTitle || 'Question').replace(/[^a-zA-Z0-9_\- ]/g, '').replace(/\s+/g, '_');
+      const cleanTitle = (examTitle || 'Question')
+        .replace(/[^a-zA-Z0-9_\- ]/g, '')
+        .replace(/\s+/g, '_');
       const filename = `Question_${questionIndex + 1}_${cleanTitle}_Solution.png`;
 
       const link = document.createElement('a');
@@ -440,7 +448,7 @@ const QuestionPdfNoterModal = ({
         orientation: isLandscape ? 'landscape' : 'portrait',
         unit: 'px',
         format: [imgProps.width, imgProps.height],
-        hotfixes: ['px_scaling']
+        hotfixes: ['px_scaling'],
       });
 
       pdf.addImage(imgData, 'PNG', 0, 0, imgProps.width, imgProps.height, undefined, 'SLOW');
@@ -532,7 +540,10 @@ const QuestionPdfNoterModal = ({
                 <div
                   key={c.hex}
                   className={`pdf-color-dot ${selectedColor === c.hex ? 'active' : ''}`}
-                  style={{ background: c.hex, boxShadow: c.hex === '#ffffff' ? 'inset 0 0 0 1px #cbd5e1' : undefined }}
+                  style={{
+                    background: c.hex,
+                    boxShadow: c.hex === '#ffffff' ? 'inset 0 0 0 1px #cbd5e1' : undefined,
+                  }}
                   onClick={() => {
                     setSelectedColor(c.hex);
                     if (activeTool === 'eraser') setActiveTool('pen');
@@ -608,7 +619,15 @@ const QuestionPdfNoterModal = ({
                 <div className="pdf-noter-q-num">
                   <span>Question #{questionIndex + 1}</span>
                   {question?.typeOfAnswer && (
-                    <span style={{ fontSize: '11px', color: '#64748b', background: '#e2e8f0', padding: '2px 8px', borderRadius: '4px' }}>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        color: '#64748b',
+                        background: '#e2e8f0',
+                        padding: '2px 8px',
+                        borderRadius: '4px',
+                      }}
+                    >
                       {question.typeOfAnswer}
                     </span>
                   )}
@@ -624,7 +643,9 @@ const QuestionPdfNoterModal = ({
               {/* Question Text */}
               <div
                 className="pdf-noter-q-text question-html-clean"
-                dangerouslySetInnerHTML={{ __html: renderLatexInHtml(readableQuestion(question?.question)) }}
+                dangerouslySetInnerHTML={{
+                  __html: renderLatexInHtml(readableQuestion(question?.question)),
+                }}
               />
 
               {/* Question Picture */}
@@ -639,7 +660,9 @@ const QuestionPdfNoterModal = ({
                 <div className="pdf-noter-choices-grid">
                   {(question.wrongAnswer || []).slice(0, 4).map((choice, idx) => (
                     <div key={idx} className="pdf-noter-choice-card">
-                      <span className="pdf-noter-choice-letter">{String.fromCharCode(65 + idx)}</span>
+                      <span className="pdf-noter-choice-letter">
+                        {String.fromCharCode(65 + idx)}
+                      </span>
                       <span
                         className="question-html-clean"
                         dangerouslySetInnerHTML={{ __html: renderLatexInHtml(choice) }}
@@ -653,7 +676,10 @@ const QuestionPdfNoterModal = ({
               <div className="pdf-noter-whiteboard-area">
                 <div className="pdf-noter-whiteboard-guide">
                   <i className="fa-solid fa-pen"></i>
-                  <span>Teacher Solution &amp; Working Area (write steps, formulas, and final answers here)</span>
+                  <span>
+                    Teacher Solution &amp; Working Area (write steps, formulas, and final answers
+                    here)
+                  </span>
                 </div>
               </div>
             </div>

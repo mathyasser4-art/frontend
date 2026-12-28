@@ -68,7 +68,9 @@ function StudentReport({ competition, player, onClose }) {
                     {row.picture && <img src={row.picture} alt="" />}
                     <span dir="auto">{row.text}</span>
                   </td>
-                  <td className={{ right: 'is-good', wrong: 'is-bad', open: 'is-muted' }[row.state]}>
+                  <td
+                    className={{ right: 'is-good', wrong: 'is-bad', open: 'is-muted' }[row.state]}
+                  >
                     <Value value={row.studentAnswer} /> {{ right: '✓', wrong: '✗' }[row.state]}
                   </td>
                   <td>

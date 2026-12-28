@@ -173,12 +173,15 @@ function MathRacer() {
           LOADING_MS + (index + 1) * LIGHT_MS,
         ),
       );
-      later(() => {
-        setLight(0);
-        playGreenLight();
-        startedAt.current = performance.now();
-        setStage('playing');
-      }, LOADING_MS + 3 * LIGHT_MS);
+      later(
+        () => {
+          setLight(0);
+          playGreenLight();
+          startedAt.current = performance.now();
+          setStage('playing');
+        },
+        LOADING_MS + 3 * LIGHT_MS,
+      );
     },
     [later, stopTimers],
   );
@@ -202,7 +205,11 @@ function MathRacer() {
   useEffect(() => {
     if (isHost) {
       updateRoom({
-        info: { worksheetName: worksheet?.name, available: worksheet?.questions.length, questionCount },
+        info: {
+          worksheetName: worksheet?.name,
+          available: worksheet?.questions.length,
+          questionCount,
+        },
         isSpectator: !isDriving,
       });
     }
@@ -352,9 +359,24 @@ function MathRacer() {
   const cars =
     gameMode === 'single'
       ? [
-          { ...BOTS[0], id: 'bot1', name: t('mathRacer.bot', { number: 1 }), distance: botDistances[0] },
-          { id: myId, name: t('mathRacer.you'), color: carColor || DEFAULT_COLOR, distance: myDistance },
-          { ...BOTS[1], id: 'bot2', name: t('mathRacer.bot', { number: 2 }), distance: botDistances[1] },
+          {
+            ...BOTS[0],
+            id: 'bot1',
+            name: t('mathRacer.bot', { number: 1 }),
+            distance: botDistances[0],
+          },
+          {
+            id: myId,
+            name: t('mathRacer.you'),
+            color: carColor || DEFAULT_COLOR,
+            distance: myDistance,
+          },
+          {
+            ...BOTS[1],
+            id: 'bot2',
+            name: t('mathRacer.bot', { number: 2 }),
+            distance: botDistances[1],
+          },
         ]
       : racers
           .filter((racer) => !racer.isSpectator && (stage === 'lobby' || racer.isInRace))
@@ -713,11 +735,7 @@ function MathRacer() {
                   <Users size={20} /> {t('mathRacer.backToLobby')}
                 </button>
               )}
-              <button
-                type="button"
-                className="menu-btn"
-                onClick={isHost ? closeRoom : toMenu}
-              >
+              <button type="button" className="menu-btn" onClick={isHost ? closeRoom : toMenu}>
                 {t('mathRacer.menu')}
               </button>
             </div>

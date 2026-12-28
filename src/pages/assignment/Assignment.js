@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
-import logo from '../../logo.png'
-import avatarExam from '../../img/avatar-exam.png'
+import logo from '../../logo.png';
+import avatarExam from '../../img/avatar-exam.png';
 import QuestionLoading from '../../components/questionLoading/QuestionLoading';
 import NotLogin from '../../components/notLogin/NotLogin';
 import Navbar from '../../components/navbar/Navbar';
@@ -12,9 +12,9 @@ import MyTimer from '../../components/timer/Timer';
 import AbacusSimulator from '../../components/abacus/AbacusSimulator';
 import soundEffects from '../../utils/soundEffects';
 import { ArrowRight, Maximize2, Minimize2, X, Printer, FileText } from 'lucide-react';
-import '../../reusable.css'
-import '../question/Question.css'
-import './Assignment.css'
+import '../../reusable.css';
+import '../question/Question.css';
+import './Assignment.css';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { safeLocalStorage } from '../../utils/safeStorage';
@@ -36,29 +36,29 @@ function Assignment() {
   const [flashSpeed, setFlashSpeed] = useState(1.0); // Default 1 second
   const [hasFlashedOnce, setHasFlashedOnce] = useState(false); // Track if flashing has started at least once
 
-  const [questionData, setQuestionData] = useState()
-  const [thisQuestion, setThisQuestion] = useState()
-  const [numberOfQuestion, setNumberOfQuestion] = useState([])
-  const [thisQuestionNumber, setThisQuestionNumber] = useState()
-  const [loading, setLoading] = useState(true)
-  const [, setResultLoading] = useState(false)
-  const [stopTimer, setStopTimer] = useState(false)
-  const [, setIsCheckingAnswers] = useState(false)
-  const [showCheckingOverlay, setShowCheckingOverlay] = useState(false)
-  const [totalSummation, setTotalSummation] = useState(0)
-  const [answer, setAnswer] = useState('')
-  const [error, setError] = useState(null)
-  const [operationError, setOperationError] = useState(null)
-  const [resultError, setResultError] = useState(null)
-  const [result, setResult] = useState()
-  const [, setImage] = useState('')
-  const { assignmentID } = useParams()
+  const [questionData, setQuestionData] = useState();
+  const [thisQuestion, setThisQuestion] = useState();
+  const [numberOfQuestion, setNumberOfQuestion] = useState([]);
+  const [thisQuestionNumber, setThisQuestionNumber] = useState();
+  const [loading, setLoading] = useState(true);
+  const [, setResultLoading] = useState(false);
+  const [stopTimer, setStopTimer] = useState(false);
+  const [, setIsCheckingAnswers] = useState(false);
+  const [showCheckingOverlay, setShowCheckingOverlay] = useState(false);
+  const [totalSummation, setTotalSummation] = useState(0);
+  const [answer, setAnswer] = useState('');
+  const [error, setError] = useState(null);
+  const [operationError, setOperationError] = useState(null);
+  const [resultError, setResultError] = useState(null);
+  const [result, setResult] = useState();
+  const [, setImage] = useState('');
+  const { assignmentID } = useParams();
 
   // Store the formatted finish time (mm:ss)
-  const [timeSpent, setTimeSpent] = useState('')
+  const [timeSpent, setTimeSpent] = useState('');
 
   // Track if exam was completed
-  const [examCompleted, setExamCompleted] = useState(false)
+  const [examCompleted, setExamCompleted] = useState(false);
 
   const [flaggedQuestions, setFlaggedQuestions] = useState({});
   const [showReportDropdown, setShowReportDropdown] = useState(false);
@@ -72,19 +72,19 @@ function Assignment() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'authrization': `pracYas09${safeLocalStorage.getItem('O_authWEB')}`
+          authrization: `pracYas09${safeLocalStorage.getItem('O_authWEB')}`,
         },
         body: JSON.stringify({
           questionID: thisQuestion._id,
           issueType: issueType,
-          teacherComment: `Reported as ${issueType} by teacher in assignment`
-        })
+          teacherComment: `Reported as ${issueType} by teacher in assignment`,
+        }),
       });
       const data = await response.json();
       if (data.message === 'success') {
-        setFlaggedQuestions(prev => ({
+        setFlaggedQuestions((prev) => ({
           ...prev,
-          [thisQuestion._id]: data.status === 'reported' ? issueType : null
+          [thisQuestion._id]: data.status === 'reported' ? issueType : null,
         }));
       }
     } catch (err) {
@@ -103,16 +103,14 @@ function Assignment() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-
   // Attempt tracking
-  const [currentAttempt, setCurrentAttempt] = useState(null)
-  const [totalAttempts, setTotalAttempts] = useState(null)
-  const [remainingAttempts, setRemainingAttempts] = useState(null)
+  const [currentAttempt, setCurrentAttempt] = useState(null);
+  const [totalAttempts, setTotalAttempts] = useState(null);
+  const [remainingAttempts, setRemainingAttempts] = useState(null);
 
   // Resume dialog state
-  const [showResumeDialog, setShowResumeDialog] = useState(false)
-  const [savedProgressData, setSavedProgressData] = useState(null)
-
+  const [showResumeDialog, setShowResumeDialog] = useState(false);
+  const [savedProgressData, setSavedProgressData] = useState(null);
 
   const isAuth = safeLocalStorage.getItem('O_authWEB');
   const role = safeLocalStorage.getItem('auth_role');
@@ -143,7 +141,7 @@ function Assignment() {
     const audio = audioRef.current;
     if (!audio) return;
     const handleUserInteraction = () => {
-      audio.play().catch(error => console.error('Background audio playback failed:', error));
+      audio.play().catch((error) => console.error('Background audio playback failed:', error));
       document.removeEventListener('click', handleUserInteraction);
       document.removeEventListener('keydown', handleUserInteraction);
     };
@@ -160,16 +158,16 @@ function Assignment() {
   }, []);
   // --- End Sound Additions ---
 
-// Detect mobile for fullscreen mode
+  // Detect mobile for fullscreen mode
   useEffect(() => {
     const checkMobile = () => {
       const mobileWidth = window.innerWidth <= 992;
       setIsMobile(mobileWidth);
     };
-    
+
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    
+
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
@@ -179,7 +177,8 @@ function Assignment() {
       // Only show warning if exam is not completed
       if (!examCompleted) {
         e.preventDefault();
-        e.returnValue = 'Are you sure you want to leave this page? If you leave, no score will be recorded for you and you will not be able to start this assignment again.';
+        e.returnValue =
+          'Are you sure you want to leave this page? If you leave, no score will be recorded for you and you will not be able to start this assignment again.';
         return e.returnValue;
       }
     };
@@ -217,7 +216,7 @@ function Assignment() {
       flashSpeed,
       currentAttempt,
       totalAttempts,
-      remainingAttempts
+      remainingAttempts,
     };
 
     try {
@@ -226,7 +225,21 @@ function Assignment() {
       console.warn('Failed to save assignment progress:', e);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
-  }, [questionData, thisQuestionNumber, answer, examCompleted, assignmentID, time, totalTime, totalSummation, forceFlashMode, flashSpeed, currentAttempt, totalAttempts, remainingAttempts]);
+  }, [
+    questionData,
+    thisQuestionNumber,
+    answer,
+    examCompleted,
+    assignmentID,
+    time,
+    totalTime,
+    totalSummation,
+    forceFlashMode,
+    flashSpeed,
+    currentAttempt,
+    totalAttempts,
+    remainingAttempts,
+  ]);
 
   // ============================================================
   // PHONE SHUTDOWN RECOVERY: Detect app background/kill
@@ -245,7 +258,7 @@ function Assignment() {
           // Calculate elapsed seconds so far for accurate time reporting on restore
           let elapsedSecs = 0;
           if (totalTime > 0 && remainingSecs !== null) {
-            elapsedSecs = Math.max(0, (totalTime * 60) - remainingSecs);
+            elapsedSecs = Math.max(0, totalTime * 60 - remainingSecs);
           }
 
           const progress = {
@@ -264,7 +277,7 @@ function Assignment() {
             flashSpeed,
             currentAttempt,
             totalAttempts,
-            remainingAttempts
+            remainingAttempts,
           };
           try {
             safeLocalStorage.setItem(progressKey, JSON.stringify(progress));
@@ -281,7 +294,17 @@ function Assignment() {
       document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only when these values change
-  }, [examCompleted, questionData, thisQuestionNumber, answer, assignmentID, time, totalTime, timeSpent, getRealElapsedTime]);
+  }, [
+    examCompleted,
+    questionData,
+    thisQuestionNumber,
+    answer,
+    assignmentID,
+    time,
+    totalTime,
+    timeSpent,
+    getRealElapsedTime,
+  ]);
 
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -296,20 +319,18 @@ function Assignment() {
 
   const translateNumbers = (text, toArabic) => {
     if (!toArabic || text == null) return text;
-    return String(text).replace(/[0-9]/g, d => arabicDigits[parseInt(d, 10)]);
+    return String(text).replace(/[0-9]/g, (d) => arabicDigits[parseInt(d, 10)]);
   };
-
-  
 
   // NEW: PDF download function
   const downloadPDF = () => {
     const input = document.querySelector('.result-popup-container');
-    
+
     html2canvas(input, {
       scale: 2, // Higher quality
       useCORS: true,
       logging: false,
-      backgroundColor: '#ffffff'
+      backgroundColor: '#ffffff',
     }).then((canvas) => {
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF('p', 'mm', 'a4');
@@ -317,12 +338,12 @@ function Assignment() {
       const pageHeight = 280; // A4 height in mm (with margins)
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
       let heightLeft = imgHeight;
-      
+
       let position = 10; // Start 10mm from top
-      
+
       pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
       heightLeft -= pageHeight;
-      
+
       // Add new page if content is too long
       while (heightLeft >= 0) {
         position = heightLeft - imgHeight;
@@ -330,7 +351,7 @@ function Assignment() {
         pdf.addImage(imgData, 'PNG', 10, position, imgWidth, imgHeight);
         heightLeft -= pageHeight;
       }
-      
+
       // Download the PDF with timestamp
       const timestamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
       pdf.save(`exam-result-${assignmentID}-${timestamp}.pdf`);
@@ -342,9 +363,13 @@ function Assignment() {
 
     const grid = parseAbacusGrid(question?.question);
     if (grid) {
-      rawLines.push(...grid.map(row => `${rowOp(row)} ${rowVal(row)}`.trim()));
+      rawLines.push(...grid.map((row) => `${rowOp(row)} ${rowVal(row)}`.trim()));
     } else if (question?.question) {
-      rawLines.push(...String(formatQuestionText(question.question)).split('\n').filter(line => line.trim()));
+      rawLines.push(
+        ...String(formatQuestionText(question.question))
+          .split('\n')
+          .filter((line) => line.trim()),
+      );
     }
 
     if (question?.typeOfAnswer === 'MCQ' && Array.isArray(question?.wrongAnswer)) {
@@ -362,7 +387,7 @@ function Assignment() {
       rawLines.push('[This question includes an image in the app view.]');
     }
 
-    return rawLines.flatMap(line => pdf.splitTextToSize(String(line), maxWidth));
+    return rawLines.flatMap((line) => pdf.splitTextToSize(String(line), maxWidth));
   };
 
   const downloadWorksheetPDF = () => {
@@ -374,7 +399,7 @@ function Assignment() {
     const pageWidth = pdf.internal.pageSize.getWidth();
     const pageHeight = pdf.internal.pageSize.getHeight();
     const marginX = 14;
-    const maxWidth = pageWidth - (marginX * 2);
+    const maxWidth = pageWidth - marginX * 2;
 
     const drawHeader = (pdfInstance, isFirstPage = false) => {
       // Draw logo at top-right
@@ -385,7 +410,7 @@ function Assignment() {
       try {
         pdfInstance.addImage(logo, 'PNG', logoX, logoY, logoWidth, logoHeight);
       } catch (err) {
-        console.error("Failed to add logo to PDF", err);
+        console.error('Failed to add logo to PDF', err);
       }
 
       if (isFirstPage) {
@@ -399,13 +424,17 @@ function Assignment() {
         pdfInstance.setFont('helvetica', 'normal');
         pdfInstance.setFontSize(10);
         pdfInstance.setTextColor(110, 110, 110);
-        pdfInstance.text(`Questions: ${questionData.length} | Assignment ID: ${assignmentID}`, marginX, headerY);
-        
+        pdfInstance.text(
+          `Questions: ${questionData.length} | Assignment ID: ${assignmentID}`,
+          marginX,
+          headerY,
+        );
+
         headerY += 6;
         pdfInstance.setDrawColor(220, 225, 230);
         pdfInstance.setLineWidth(0.5);
         pdfInstance.line(marginX, headerY, pageWidth - marginX, headerY);
-        
+
         return headerY + 8;
       } else {
         pdfInstance.setDrawColor(220, 225, 230);
@@ -420,19 +449,19 @@ function Assignment() {
     // Group questions into rows of 5
     const numCols = 5;
     const colGap = 3;
-    const colWidth = (maxWidth - (colGap * (numCols - 1))) / numCols;
+    const colWidth = (maxWidth - colGap * (numCols - 1)) / numCols;
 
     for (let i = 0; i < questionData.length; i += numCols) {
       const chunk = questionData.slice(i, i + numCols);
-      
+
       const chunkWithLines = chunk.map((q, chunkIdx) => {
         const questionIndex = i + chunkIdx;
         const lines = buildWorksheetLines(q, questionIndex, pdf, colWidth - 4);
-        const blockHeight = (lines.length * 5) + 8;
+        const blockHeight = lines.length * 5 + 8;
         return { q, lines, blockHeight };
       });
 
-      const maxRowHeight = Math.max(...chunkWithLines.map(item => item.blockHeight));
+      const maxRowHeight = Math.max(...chunkWithLines.map((item) => item.blockHeight));
 
       if (y + maxRowHeight > pageHeight - 14) {
         pdf.addPage();
@@ -441,7 +470,7 @@ function Assignment() {
 
       chunkWithLines.forEach((item, colIdx) => {
         const x = marginX + colIdx * (colWidth + colGap);
-        
+
         pdf.setDrawColor(224, 224, 224);
         pdf.setLineWidth(0.2);
         pdf.roundedRect(x, y, colWidth, maxRowHeight, 3, 3);
@@ -449,9 +478,9 @@ function Assignment() {
         pdf.setFont('helvetica', 'normal');
         pdf.setFontSize(10);
         pdf.setTextColor(55, 65, 81);
-        
+
         item.lines.forEach((line, lineIdx) => {
-          pdf.text(line, x + 2, y + 6 + (lineIdx * 5));
+          pdf.text(line, x + 2, y + 6 + lineIdx * 5);
         });
       });
 
@@ -464,16 +493,19 @@ function Assignment() {
 
   const handleButtonClick = (digit) => {
     // Removed keyboard sound as requested
-    setAnswer(prev => {
+    setAnswer((prev) => {
       const newVal = prev + digit;
       return newVal;
     });
   };
   const toggleLanguage = () => {
     soundEffects.playClick();
-    setIsArabic(prev => !prev);
+    setIsArabic((prev) => !prev);
   };
-  const handleInputFocus = (e) => { e.preventDefault(); setShowKeyboard(true); };
+  const handleInputFocus = (e) => {
+    e.preventDefault();
+    setShowKeyboard(true);
+  };
 
   // Auto-show keyboard for Essay questions and keep it open
   useEffect(() => {
@@ -486,30 +518,92 @@ function Assignment() {
 
   const renderDigits = () => {
     const digits = isArabic ? arabicDigits : englishDigits;
-    
+
     // Updated layout: 3-column grid
     // Row 1: 7,8,9; Row 2: 4,5,6; Row 3: 1,2,3; Row 4: 0,×,123
     return (
       <>
         {/* Row 1: 7, 8, 9 */}
-        <button type="button" onClick={() => handleButtonClick(digits[7])} className="digit-button digit-num">{digits[7]}</button>
-        <button type="button" onClick={() => handleButtonClick(digits[8])} className="digit-button digit-num">{digits[8]}</button>
-        <button type="button" onClick={() => handleButtonClick(digits[9])} className="digit-button digit-num">{digits[9]}</button>
-        
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[7])}
+          className="digit-button digit-num"
+        >
+          {digits[7]}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[8])}
+          className="digit-button digit-num"
+        >
+          {digits[8]}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[9])}
+          className="digit-button digit-num"
+        >
+          {digits[9]}
+        </button>
+
         {/* Row 2: 4, 5, 6 */}
-        <button type="button" onClick={() => handleButtonClick(digits[4])} className="digit-button digit-num">{digits[4]}</button>
-        <button type="button" onClick={() => handleButtonClick(digits[5])} className="digit-button digit-num">{digits[5]}</button>
-        <button type="button" onClick={() => handleButtonClick(digits[6])} className="digit-button digit-num">{digits[6]}</button>
-        
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[4])}
+          className="digit-button digit-num"
+        >
+          {digits[4]}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[5])}
+          className="digit-button digit-num"
+        >
+          {digits[5]}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[6])}
+          className="digit-button digit-num"
+        >
+          {digits[6]}
+        </button>
+
         {/* Row 3: 1, 2, 3 */}
-        <button type="button" onClick={() => handleButtonClick(digits[1])} className="digit-button digit-num">{digits[1]}</button>
-        <button type="button" onClick={() => handleButtonClick(digits[2])} className="digit-button digit-num">{digits[2]}</button>
-        <button type="button" onClick={() => handleButtonClick(digits[3])} className="digit-button digit-num">{digits[3]}</button>
-        
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[1])}
+          className="digit-button digit-num"
+        >
+          {digits[1]}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[2])}
+          className="digit-button digit-num"
+        >
+          {digits[2]}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[3])}
+          className="digit-button digit-num"
+        >
+          {digits[3]}
+        </button>
+
         {/* Row 4: 0, ×, 123 */}
-        <button type="button" onClick={() => handleButtonClick(digits[0])} className="digit-button digit-num">{digits[0]}</button>
-        <button type="button" onClick={handleDelete} className='digit-button digit-action'>×</button>
-        <button type="button" onClick={toggleLanguage} className='digit-button digit-action'>
+        <button
+          type="button"
+          onClick={() => handleButtonClick(digits[0])}
+          className="digit-button digit-num"
+        >
+          {digits[0]}
+        </button>
+        <button type="button" onClick={handleDelete} className="digit-button digit-action">
+          ×
+        </button>
+        <button type="button" onClick={toggleLanguage} className="digit-button digit-action">
           {isArabic ? '123' : '١٢٣'}
         </button>
       </>
@@ -517,7 +611,7 @@ function Assignment() {
   };
   const handleDelete = () => {
     // Removed keyboard sound as requested
-    setAnswer(prev => prev.slice(0, -1));
+    setAnswer((prev) => prev.slice(0, -1));
   };
 
   // ── Abacus grid helpers ──────────────────────────────────────────────────────
@@ -533,31 +627,39 @@ function Assignment() {
       if (!Array.isArray(parsed) || parsed.length === 0) return null;
       const first = parsed[0];
       if (
-        first.op !== undefined || first.OP !== undefined ||
-        first.val !== undefined || first.VAL !== undefined
-      ) return parsed;
-    } catch (e) { /* fall through */ }
+        first.op !== undefined ||
+        first.OP !== undefined ||
+        first.val !== undefined ||
+        first.VAL !== undefined
+      )
+        return parsed;
+    } catch (e) {
+      /* fall through */
+    }
     return null;
   };
 
-  const rowOp  = (row) => {
-    const op = (row.op  !== undefined ? row.op  : (row.OP  !== undefined ? row.OP  : ''));
-    return (!op || op.trim() === '') ? '+' : op;
+  const rowOp = (row) => {
+    const op = row.op !== undefined ? row.op : row.OP !== undefined ? row.OP : '';
+    return !op || op.trim() === '' ? '+' : op;
   };
-  const rowVal = (row) => (row.val !== undefined ? row.val : (row.VAL !== undefined ? row.VAL : ''));
+  const rowVal = (row) => (row.val !== undefined ? row.val : row.VAL !== undefined ? row.VAL : '');
 
   const formatQuestionText = (text) => {
     if (!text) return '';
     const trimmed = String(text).trim();
     if (trimmed.startsWith('[')) return text;
-    
-    return String(text).split('\n').map(line => {
-      const trimmedLine = line.trim();
-      if (/^[\d٠-٩]+(?:[.,][\d٠-٩]+)?$/.test(trimmedLine)) {
-        return '+' + trimmedLine;
-      }
-      return line;
-    }).join('\n');
+
+    return String(text)
+      .split('\n')
+      .map((line) => {
+        const trimmedLine = line.trim();
+        if (/^[\d٠-٩]+(?:[.,][\d٠-٩]+)?$/.test(trimmedLine)) {
+          return '+' + trimmedLine;
+        }
+        return line;
+      })
+      .join('\n');
   };
   const totalQuestionCount = questionData?.length || 0;
   const currentQuestionLabel = totalQuestionCount
@@ -570,12 +672,12 @@ function Assignment() {
     const toArabic = isArabic;
     const grid = parseAbacusGrid(thisQuestion.question);
     if (grid) {
-      return grid.map(row => `${rowOp(row)} ${translateNumbers(rowVal(row), toArabic)}`);
+      return grid.map((row) => `${rowOp(row)} ${translateNumbers(rowVal(row), toArabic)}`);
     }
     return formatQuestionText(thisQuestion.question)
       .split('\n')
-      .filter(line => line.trim())
-      .map(line => {
+      .filter((line) => line.trim())
+      .map((line) => {
         const hasPlus = line.startsWith('+');
         const restOfLine = translateNumbers(line.replace(/^\+/, ''), toArabic);
         return hasPlus ? `+${restOfLine}` : restOfLine;
@@ -596,7 +698,14 @@ function Assignment() {
                 return (
                   <tr key={i}>
                     <td className="op-cell">
-                      <span style={{ color: op === '+' ? 'transparent' : 'inherit', width: op === '+' ? '1ch' : 'auto', display: 'inline-block', textAlign: 'center' }}>
+                      <span
+                        style={{
+                          color: op === '+' ? 'transparent' : 'inherit',
+                          width: op === '+' ? '1ch' : 'auto',
+                          display: 'inline-block',
+                          textAlign: 'center',
+                        }}
+                      >
                         {op}
                       </span>
                     </td>
@@ -617,7 +726,18 @@ function Assignment() {
           const restOfLine = translateNumbers(line.replace(/^\+/, ''), toArabic);
           return (
             <span key={i} style={{ display: 'block' }}>
-              {hasPlus && <span style={{ color: 'transparent', width: '1ch', display: 'inline-block', textAlign: 'center' }}>+</span>}
+              {hasPlus && (
+                <span
+                  style={{
+                    color: 'transparent',
+                    width: '1ch',
+                    display: 'inline-block',
+                    textAlign: 'center',
+                  }}
+                >
+                  +
+                </span>
+              )}
               <span>{restOfLine}</span>
             </span>
           );
@@ -629,7 +749,9 @@ function Assignment() {
   const toggleFullscreen = () => {
     soundEffects.playClick();
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(err => console.error('Fullscreen error:', err));
+      document.documentElement
+        .requestFullscreen?.()
+        .catch((err) => console.error('Fullscreen error:', err));
     } else {
       document.exitFullscreen?.();
     }
@@ -660,9 +782,9 @@ function Assignment() {
       soundEffects.playClick();
       return;
     }
-    
+
     soundEffects.playClick();
-    setFlashMode(prev => !prev);
+    setFlashMode((prev) => !prev);
     setIsFlashing(false);
     setCurrentFlashLine(0);
   };
@@ -678,14 +800,14 @@ function Assignment() {
   useEffect(() => {
     if (flashMode && isFlashing) {
       const lines = getQuestionLines();
-      
+
       if (currentFlashLine < lines.length) {
         // Show line for selected duration, then 0.1s gap before next line
         const displayTime = flashSpeed * 1000; // Convert to milliseconds
         const timer = setTimeout(() => {
-          setCurrentFlashLine(prev => prev + 1);
+          setCurrentFlashLine((prev) => prev + 1);
         }, displayTime + 100); // Display time + 0.1 second gap
-        
+
         return () => clearTimeout(timer);
       } else {
         // All lines shown, STOP flashing (one loop only)
@@ -712,8 +834,29 @@ function Assignment() {
   const [, setAllowGlitchRetry] = useState(false);
 
   const handleGetQuestion = () => {
-    assignmentDetails(setLoading, setOperationError, setQuestionData, setThisQuestion, setNumberOfQuestion, setThisQuestionNumber, setTotalSummation, assignmentID, timerCount, setTime, setTotalTime, setAnswer, handleGetResult, navigate, setForceFlashMode, setCurrentAttempt, setTotalAttempts, setRemainingAttempts, setFlashSpeed, setAllowGlitchRetry)
-  }
+    assignmentDetails(
+      setLoading,
+      setOperationError,
+      setQuestionData,
+      setThisQuestion,
+      setNumberOfQuestion,
+      setThisQuestionNumber,
+      setTotalSummation,
+      assignmentID,
+      timerCount,
+      setTime,
+      setTotalTime,
+      setAnswer,
+      handleGetResult,
+      navigate,
+      setForceFlashMode,
+      setCurrentAttempt,
+      setTotalAttempts,
+      setRemainingAttempts,
+      setFlashSpeed,
+      setAllowGlitchRetry,
+    );
+  };
 
   const handleGlitchRetry = async () => {
     soundEffects.playClick();
@@ -727,8 +870,8 @@ function Assignment() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'authrization': `pracYas09${Token}`
-        }
+          authrization: `pracYas09${Token}`,
+        },
       });
     } catch (err) {
       console.error('Reset glitch attempt:', err);
@@ -740,7 +883,7 @@ function Assignment() {
 
   useEffect(() => {
     if (!initialized.current) {
-      initialized.current = true
+      initialized.current = true;
       if (isAuth) {
         // Check for saved progress FIRST before loading fresh data
         const hasSaved = checkForSavedProgress();
@@ -749,7 +892,7 @@ function Assignment() {
         }
       }
     }
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Auto-enable Arabic mode if the teacher set the assignment to be Arabic & initialize active start timer
   useEffect(() => {
@@ -764,23 +907,19 @@ function Assignment() {
   }, [questionData]);
 
   // Debug: Track forceFlashMode state changes
-  useEffect(() => {
-  }, [forceFlashMode]);
+  useEffect(() => {}, [forceFlashMode]);
 
   // Apply force flash mode when assignment data is loaded
   // IMPORTANT: Wait for both forceFlashMode AND thisQuestion to be set
   // Also enforce flash mode stays on when forced
   useEffect(() => {
-    
     // If flash mode is forced and question is loaded, ensure flash mode is ALWAYS on
     if (forceFlashMode && thisQuestion) {
       if (!flashMode) {
-        
         setFlashMode(true);
         setIsFlashing(true);
         setCurrentFlashLine(0);
         setHasFlashedOnce(true);
-        
       }
     } else if (forceFlashMode && !thisQuestion) {
     } else if (!forceFlashMode) {
@@ -794,7 +933,11 @@ function Assignment() {
         return;
       }
       // If typing in another input, ignore
-      if (document.activeElement && document.activeElement.tagName === 'INPUT' && !document.activeElement.classList.contains('input-style')) {
+      if (
+        document.activeElement &&
+        document.activeElement.tagName === 'INPUT' &&
+        !document.activeElement.classList.contains('input-style')
+      ) {
         return;
       }
 
@@ -809,9 +952,9 @@ function Assignment() {
       }
 
       if ((e.key >= '0' && e.key <= '9') || e.key === '-' || e.key === '.' || e.key === ',') {
-        setAnswer(prev => prev + e.key);
+        setAnswer((prev) => prev + e.key);
       } else if (e.key === 'Backspace') {
-        setAnswer(prev => prev.slice(0, -1));
+        setAnswer((prev) => prev.slice(0, -1));
       } else if (e.key === 'Enter') {
         if (!isNavigatingRef.current) {
           checkedQuestion();
@@ -826,7 +969,9 @@ function Assignment() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [thisQuestion, answer, thisQuestionNumber]);
 
-  const timerCount = () => { /* not used (react-timer-hook handles it) */ }
+  const timerCount = () => {
+    /* not used (react-timer-hook handles it) */
+  };
 
   // ============================================================
   // PHONE SHUTDOWN RECOVERY: Resume / Discard helpers
@@ -921,7 +1066,6 @@ function Assignment() {
     setLoading(false);
   };
 
-
   const clearSavedProgress = () => {
     try {
       safeLocalStorage.removeItem(progressKey);
@@ -931,48 +1075,48 @@ function Assignment() {
     }
   };
 
-
   const nextQuestion = () => {
     if (isNavigatingRef.current) return;
     isNavigatingRef.current = true;
-    setTimeout(() => { isNavigatingRef.current = false; }, 250);
+    setTimeout(() => {
+      isNavigatingRef.current = false;
+    }, 250);
 
     soundEffects.playClick();
     const activeNumber = thisQuestionNumber;
-    
+
     // Check if this is the last question - auto-end exam
     if (activeNumber >= questionData.length) {
       handleManualEndExam();
       return;
     }
-    
+
     const newNumber = activeNumber + 1;
-    
+
     // Update DOM only if question numbers are visible (desktop)
-    const numbers = document.querySelectorAll(".question-number p");
+    const numbers = document.querySelectorAll('.question-number p');
     if (numbers.length > 0) {
       let newActive = '';
       for (let i = 0; i < numbers.length; i++) {
         numbers[i].classList.remove('active-question');
         if (numbers[i].innerText === String(newNumber)) newActive = numbers[i];
       }
-      if (newActive) newActive.classList.add("active-question");
+      if (newActive) newActive.classList.add('active-question');
     }
-    
+
     const question = questionData[newNumber - 1];
     setThisQuestion(question);
     setThisQuestionNumber(newNumber);
     setAnswer(question?.questionAnswer || '');
     setError('');
     setImage('');
-  }
-
+  };
 
   const putQuestion = (e) => {
     soundEffects.playClick();
     // Save current answer before switching questions
     if (answer !== '' && thisQuestion) {
-      const currentIndex = questionData.findIndex(q => q._id === thisQuestion._id);
+      const currentIndex = questionData.findIndex((q) => q._id === thisQuestion._id);
       if (currentIndex !== -1) {
         questionData[currentIndex].questionAnswer = answer;
         // Fire background check only if not already synced
@@ -981,25 +1125,24 @@ function Assignment() {
         }
       }
     }
-    const numbers = document.querySelectorAll(".question-number p");
-    for (let i = 0; i < numbers.length; i++) numbers[i].classList.remove('active-question')
-    e.target.classList.add("active-question");
-    const numberOfQuestion = parseInt(e.target.innerText) - 1
+    const numbers = document.querySelectorAll('.question-number p');
+    for (let i = 0; i < numbers.length; i++) numbers[i].classList.remove('active-question');
+    e.target.classList.add('active-question');
+    const numberOfQuestion = parseInt(e.target.innerText) - 1;
     const question = questionData[numberOfQuestion];
-    setThisQuestion(question)
-    setThisQuestionNumber(numberOfQuestion + 1)
-    setAnswer(question?.questionAnswer || '')
-    setError('')
-    setImage('')
-  }
-
+    setThisQuestion(question);
+    setThisQuestionNumber(numberOfQuestion + 1);
+    setAnswer(question?.questionAnswer || '');
+    setError('');
+    setImage('');
+  };
 
   const handleChecked = (value) => {
     if (isNavigatingRef.current) return;
     setAnswer(value);
     // For MCQ and Graph questions, save answer and move to next (no checking yet)
     if (thisQuestion?.typeOfAnswer === 'MCQ' || thisQuestion?.typeOfAnswer === 'Graph') {
-      const index = questionData.findIndex(item => item._id === thisQuestion._id);
+      const index = questionData.findIndex((item) => item._id === thisQuestion._id);
       if (index !== -1) {
         questionData[index].questionAnswer = value;
         // Fire background check immediately on MCQ/Graph selection
@@ -1022,9 +1165,9 @@ function Assignment() {
         `${API_BASE_URL}/answer/checkAnswer/${questionId}/${assignmentID}`,
         {
           method: 'POST',
-          headers: { 'authrization': `pracYas09${Token}` },
-          body: data
-        }
+          headers: { authrization: `pracYas09${Token}` },
+          body: data,
+        },
       );
       const result = await response.json();
       questionData[index].correct = result.message === 'success' && result.isCorrect === true;
@@ -1041,7 +1184,7 @@ function Assignment() {
     setResultError('');
     if (answer !== '') {
       setError('');
-      const index = questionData.findIndex(item => item._id === thisQuestion._id);
+      const index = questionData.findIndex((item) => item._id === thisQuestion._id);
       if (index !== -1) {
         questionData[index].questionAnswer = answer;
         // Fire background check — don't await, student moves on immediately
@@ -1057,59 +1200,57 @@ function Assignment() {
     } else {
       setError('There is no answer yet!!');
     }
-  }
+  };
 
   const openResulPopup = () => {
     soundEffects.playWinSound();
-    
-    document.querySelector('.result-popup').classList.replace('d-none', 'd-flex')
+
+    document.querySelector('.result-popup').classList.replace('d-none', 'd-flex');
     setTimeout(() => {
-      document.querySelector('.result-popup').classList.remove('result-popup-hide')
-      document.querySelector('.result-popup-container').classList.remove('popup-top')
+      document.querySelector('.result-popup').classList.remove('result-popup-hide');
+      document.querySelector('.result-popup-container').classList.remove('popup-top');
     }, 50);
-  }
+  };
 
   // UPDATED: Check all answers before getting result
   const handleGetResult = (mmssFromTimer) => {
     setStopTimer(true);
     setShowKeyboard(false);
-    
+
     // Always use real-time timestamp calculation if startTimeRef is available
     const realTime = getRealElapsedTime();
-    const finalTime = (realTime && realTime !== '0:00') ? realTime : (mmssFromTimer || '0:00');
-    
+    const finalTime = realTime && realTime !== '0:00' ? realTime : mmssFromTimer || '0:00';
+
     setTimeSpent(finalTime);
     setExamCompleted(true);
-    
+
     // Clear saved progress on completion
     clearSavedProgress();
-    
-    
+
     // Start checking all answers
     setIsCheckingAnswers(true);
     checkAllAnswers(finalTime);
-  }
+  };
 
   // Manual "End Exam" button
   const handleManualEndExam = () => {
     soundEffects.playEndSound();
     setStopTimer(true);
     setShowKeyboard(false);
-    
+
     // Calculate active elapsed time directly via timestamp subtraction (Date.now() - startTimeRef)
     const elapsedTime = getRealElapsedTime();
-    
-    
+
     setTimeSpent(elapsedTime);
     setExamCompleted(true);
-    
+
     // Clear saved progress on manual end
     clearSavedProgress();
-    
+
     // Start checking all answers
     setIsCheckingAnswers(true);
     checkAllAnswers(elapsedTime);
-  }
+  };
 
   // Check all answers including unanswered ones
   const checkAllAnswers = async (finalTime) => {
@@ -1118,25 +1259,24 @@ function Assignment() {
     }
     hasSubmittedRef.current = true;
 
-    
     // Show checking overlay
     setShowCheckingOverlay(true);
-    
+
     // Safety check: if questionData is not available, just call getResult
     if (!questionData || !Array.isArray(questionData) || questionData.length === 0) {
       setIsCheckingAnswers(false);
       setShowCheckingOverlay(false);
       setResultLoading(true);
       getResult(
-        setResult, 
-        setResultLoading, 
-        setResultError, 
-        assignmentID, 
-        openResulPopup, 
-        setTotalSummation, 
-        setLoading, 
+        setResult,
+        setResultLoading,
+        setResultError,
+        assignmentID,
+        openResulPopup,
+        setTotalSummation,
+        setLoading,
         setOperationError,
-        finalTime
+        finalTime,
       );
       return;
     }
@@ -1144,16 +1284,12 @@ function Assignment() {
     // CRITICAL FIX: Save the current answer before checking all answers
     // This ensures that the answer the student is currently working on gets saved
     if (thisQuestion && answer && answer.trim() !== '') {
-      
-      const currentQuestionIndex = questionData.findIndex(
-        q => q._id === thisQuestion._id
-      );
-      
+      const currentQuestionIndex = questionData.findIndex((q) => q._id === thisQuestion._id);
+
       if (currentQuestionIndex !== -1) {
         questionData[currentQuestionIndex].questionAnswer = answer;
       }
     }
-
 
     // Create a copy of questionData to update
     const updatedQuestionData = [...questionData];
@@ -1163,30 +1299,31 @@ function Assignment() {
       .map((q, i) => ({ q, i }))
       .filter(({ q }) => q.questionAnswer && q.questionAnswer !== '' && !q.checked);
 
-
     // Run remaining unchecked questions in parallel (not sequential)
-    await Promise.all(needsCheck.map(async ({ q, i }) => {
-      try {
-        const data = new FormData();
-        data.append('questionAnswer', q.questionAnswer);
-        const Token = safeLocalStorage.getItem('O_authWEB');
-        const apiUrl = `${API_BASE_URL}/answer/checkAnswer/${q._id}/${assignmentID}`;
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: { 'authrization': `pracYas09${Token}` },
-          body: data
-        });
-        const result = await response.json();
-        if (result.message === 'success' && result.isCorrect === true) {
-          updatedQuestionData[i].correct = true;
-        } else {
+    await Promise.all(
+      needsCheck.map(async ({ q, i }) => {
+        try {
+          const data = new FormData();
+          data.append('questionAnswer', q.questionAnswer);
+          const Token = safeLocalStorage.getItem('O_authWEB');
+          const apiUrl = `${API_BASE_URL}/answer/checkAnswer/${q._id}/${assignmentID}`;
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { authrization: `pracYas09${Token}` },
+            body: data,
+          });
+          const result = await response.json();
+          if (result.message === 'success' && result.isCorrect === true) {
+            updatedQuestionData[i].correct = true;
+          } else {
+            updatedQuestionData[i].correct = false;
+          }
+        } catch (error) {
+          console.error(`❌ Error checking Q${i + 1}:`, error.message);
           updatedQuestionData[i].correct = false;
         }
-      } catch (error) {
-        console.error(`❌ Error checking Q${i + 1}:`, error.message);
-        updatedQuestionData[i].correct = false;
-      }
-    }));
+      }),
+    );
 
     // Mark unanswered questions as wrong
     updatedQuestionData.forEach((q, i) => {
@@ -1195,32 +1332,30 @@ function Assignment() {
       }
     });
 
-    
     // Update state with results
     setQuestionData(updatedQuestionData);
     setIsCheckingAnswers(false);
-    
+
     // Hide checking overlay after a brief delay
     setTimeout(() => {
       setShowCheckingOverlay(false);
     }, 500);
-    
+
     // Now get the final result from backend
     setResultLoading(true);
-    
-    getResult(
-      setResult, 
-      setResultLoading, 
-      setResultError, 
-      assignmentID, 
-      openResulPopup, 
-      setTotalSummation, 
-      setLoading, 
-      setOperationError,
-      finalTime
-    );
-  }
 
+    getResult(
+      setResult,
+      setResultLoading,
+      setResultError,
+      assignmentID,
+      openResulPopup,
+      setTotalSummation,
+      setLoading,
+      setOperationError,
+      finalTime,
+    );
+  };
 
   // Handle exit attempt on mobile
   const handleExitAttempt = () => {
@@ -1238,7 +1373,7 @@ function Assignment() {
     setShowExitDialog(false);
   };
 
-  if (!isAuth) return (<NotLogin />)
+  if (!isAuth) return <NotLogin />;
 
   return (
     <>
@@ -1252,60 +1387,70 @@ function Assignment() {
         <Navbar isWorking />
       </div>
 
-
-      {loading ? <QuestionLoading /> : operationError ?
-        <div className='assignment-error-ops d-flex justify-content-center flex-direction-column align-items-center' style={{ minHeight: '60vh' }}>
-          <button 
-            className='button' 
+      {loading ? (
+        <QuestionLoading />
+      ) : operationError ? (
+        <div
+          className="assignment-error-ops d-flex justify-content-center flex-direction-column align-items-center"
+          style={{ minHeight: '60vh' }}
+        >
+          <button
+            className="button"
             style={{
-              backgroundColor: '#4CAF50', 
-              backgroundImage: 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)', 
-              padding: '1rem 2.5rem', 
+              backgroundColor: '#4CAF50',
+              backgroundImage: 'linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%)',
+              padding: '1rem 2.5rem',
               fontSize: '1.4rem',
               border: 'none',
               borderRadius: '12px',
               color: '#fff',
               fontWeight: 'bold',
               cursor: 'pointer',
-              boxShadow: '0 6px 16px rgba(76, 175, 80, 0.35)'
+              boxShadow: '0 6px 16px rgba(76, 175, 80, 0.35)',
             }}
             onClick={handleGlitchRetry}
           >
             Start the Homework
           </button>
-        </div> :
-        <div className={`question-container ${isFullscreen ? (isMobile ? 'mobile-fullscreen' : 'desktop-fullscreen') : ''} d-flex justify-content-center flex-direction-column align-items-center`}>
+        </div>
+      ) : (
+        <div
+          className={`question-container ${isFullscreen ? (isMobile ? 'mobile-fullscreen' : 'desktop-fullscreen') : ''} d-flex justify-content-center flex-direction-column align-items-center`}
+        >
           {/* Question numbers - desktop only, hidden in fullscreen */}
           {!isFullscreen && !isMobile && (
             <div className="question-number d-flex">
-              {numberOfQuestion.length !== 0 ? (() => {
-                const q0 = questionData[0];
-                const q0Correct = q0?.correct === true;
-                const q0Wrong = q0?.correct === false;
-                const q0IsActive = thisQuestionNumber === 1;
-                const q0HasAnswer = !q0IsActive && !q0Correct && !q0Wrong && !!q0?.questionAnswer;
-                return (
-                  <p 
-                    className={`${q0IsActive ? 'active-question' : ''} ${q0HasAnswer ? 'has-answer' : ''}`} 
-                    onClick={putQuestion}
-                  >
-                    1
-                  </p>
-                );
-              })() : null}
+              {numberOfQuestion.length !== 0
+                ? (() => {
+                    const q0 = questionData[0];
+                    const q0Correct = q0?.correct === true;
+                    const q0Wrong = q0?.correct === false;
+                    const q0IsActive = thisQuestionNumber === 1;
+                    const q0HasAnswer =
+                      !q0IsActive && !q0Correct && !q0Wrong && !!q0?.questionAnswer;
+                    return (
+                      <p
+                        className={`${q0IsActive ? 'active-question' : ''} ${q0HasAnswer ? 'has-answer' : ''}`}
+                        onClick={putQuestion}
+                      >
+                        1
+                      </p>
+                    );
+                  })()
+                : null}
               {numberOfQuestion?.map((item) => {
                 if (item !== 1) {
                   const question = questionData[item - 1];
                   const isActive = thisQuestionNumber === item;
                   const hasAnswer = !isActive && !!question?.questionAnswer;
-                  
+
                   return (
-                    <p 
-                      key={item} 
+                    <p
+                      key={item}
                       className={`
                         ${isActive ? 'active-question' : ''}
                         ${hasAnswer ? 'has-answer' : ''}
-                      `.trim()} 
+                      `.trim()}
                       onClick={putQuestion}
                     >
                       {item}
@@ -1321,22 +1466,25 @@ function Assignment() {
             <div className="question-form">
               {role === 'Teacher' && thisQuestion && (
                 <div ref={reportRef} className="report-error-outer-wrapper">
-                  <div 
+                  <div
                     title="Report Question Error"
-                    className={`report-paper-button ${flaggedQuestions[thisQuestion._id] ? 'flagged-' + flaggedQuestions[thisQuestion._id] : ''}`} 
-                    onClick={() => { soundEffects.playClick(); setShowReportDropdown(!showReportDropdown); }}
+                    className={`report-paper-button ${flaggedQuestions[thisQuestion._id] ? 'flagged-' + flaggedQuestions[thisQuestion._id] : ''}`}
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setShowReportDropdown(!showReportDropdown);
+                    }}
                   >
                     <FileText size={18} />
                   </div>
                   {showReportDropdown && (
                     <div className="report-dropdown">
-                      <button 
+                      <button
                         className={`report-dropdown-item ${flaggedQuestions[thisQuestion._id] === 'answer' ? 'active' : ''}`}
                         onClick={() => handleReportQuestion('answer')}
                       >
                         🔴 Wrong Answer
                       </button>
-                      <button 
+                      <button
                         className={`report-dropdown-item ${flaggedQuestions[thisQuestion._id] === 'skill' ? 'active' : ''}`}
                         onClick={() => handleReportQuestion('skill')}
                       >
@@ -1347,233 +1495,309 @@ function Assignment() {
                 </div>
               )}
               <div className="question-form-head d-flex justify-content-space-between align-items-center">
-                <p className="question-progress-label notranslate" translate="no">{currentQuestionLabel}</p>
+                <p className="question-progress-label notranslate" translate="no">
+                  {currentQuestionLabel}
+                </p>
                 <div className="end-head d-flex align-items-center">
                   {!examCompleted && !showCheckingOverlay && (
-
+                    <button
+                      type="button"
+                      title="End Assignment"
+                      className="end-assignment-btn"
+                      onClick={handleExitAttempt}
+                    >
+                      <X size={18} color="#fff" />
+                    </button>
+                  )}
                   <button
                     type="button"
-                    title="End Assignment"
-                    className="end-assignment-btn"
-                    onClick={handleExitAttempt}
+                    title="Download Worksheet PDF"
+                    className="worksheet-print-btn"
+                    onClick={downloadWorksheetPDF}
+                    disabled={!questionData?.length}
                   >
-                    <X size={18} color="#fff" />
+                    <Printer size={18} color="#fff" />
                   </button>
-                )}
-                <button
-                  type="button"
-                  title="Download Worksheet PDF"
-                  className="worksheet-print-btn"
-                  onClick={downloadWorksheetPDF}
-                  disabled={!questionData?.length}
-                >
-                  <Printer size={18} color="#fff" />
-                </button>
-                <div
-                  title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
-                  className="fullscreen-button"
-                  onClick={toggleFullscreen}
-                >
-                  {isFullscreen ? <Minimize2 size={16} color="#fff" /> : <Maximize2 size={16} color="#fff" />}
-                </div>
-                {/* Flash mode toggle button - only clickable if not forced */}
-                <div 
-                  title={forceFlashMode ? "Flash Mode (Locked by Teacher)" : "Flash Mode"} 
-                  className={`flash-mode-button ${flashMode ? 'flash-active' : ''} ${forceFlashMode ? 'flash-locked' : ''}`} 
-                  onClick={toggleFlashMode}
-                  style={{
-                    opacity: forceFlashMode ? 0.5 : 1,
-                    cursor: forceFlashMode ? 'not-allowed' : 'pointer'
-                  }}
-                >
-                  <i className="fa fa-bolt" aria-hidden="true"></i>
-                  {forceFlashMode && <i className="fa fa-lock" style={{fontSize: '10px', position: 'absolute', bottom: '2px', right: '2px'}}></i>}
-                </div>
-                {flashMode && (
-                  <div className='flash-speed-control'>
-                    <label>Flash Speed:</label>
-                    <select 
-                      value={flashSpeed} 
-                      onChange={(e) => setFlashSpeed(parseFloat(e.target.value))}
-                      onClick={(e) => e.stopPropagation()}
+                  <div
+                    title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                    className="fullscreen-button"
+                    onClick={toggleFullscreen}
+                  >
+                    {isFullscreen ? (
+                      <Minimize2 size={16} color="#fff" />
+                    ) : (
+                      <Maximize2 size={16} color="#fff" />
+                    )}
+                  </div>
+                  {/* Flash mode toggle button - only clickable if not forced */}
+                  <div
+                    title={forceFlashMode ? 'Flash Mode (Locked by Teacher)' : 'Flash Mode'}
+                    className={`flash-mode-button ${flashMode ? 'flash-active' : ''} ${forceFlashMode ? 'flash-locked' : ''}`}
+                    onClick={toggleFlashMode}
+                    style={{
+                      opacity: forceFlashMode ? 0.5 : 1,
+                      cursor: forceFlashMode ? 'not-allowed' : 'pointer',
+                    }}
+                  >
+                    <i className="fa fa-bolt" aria-hidden="true"></i>
+                    {forceFlashMode && (
+                      <i
+                        className="fa fa-lock"
+                        style={{
+                          fontSize: '10px',
+                          position: 'absolute',
+                          bottom: '2px',
+                          right: '2px',
+                        }}
+                      ></i>
+                    )}
+                  </div>
+                  {flashMode && (
+                    <div className="flash-speed-control">
+                      <label>Flash Speed:</label>
+                      <select
+                        value={flashSpeed}
+                        onChange={(e) => setFlashSpeed(parseFloat(e.target.value))}
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <option value="0.5">0.5s</option>
+                        <option value="1.0">1.0s</option>
+                        <option value="1.5">1.5s</option>
+                        <option value="2.0">2.0s</option>
+                        <option value="2.5">2.5s</option>
+                        <option value="3.0">3.0s</option>
+                      </select>
+                    </div>
+                  )}
+                  <div
+                    title="Open Abacus"
+                    className="custom-abacus-btn"
+                    style={{
+                      width: '42px',
+                      height: '42px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      backgroundColor: '#FEE140',
+                      backgroundImage: 'linear-gradient(135deg, #FEE140 0%, #ffb347 100%)',
+                      borderRadius: '50%',
+                      padding: '0',
+                      boxShadow: '0 8px 18px rgba(254, 225, 64, 0.35)',
+                      border: 'none',
+                      cursor: 'pointer',
+                      margin: '0 4px',
+                    }}
+                    onClick={() => setShowAbacus(!showAbacus)}
+                  >
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
                     >
-                      <option value="0.5">0.5s</option>
-                      <option value="1.0">1.0s</option>
-                      <option value="1.5">1.5s</option>
-                      <option value="2.0">2.0s</option>
-                      <option value="2.5">2.5s</option>
-                      <option value="3.0">3.0s</option>
-                    </select>
+                      <rect
+                        x="2"
+                        y="5"
+                        width="20"
+                        height="14"
+                        rx="2"
+                        stroke="#4A4A4A"
+                        strokeWidth="2.5"
+                      />
+                      <line x1="7" y1="5" x2="7" y2="19" stroke="#4A4A4A" strokeWidth="1.5" />
+                      <line x1="12" y1="5" x2="12" y2="19" stroke="#4A4A4A" strokeWidth="1.5" />
+                      <line x1="17" y1="5" x2="17" y2="19" stroke="#4A4A4A" strokeWidth="1.5" />
+                      <line x1="2" y1="10" x2="22" y2="10" stroke="#4A4A4A" strokeWidth="1.5" />
+                      <circle cx="7" cy="7.5" r="1.8" fill="#FF6B6B" />
+                      <circle cx="7" cy="13" r="1.8" fill="#4ECDC4" />
+                      <circle cx="7" cy="16" r="1.8" fill="#4ECDC4" />
+                      <circle cx="12" cy="7.5" r="1.8" fill="#FFE66D" />
+                      <circle cx="12" cy="15" r="1.8" fill="#FF6B6B" />
+                      <circle cx="17" cy="14" r="1.8" fill="#FFE66D" />
+                      <circle cx="17" cy="17" r="1.8" fill="#FFE66D" />
+                    </svg>
                   </div>
-                )}
-                <div title="Open Abacus" className="custom-abacus-btn" style={{ width: '42px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#FEE140', backgroundImage: 'linear-gradient(135deg, #FEE140 0%, #ffb347 100%)', borderRadius: '50%', padding: '0', boxShadow: '0 8px 18px rgba(254, 225, 64, 0.35)', border: 'none', cursor: 'pointer', margin: '0 4px' }} onClick={() => setShowAbacus(!showAbacus)}>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="2" y="5" width="20" height="14" rx="2" stroke="#4A4A4A" strokeWidth="2.5"/>
-                    <line x1="7" y1="5" x2="7" y2="19" stroke="#4A4A4A" strokeWidth="1.5"/>
-                    <line x1="12" y1="5" x2="12" y2="19" stroke="#4A4A4A" strokeWidth="1.5"/>
-                    <line x1="17" y1="5" x2="17" y2="19" stroke="#4A4A4A" strokeWidth="1.5"/>
-                    <line x1="2" y1="10" x2="22" y2="10" stroke="#4A4A4A" strokeWidth="1.5"/>
-                    <circle cx="7" cy="7.5" r="1.8" fill="#FF6B6B"/>
-                    <circle cx="7" cy="13" r="1.8" fill="#4ECDC4"/>
-                    <circle cx="7" cy="16" r="1.8" fill="#4ECDC4"/>
-                    <circle cx="12" cy="7.5" r="1.8" fill="#FFE66D"/>
-                    <circle cx="12" cy="15" r="1.8" fill="#FF6B6B"/>
-                    <circle cx="17" cy="14" r="1.8" fill="#FFE66D"/>
-                    <circle cx="17" cy="17" r="1.8" fill="#FFE66D"/>
-                  </svg>
-                </div>
-                <div 
-                  title={isArabic ? 'Math' : 'عربي'} 
-                  className="pocket-button" 
-                  style={{ width: 'auto', padding: '0 10px', fontSize: '14px', fontWeight: 'bold' }}
-                  onClick={() => { soundEffects.playClick(); setIsArabic(!isArabic); }}
-                >
-                  {isArabic ? 'Math' : 'عربي'}
-                </div>
-
-
-                {time !== 0 && !examCompleted ? (
-                  <div className="timer notranslate" translate="no">
-                    <MyTimer
-                      expiryTimestamp={time}
-                      handleGetResult={handleGetResult}
-                      totalTime={totalTime}
-                      stopTimer={stopTimer}
-                    />
+                  <div
+                    title={isArabic ? 'Math' : 'عربي'}
+                    className="pocket-button"
+                    style={{
+                      width: 'auto',
+                      padding: '0 10px',
+                      fontSize: '14px',
+                      fontWeight: 'bold',
+                    }}
+                    onClick={() => {
+                      soundEffects.playClick();
+                      setIsArabic(!isArabic);
+                    }}
+                  >
+                    {isArabic ? 'Math' : 'عربي'}
                   </div>
-                ) : examCompleted ? (
-                  <div className="timer notranslate" translate="no">
-                    <span>Completed: {timeSpent}</span>
+
+                  {time !== 0 && !examCompleted ? (
+                    <div className="timer notranslate" translate="no">
+                      <MyTimer
+                        expiryTimestamp={time}
+                        handleGetResult={handleGetResult}
+                        totalTime={totalTime}
+                        stopTimer={stopTimer}
+                      />
+                    </div>
+                  ) : examCompleted ? (
+                    <div className="timer notranslate" translate="no">
+                      <span>Completed: {timeSpent}</span>
+                    </div>
+                  ) : (
+                    <div className="timer notranslate" translate="no">
+                      {totalTime === 0 ? 'No time limit' : 'Loading timer...'}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {showAbacus && <AbacusSimulator onClose={() => setShowAbacus(false)} />}
+
+              <div className="question-form-body">
+                {thisQuestion?.questionPic ? (
+                  <div className="d-flex question-img justify-content-center align-items-center">
+                    <img src={thisQuestion?.questionPic} alt="" />
+                  </div>
+                ) : null}
+
+                {flashMode ? (
+                  <div className="flash-mode-question">
+                    {!hasFlashedOnce && !isFlashing ? (
+                      <button className="start-flash-btn" onClick={startFlashing}>
+                        Start
+                      </button>
+                    ) : isFlashing && currentFlashLine < getQuestionLines().length ? (
+                      <div className="flash-line flash-fade-out" key={currentFlashLine}>
+                        {getQuestionLines()[currentFlashLine]}
+                      </div>
+                    ) : (
+                      <div className="flash-answer-text">ANSWER</div>
+                    )}
                   </div>
                 ) : (
-                  <div className="timer notranslate" translate="no">{totalTime === 0 ? "No time limit" : "Loading timer..."}</div>
+                  renderQuestion()
+                )}
+
+                {thisQuestion?.typeOfAnswer === 'Essay' ? (
+                  <div className="math-keyboard">
+                    <p>Write your answer here</p>
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        checkedQuestion();
+                      }}
+                      className="answer-input-container"
+                      style={{ position: 'relative', width: '100%' }}
+                    >
+                      <input
+                        ref={inputRef}
+                        type="text"
+                        value={answer}
+                        onChange={(e) => setAnswer(e.target.value)}
+                        onFocus={(e) => handleInputFocus(e)}
+                        readOnly={/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)}
+                        placeholder={isArabic ? 'أدخل الإجابة' : 'Enter the answer'}
+                        className="input-style"
+                        autoFocus
+                      />
+                      {showKeyboard && (
+                        <div ref={keyboardRef} className="keyboard-container">
+                          {renderDigits()}
+                          <button
+                            type="submit"
+                            className="question-form-btn keyboard-next-btn digit-next"
+                          >
+                            <ArrowRight size={24} />
+                          </button>
+                        </div>
+                      )}
+                    </form>
+                  </div>
+                ) : null}
+                {thisQuestion?.typeOfAnswer !== 'MCQ' && thisQuestion?.typeOfAnswer !== 'Graph' && (
+                  <p className="text-error">{error}</p>
                 )}
               </div>
             </div>
 
-            {showAbacus && <AbacusSimulator onClose={() => setShowAbacus(false)} />}
-
-            <div className="question-form-body">
-              {thisQuestion?.questionPic ? (
-                <div className='d-flex question-img justify-content-center align-items-center'>
-                  <img src={thisQuestion?.questionPic} alt="" />
-                </div>
-              ) : null}
-              
-              {flashMode ? (
-                <div className="flash-mode-question">
-                  {!hasFlashedOnce && !isFlashing ? (
-                    <button 
-                      className="start-flash-btn" 
-                      onClick={startFlashing}
-                    >
-                      Start
-                    </button>
-                  ) : isFlashing && currentFlashLine < getQuestionLines().length ? (
-                    <div className="flash-line flash-fade-out" key={currentFlashLine}>
-                      {getQuestionLines()[currentFlashLine]}
-                    </div>
-                  ) : (
-                    <div className="flash-answer-text">
-                      ANSWER
-                    </div>
-                  )}
-                </div>
-              ) : (
-                renderQuestion()
-              )}
-
-              {thisQuestion?.typeOfAnswer === 'Essay' ? (
-                <div className='math-keyboard'>
-                  <p>Write your answer here</p>
-                  <form 
-                    onSubmit={(e) => { e.preventDefault(); checkedQuestion(); }}
-                    className="answer-input-container" 
-                    style={{ position: 'relative', width: '100%' }}
-                  >
-                    <input
-                      ref={inputRef}
-                      type="text"
-                      value={answer}
-                      onChange={(e) => setAnswer(e.target.value)}
-                      onFocus={(e) => handleInputFocus(e)}
-                      readOnly={/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)}
-                      placeholder={isArabic ? 'أدخل الإجابة' : 'Enter the answer'}
-                      className="input-style"
-                      autoFocus
-                    />
-                    {showKeyboard && (
-                      <div ref={keyboardRef} className="keyboard-container">
-                        {renderDigits()}
-                        <button type="submit" className='question-form-btn keyboard-next-btn digit-next'>
-                          <ArrowRight size={24} />
-                        </button>
-                      </div>
-                    )}
-                  </form>
-                </div>
-              ) : null}
-              {(thisQuestion?.typeOfAnswer !== 'MCQ' && thisQuestion?.typeOfAnswer !== 'Graph') && <p className='text-error'>{error}</p>}
-            </div>
-            </div>
-
             {/* MCQ Container beside question box */}
             {thisQuestion?.typeOfAnswer === 'MCQ' && (
-              <div className='mcq-container'>
-                <h3 className='mcq-title'>Choose your answer:</h3>
-                <div className='mcq-answer-layout'>
-                  {thisQuestion.wrongAnswer?.filter(item => item && String(item).trim() !== '').map((item, index) => (
-                    <label key={item} className={`mcq-choice ${answer && answer === item ? 'selected' : ''}`}>
-                      <input 
-                        type='radio' 
-                        value={item} 
-                        name={`mcq_${thisQuestion._id}`} 
-                        checked={answer && answer === item}
-                        onChange={e => handleChecked(e.target.value)} 
-                      />
-                      <span className='mcq-text'>{translateNumbers(item, isArabic)}</span>
-                    </label>
-                  ))}
+              <div className="mcq-container">
+                <h3 className="mcq-title">Choose your answer:</h3>
+                <div className="mcq-answer-layout">
+                  {thisQuestion.wrongAnswer
+                    ?.filter((item) => item && String(item).trim() !== '')
+                    .map((item, index) => (
+                      <label
+                        key={item}
+                        className={`mcq-choice ${answer && answer === item ? 'selected' : ''}`}
+                      >
+                        <input
+                          type="radio"
+                          value={item}
+                          name={`mcq_${thisQuestion._id}`}
+                          checked={answer && answer === item}
+                          onChange={(e) => handleChecked(e.target.value)}
+                        />
+                        <span className="mcq-text">{translateNumbers(item, isArabic)}</span>
+                      </label>
+                    ))}
                 </div>
-                {error && <p className='text-error mcq-error'>{error}</p>}
+                {error && <p className="text-error mcq-error">{error}</p>}
               </div>
             )}
 
             {/* Graph Container beside question box */}
             {thisQuestion?.typeOfAnswer === 'Graph' && (
-              <div className='mcq-container graph-container'>
-                <h3 className='mcq-title'>Choose your answer:</h3>
-                <div className='graph-answer-layout'>
+              <div className="mcq-container graph-container">
+                <h3 className="mcq-title">Choose your answer:</h3>
+                <div className="graph-answer-layout">
                   {thisQuestion.wrongPicAnswer?.map((item, index) => (
-                    <label key={item} className={`graph-choice ${answer === item ? 'selected' : ''}`}>
-                      <input 
-                        type='radio' 
-                        value={item} 
+                    <label
+                      key={item}
+                      className={`graph-choice ${answer === item ? 'selected' : ''}`}
+                    >
+                      <input
+                        type="radio"
+                        value={item}
                         name={`graph_${thisQuestion._id}`}
                         checked={answer === item}
-                        onChange={e => handleChecked(e.target.value)} 
+                        onChange={(e) => handleChecked(e.target.value)}
                       />
                       <img src={item} alt="Graph answer choice" />
                     </label>
                   ))}
                 </div>
-                {error && <p className='text-error mcq-error'>{error}</p>}
+                {error && <p className="text-error mcq-error">{error}</p>}
               </div>
             )}
           </div>
 
-          {resultError ? <div className='d-flex end-exam-error justify-content-flex-start'><p className='error-line'>You must answer at least one question first!!</p></div> : null}
+          {resultError ? (
+            <div className="d-flex end-exam-error justify-content-flex-start">
+              <p className="error-line">You must answer at least one question first!!</p>
+            </div>
+          ) : null}
           <div className="alert"> Congratulations! your answer is correct.</div>
           <div className="alert alert-question"> Wrong!❌</div>
         </div>
-      }
+      )}
 
       {/* result popup start - UPDATED WITH DOWNLOAD BUTTON */}
       <div className="result-popup result-popup-hide d-none justify-content-center align-items-center">
-        <div className='result-popup-container popup-top'>
+        <div className="result-popup-container popup-top">
           <div className="result-popup-head">
-            <div className="d-flex justify-content-center align-items-center"><img src={avatarExam} alt="" /></div>
-            <div className="d-flex justify-content-center align-items-center"><p>Congratulations you have finished the exam</p></div>
+            <div className="d-flex justify-content-center align-items-center">
+              <img src={avatarExam} alt="" />
+            </div>
+            <div className="d-flex justify-content-center align-items-center">
+              <p>Congratulations you have finished the exam</p>
+            </div>
           </div>
           <div className="result-popup-body">
             <table>
@@ -1596,11 +1820,11 @@ function Assignment() {
             </table>
           </div>
           <div className="result-popup-actions d-flex justify-content-center gap-2 mt-3">
-            <button className='button popup-btn btn-download' onClick={downloadPDF}>
+            <button className="button popup-btn btn-download" onClick={downloadPDF}>
               <i className="fa fa-download" aria-hidden="true"></i> Download PDF
             </button>
             <Link to={'/dashboard/student'}>
-              <button className='button popup-btn'>Close</button>
+              <button className="button popup-btn">Close</button>
             </Link>
           </div>
         </div>
@@ -1624,10 +1848,22 @@ function Assignment() {
             <button
               onClick={() => {
                 soundEffects.playClick();
-                navigate(role === 'School' || role === 'IT' ? '/dashboard-school' : `/dashboard/${role?.toLowerCase() || 'student'}`);
+                navigate(
+                  role === 'School' || role === 'IT'
+                    ? '/dashboard-school'
+                    : `/dashboard/${role?.toLowerCase() || 'student'}`,
+                );
               }}
               className="end-assignment-btn"
-              style={{ position: 'absolute', top: '15px', right: '15px', width: '32px', height: '32px', margin: 0, padding: 0 }}
+              style={{
+                position: 'absolute',
+                top: '15px',
+                right: '15px',
+                width: '32px',
+                height: '32px',
+                margin: 0,
+                padding: 0,
+              }}
               title="Back to Dashboard"
             >
               <X size={16} color="#fff" />
@@ -1637,12 +1873,19 @@ function Assignment() {
             </div>
             <h3>Welcome Back! 👋</h3>
             <p>You have unfinished progress on this assignment.</p>
-            <p style={{fontWeight: '600', marginTop: '8px', color: '#f59e0b'}}>
-              Question {savedProgressData?.thisQuestionNumber} of {savedProgressData?.questionData?.length} completed
+            <p style={{ fontWeight: '600', marginTop: '8px', color: '#f59e0b' }}>
+              Question {savedProgressData?.thisQuestionNumber} of{' '}
+              {savedProgressData?.questionData?.length} completed
             </p>
-            <p style={{fontSize: '14px', color: '#64748b', marginTop: '6px'}}>Pick up right where you left off!</p>
+            <p style={{ fontSize: '14px', color: '#64748b', marginTop: '6px' }}>
+              Pick up right where you left off!
+            </p>
             <div className="exit-dialog-actions">
-              <button className="exit-dialog-btn confirm-btn" onClick={resumeProgress} style={{ width: '100%' }}>
+              <button
+                className="exit-dialog-btn confirm-btn"
+                onClick={resumeProgress}
+                style={{ width: '100%' }}
+              >
                 ▶ Continue Assignment
               </button>
             </div>
@@ -1671,7 +1914,7 @@ function Assignment() {
         </div>
       )}
     </>
-  )
+  );
 }
 
-export default Assignment
+export default Assignment;

@@ -1,172 +1,177 @@
 .login {
-    min-height: 100vh;
-    min-height: 100dvh;
-    height: auto;
-    padding: 2rem 1rem;
-    box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
 }
 
 .login-logo {
-    margin-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .login-logo img {
-    width: 280px;
+  width: 280px;
 }
 
 .login-title p {
-    font-size: 25px;
-    color: rgb(40, 39, 39);
+  font-size: 25px;
+  color: rgb(40, 39, 39);
 }
 
 .login-title {
-    margin-bottom: 2rem;
+  margin-bottom: 2rem;
 }
 
 .login-form {
-    width: 340px;
-    max-width: 100%;
+  width: 340px;
+  max-width: 100%;
 }
 
 .login-form input {
-    display: block;
-    margin-bottom: 1rem;
-    padding: 0.8rem 1rem;
-    border-radius: 20px;
-    font-size: 17px;
-    width: 100%;
-    box-sizing: border-box;
-    border: 1px solid rgb(154, 152, 152);
-    /* Prevent iOS/Android zoom reflow and promote clean focus rendering */
-    -webkit-appearance: none;
-    touch-action: manipulation;
+  display: block;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 20px;
+  font-size: 17px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgb(154, 152, 152);
+  /* Prevent iOS/Android zoom reflow and promote clean focus rendering */
+  -webkit-appearance: none;
+  touch-action: manipulation;
 }
 
 ::placeholder {
-    font-size: 16px;
-    color: rgb(151, 148, 148);
+  font-size: 16px;
+  color: rgb(151, 148, 148);
 }
 
 .login-form p {
-    text-align: end;
-    margin-bottom: 3rem;
-    font-size: 15px;
+  text-align: end;
+  margin-bottom: 3rem;
+  font-size: 15px;
 }
 
 .login-btn {
-    padding: 0.6rem 1.5rem;
-    font-size: 20px;
-    text-align: center;
-    width: 340px;
-    max-width: 100%;
-    box-sizing: border-box;
-    color: rgba(255, 255, 255, 0.95);
-    border-radius: 15px;
-    background: linear-gradient(135deg, #ff6b35 0%, #e63946 50%, #d62828 100%);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-    will-change: transform;
-    transform: translateZ(0);
+  padding: 0.6rem 1.5rem;
+  font-size: 20px;
+  text-align: center;
+  width: 340px;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ff6b35 0%, #e63946 50%, #d62828 100%);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .login-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(230, 57, 70, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(230, 57, 70, 0.35);
 }
 
 .login-btn:active {
-    transform: translateY(1px);
+  transform: translateY(1px);
 }
 
-.login-or{
-    margin-top: 1.5rem;
+.login-or {
+  margin-top: 1.5rem;
 }
 
-.or-line{
-    width: 150px;
-    height: 1px;
-    margin: 0rem 0.5rem;
-    background-color: rgb(176, 174, 174);
+.or-line {
+  width: 150px;
+  height: 1px;
+  margin: 0rem 0.5rem;
+  background-color: rgb(176, 174, 174);
 }
 
-.google-btn{
-    background-color: #fff;
-    box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.19);
-    width: 340px;
-    border-radius: 15px;
-    padding: 0.6rem 1.5rem;
-    margin-top: 1rem;
-    cursor: pointer;
+.google-btn {
+  background-color: #fff;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.1),
+    0 6px 15px 0 rgba(0, 0, 0, 0.19);
+  width: 340px;
+  border-radius: 15px;
+  padding: 0.6rem 1.5rem;
+  margin-top: 1rem;
+  cursor: pointer;
 }
 
-.google-btn img{
-    width: 30px;;
-    margin-right: 0.5rem;
+.google-btn img {
+  width: 30px;
+  margin-right: 0.5rem;
 }
 
-.login-footer{
-    margin-top: 2rem;
+.login-footer {
+  margin-top: 2rem;
 }
 
 /* Demo badges styling */
 .login-badges-container {
-    margin-top: 1rem;
-    width: 340px;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.85);
-    border: 2px dashed rgba(99, 102, 241, 0.35);
-    border-radius: 20px;
-    padding: 0.85rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-top: 1rem;
+  width: 340px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px dashed rgba(99, 102, 241, 0.35);
+  border-radius: 20px;
+  padding: 0.85rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .badges-title {
-    font-size: 13px !important;
-    font-weight: 700;
-    color: #475569;
-    margin-bottom: 0.6rem !important;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    text-align: center !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 0.6rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center !important;
 }
 
 .badges-list {
-    display: flex;
-    gap: 0.75rem;
-    justify-content: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
 }
 
 .demo-login-badge {
-    padding: 0.55rem 1rem;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    border: 1.5px solid transparent;
+  padding: 0.55rem 1rem;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1.5px solid transparent;
 }
 
 .teacher-badge {
-    background: #fff5f7;
-    color: #be185d;
-    border-color: #fbcfe8;
+  background: #fff5f7;
+  color: #be185d;
+  border-color: #fbcfe8;
 }
 
 .teacher-badge:hover {
-    background: #fce7f3;
-    transform: translateY(-2.5px);
-    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.15);
+  background: #fce7f3;
+  transform: translateY(-2.5px);
+  box-shadow: 0 4px 12px rgba(219, 39, 119, 0.15);
 }
 
 .student-badge {
-    background: #f0fdf4;
-    color: #166534;
-    border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
 }
 
 .student-badge:hover {
-    background: #dcfce7;
-    transform: translateY(-2.5px);
-    box-shadow: 0 4px 12px rgba(22, 101, 52, 0.15);
+  background: #dcfce7;
+  transform: translateY(-2.5px);
+  box-shadow: 0 4px 12px rgba(22, 101, 52, 0.15);
 }

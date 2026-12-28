@@ -252,10 +252,7 @@ const useStudentBattle = (competitionId) => {
   const isWaiting = ['lobby', 'countdown', 'playing', 'handedIn'].includes(phase);
   useEffect(() => {
     if (!isWaiting) return undefined;
-    const timer = setInterval(
-      () => actions.checkStatus(),
-      isLive ? POLL_MS.live : POLL_MS.alone,
-    );
+    const timer = setInterval(() => actions.checkStatus(), isLive ? POLL_MS.live : POLL_MS.alone);
     const onVisible = () => {
       if (document.visibilityState === 'visible') actions.checkStatus();
     };

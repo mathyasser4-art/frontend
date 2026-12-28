@@ -4,26 +4,26 @@ import { filterVisibleUnits } from '../../utils/visibilityManager';
 const URL = `${API_BASE_URL}/unit/getUnit`;
 
 const getUnit = (setLoading, setUnitData, questionTypeID, subjectID, includeHidden = false) => {
-    setLoading(true);
-    fetch(`${URL}/${questionTypeID}/${subjectID}`, {
-        method: 'get',
-        headers: { 'Content-Type': 'application/json' },
+  setLoading(true);
+  fetch(`${URL}/${questionTypeID}/${subjectID}`, {
+    method: 'get',
+    headers: { 'Content-Type': 'application/json' },
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      if (responseJson.message === 'success') {
+        setLoading(false);
+        const allUnits = responseJson.allUnit || [];
+        const finalUnits = includeHidden ? allUnits : filterVisibleUnits(allUnits);
+        setUnitData(finalUnits);
+      } else {
+        setLoading(false);
+      }
     })
-        .then((response) => response.json())
-        .then((responseJson) => {
-            if (responseJson.message === 'success') {
-                setLoading(false);
-                const allUnits = responseJson.allUnit || [];
-                const finalUnits = includeHidden ? allUnits : filterVisibleUnits(allUnits);
-                setUnitData(finalUnits);
-            } else {
-                setLoading(false);
-            }
-        })
-        .catch((error) => {
-            console.error(error.message);
-            setLoading(false);
-        });
+    .catch((error) => {
+      console.error(error.message);
+      setLoading(false);
+    });
 };
 
 export default getUnit;

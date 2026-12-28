@@ -153,7 +153,11 @@ function DetailsStep({ suggestedTitle, questions, isCreating, error, onCreate })
           </p>
         )}
         <button type="submit" className="comp-launch" disabled={isCreating}>
-          {isCreating ? <span className="comp-spinner" /> : t('competitionWizard.launchCompetition')}
+          {isCreating ? (
+            <span className="comp-spinner" />
+          ) : (
+            t('competitionWizard.launchCompetition')
+          )}
         </button>
       </div>
 

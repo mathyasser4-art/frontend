@@ -19,15 +19,17 @@ const ChatManagement = () => {
 
   const fetchChats = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/chat/admin/all`, { headers: { authrization: getAuthHeader() } });
+      const response = await fetch(`${API_BASE_URL}/chat/admin/all`, {
+        headers: { authrization: getAuthHeader() },
+      });
       const data = await response.json();
       if (data.message === 'success') {
-        const activeChats = data.chats.filter(c => c.messages && c.messages.length > 0);
+        const activeChats = data.chats.filter((c) => c.messages && c.messages.length > 0);
         setChats(activeChats);
-        
+
         // If a chat is selected, update it with fresh data
         if (selectedChat) {
-          const updatedSelected = data.chats.find(c => c.sessionId === selectedChat.sessionId);
+          const updatedSelected = data.chats.find((c) => c.sessionId === selectedChat.sessionId);
           if (updatedSelected) {
             setSelectedChat(updatedSelected);
           }
@@ -65,13 +67,13 @@ const ChatManagement = () => {
 
     // Optimistic UI update
     const newMsg = { senderRole: 'admin', text: textToSend, timestamp: new Date() };
-    setSelectedChat(prev => ({ ...prev, messages: [...prev.messages, newMsg] }));
+    setSelectedChat((prev) => ({ ...prev, messages: [...prev.messages, newMsg] }));
 
     try {
       await fetch(`${API_BASE_URL}/chat/admin/reply`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', authrization: getAuthHeader() },
-        body: JSON.stringify({ sessionId: selectedChat.sessionId, text: textToSend })
+        body: JSON.stringify({ sessionId: selectedChat.sessionId, text: textToSend }),
       });
       fetchChats();
       setTimeout(() => {
@@ -85,14 +87,16 @@ const ChatManagement = () => {
   return (
     <div className="chat-management-container">
       <div className="chat-sidebar">
-        <h3 className="sidebar-header"><MessageCircle size={20} /> Active Chats</h3>
+        <h3 className="sidebar-header">
+          <MessageCircle size={20} /> Active Chats
+        </h3>
         <div className="chat-list">
           {chats.length === 0 ? (
             <p className="no-chats">No active chats</p>
           ) : (
             chats.map((chat) => (
-              <div 
-                key={chat.sessionId} 
+              <div
+                key={chat.sessionId}
                 className={`chat-list-item ${selectedChat?.sessionId === chat.sessionId ? 'active' : ''}`}
                 onClick={() => selectChat(chat)}
               >
@@ -104,7 +108,9 @@ const ChatManagement = () => {
                   <h4>{chat.userName || `Visitor ${chat.sessionId.substring(5, 9)}`}</h4>
                   {chat.userPhone && <span className="phone-badge">{chat.userPhone}</span>}
                   <p className="preview-text">
-                    {chat.messages.length > 0 ? chat.messages[chat.messages.length - 1].text : 'No messages'}
+                    {chat.messages.length > 0
+                      ? chat.messages[chat.messages.length - 1].text
+                      : 'No messages'}
                   </p>
                 </div>
               </div>
@@ -118,25 +124,37 @@ const ChatManagement = () => {
           <>
             <div className="chat-main-header">
               <div className="header-info">
-                <h3>{selectedChat.userName || `Visitor ${selectedChat.sessionId.substring(5, 9)}`}</h3>
-                {selectedChat.userPhone && <p className="header-phone">📞 {selectedChat.userPhone}</p>}
+                <h3>
+                  {selectedChat.userName || `Visitor ${selectedChat.sessionId.substring(5, 9)}`}
+                </h3>
+                {selectedChat.userPhone && (
+                  <p className="header-phone">📞 {selectedChat.userPhone}</p>
+                )}
               </div>
             </div>
-            
+
             <div className="chat-main-messages">
               {selectedChat.messages.map((msg, idx) => (
-                <div key={idx} className={`message ${msg.senderRole === 'admin' ? 'my-message' : 'user-message'}`}>
+                <div
+                  key={idx}
+                  className={`message ${msg.senderRole === 'admin' ? 'my-message' : 'user-message'}`}
+                >
                   <p>{msg.text}</p>
-                  <span className="msg-time">{new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                  <span className="msg-time">
+                    {new Date(msg.timestamp).toLocaleTimeString([], {
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
+                  </span>
                 </div>
               ))}
               <div ref={messagesEndRef} />
             </div>
 
             <form onSubmit={sendReply} className="chat-main-input">
-              <input 
-                type="text" 
-                placeholder="Type your reply..." 
+              <input
+                type="text"
+                placeholder="Type your reply..."
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
               />

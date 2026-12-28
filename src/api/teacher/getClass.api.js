@@ -3,40 +3,39 @@ import { safeLocalStorage } from '../../utils/safeStorage';
 
 const URL = `${API_BASE_URL}/teacher/getClass`;
 
-
 const getClass = (setLoading, setClassesList) => {
-    const Token = safeLocalStorage.getItem('O_authWEB');
+  const Token = safeLocalStorage.getItem('O_authWEB');
 
-    setLoading(true)
-    fetch(`${URL}`, {
-        method: 'get',
-        headers: {
-            'Content-Type': 'application/json',
-            'authrization': `pracYas09${Token}`
-        },
+  setLoading(true);
+  fetch(`${URL}`, {
+    method: 'get',
+    headers: {
+      'Content-Type': 'application/json',
+      authrization: `pracYas09${Token}`,
+    },
+  })
+    .then((response) => response.json())
+    .then((responseJson) => {
+      if (responseJson.message === 'success') {
+        setTimeout(() => {
+          setLoading(false);
+        }, 2000);
+        setClassesList(responseJson.teacherClasess?.classList);
+        if (responseJson.teacherClasess?.school?.userName) {
+          safeLocalStorage.setItem('school_name', responseJson.teacherClasess.school.userName);
+        } else if (responseJson.teacherClasess?.createdBy?.userName) {
+          safeLocalStorage.setItem('school_name', responseJson.teacherClasess.createdBy.userName);
+        }
+      } else {
+        setTimeout(() => {
+          setLoading(false);
+        }, 2000);
+      }
     })
-        .then((response) => response.json())
-        .then((responseJson) => {
-            if (responseJson.message === 'success') {
-                setTimeout(() => {
-                    setLoading(false)
-                }, 2000);
-                setClassesList(responseJson.teacherClasess?.classList)
-                if (responseJson.teacherClasess?.school?.userName) {
-                    safeLocalStorage.setItem('school_name', responseJson.teacherClasess.school.userName)
-                } else if (responseJson.teacherClasess?.createdBy?.userName) {
-                    safeLocalStorage.setItem('school_name', responseJson.teacherClasess.createdBy.userName)
-                }
-            } else {
-                setTimeout(() => {
-                    setLoading(false)
-                }, 2000);
-            }
-        })
-        .catch((error) => {
-            console.error(error.message)
-            setLoading(false)
-        });
-}
+    .catch((error) => {
+      console.error(error.message);
+      setLoading(false);
+    });
+};
 
 export default getClass;

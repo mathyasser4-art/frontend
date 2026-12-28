@@ -19,13 +19,13 @@ npm start                     # opens http://localhost:3000
 Start the backend first; its readme explains how, and how to fill it with demo accounts. Without
 `.env.local` the website uses the real backend with real accounts.
 
-| Command          | What it does                              |
-| ---------------- | ----------------------------------------- |
-| `npm start`      | Website with automatic reload             |
-| `npm test`       | Tests                                     |
-| `npm run lint`   | Checks the code with ESLint and Prettier  |
-| `npm run format` | Formats the code                          |
-| `npm run build`  | Builds the website into `build/`          |
+| Command          | What it does                             |
+| ---------------- | ---------------------------------------- |
+| `npm start`      | Website with automatic reload            |
+| `npm test`       | Tests                                    |
+| `npm run lint`   | Checks the code with ESLint and Prettier |
+| `npm run format` | Formats the code                         |
+| `npm run build`  | Builds the website into `build/`         |
 
 ## Where to find what
 
@@ -49,13 +49,13 @@ that comes only with another page is missing after a refresh.
 
 ## Live competitions
 
-| Folder in `src/pages/competition` | Content                                                          |
-| --------------------------------- | ---------------------------------------------------------------- |
-| `create/`                         | The steps to create a competition                                |
+| Folder in `src/pages/competition` | Content                                                           |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `create/`                         | The steps to create a competition                                 |
 | `host/`                           | Teacher: lobby, live table, results, reports, list of all battles |
-| `student/`                        | Student: waiting, playing, results, review, history              |
-| `events/`                         | Announcements of a school with their lists of students           |
-| `shared/`                         | Countdown, podium, questions, certificates, common looks         |
+| `student/`                        | Student: waiting, playing, results, review, history               |
+| `events/`                         | Announcements of a school with their lists of students            |
+| `shared/`                         | Countdown, podium, questions, certificates, common looks          |
 
 - News arrive over one live connection (`src/realtime/liveClient.js`). When a network blocks it, the
   pages ask the backend every few seconds instead.

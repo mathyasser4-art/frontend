@@ -13,7 +13,7 @@ const Shop = () => {
   const [equippedItems, setEquippedItems] = useState({
     avatarBorder: null,
     carSkin: null,
-    tankSkin: null
+    tankSkin: null,
   });
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState({ text: '', type: '' });
@@ -37,7 +37,7 @@ const Shop = () => {
         setEquippedItems({
           avatarBorder: user.currentAvatarBorder,
           carSkin: user.currentCarSkin,
-          tankSkin: user.currentTankSkin
+          tankSkin: user.currentTankSkin,
         });
       }
     } catch (error) {
@@ -63,11 +63,11 @@ const Shop = () => {
     try {
       const response = await fetch(`${API_BASE_URL}/user/buyItem`, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          authrization: `Bearer ${token}` 
+          authrization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ itemId })
+        body: JSON.stringify({ itemId }),
       });
       const data = await response.json();
       if (data.message === 'success') {
@@ -86,18 +86,18 @@ const Shop = () => {
     try {
       const response = await fetch(`${API_BASE_URL}/user/equipItem`, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          authrization: `Bearer ${token}` 
+          authrization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ itemId })
+        body: JSON.stringify({ itemId }),
       });
       const data = await response.json();
       if (data.message === 'success') {
         setEquippedItems({
           avatarBorder: data.currentAvatarBorder,
           carSkin: data.currentCarSkin,
-          tankSkin: data.currentTankSkin
+          tankSkin: data.currentTankSkin,
         });
         showMessage('Item equipped!', 'success');
       }
@@ -123,12 +123,23 @@ const Shop = () => {
     if (item.type === 'avatarBorder') {
       let borderStyle = {};
       if (item.id === 'border_gold') borderStyle = { borderColor: '#fbbf24' };
-      if (item.id === 'border_neon') borderStyle = { borderColor: '#a855f7', boxShadow: '0 0 10px #a855f7' };
-      if (item.id === 'border_fire') borderStyle = { borderColor: '#ef4444', boxShadow: '0 0 10px #ef4444' };
-      return <div className="shop-item-preview preview-avatarBorder" style={borderStyle}>👤</div>;
+      if (item.id === 'border_neon')
+        borderStyle = { borderColor: '#a855f7', boxShadow: '0 0 10px #a855f7' };
+      if (item.id === 'border_fire')
+        borderStyle = { borderColor: '#ef4444', boxShadow: '0 0 10px #ef4444' };
+      return (
+        <div className="shop-item-preview preview-avatarBorder" style={borderStyle}>
+          👤
+        </div>
+      );
     }
     if (item.type === 'carSkin' || item.type === 'tankSkin') {
-      return <div className={`shop-item-preview preview-${item.type}`} style={{ backgroundColor: item.color }}></div>;
+      return (
+        <div
+          className={`shop-item-preview preview-${item.type}`}
+          style={{ backgroundColor: item.color }}
+        ></div>
+      );
     }
     return <div className="shop-item-preview">🎁</div>;
   };
@@ -136,9 +147,25 @@ const Shop = () => {
   return (
     <div className="shop-container">
       <div className="shop-header" style={{ position: 'relative' }}>
-        <button 
-          onClick={() => navigate(-1)} 
-          style={{ position: 'absolute', top: '20px', left: '20px', background: '#3b82f6', color: 'white', border: 'none', padding: '10px 15px', borderRadius: '8px', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
+        <button
+          onClick={() => navigate(-1)}
+          style={{
+            position: 'absolute',
+            top: '20px',
+            left: '20px',
+            background: '#3b82f6',
+            color: 'white',
+            border: 'none',
+            padding: '10px 15px',
+            borderRadius: '8px',
+            fontSize: '16px',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+          }}
         >
           <ArrowLeft size={20} /> Back
         </button>
@@ -157,9 +184,15 @@ const Shop = () => {
 
       {Object.entries(groupedItems).map(([type, items]) => (
         <div key={type} className="shop-section">
-          <h2>{type === 'avatarBorder' ? 'Avatar Borders' : type === 'carSkin' ? 'Math Racer Cars' : 'Tanks Game Skins'}</h2>
+          <h2>
+            {type === 'avatarBorder'
+              ? 'Avatar Borders'
+              : type === 'carSkin'
+                ? 'Math Racer Cars'
+                : 'Tanks Game Skins'}
+          </h2>
           <div className="shop-grid">
-            {items.map(item => {
+            {items.map((item) => {
               const isOwned = unlockedItems.includes(item.id);
               const isEquipped = Object.values(equippedItems).includes(item.id);
 
@@ -167,7 +200,7 @@ const Shop = () => {
                 <div key={item.id} className="shop-item-card">
                   {renderItemPreview(item)}
                   <div className="shop-item-name">{item.name}</div>
-                  
+
                   {!isOwned && (
                     <div className="shop-item-price">
                       <span className="coin-icon">🪙</span> {item.price}
@@ -178,10 +211,17 @@ const Shop = () => {
                     isEquipped ? (
                       <button className="shop-action-btn equipped">Equipped</button>
                     ) : (
-                      <button className="shop-action-btn equip" onClick={() => handleEquip(item.id)}>Equip</button>
+                      <button
+                        className="shop-action-btn equip"
+                        onClick={() => handleEquip(item.id)}
+                      >
+                        Equip
+                      </button>
                     )
                   ) : (
-                    <button className="shop-action-btn buy" onClick={() => handleBuy(item.id)}>Buy</button>
+                    <button className="shop-action-btn buy" onClick={() => handleBuy(item.id)}>
+                      Buy
+                    </button>
                   )}
                 </div>
               );

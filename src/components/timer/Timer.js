@@ -4,52 +4,48 @@ import './Timer.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
-  const {
-    seconds,
-    minutes,
-    pause,
-    isRunning
-  } = useTimer({
+  const { seconds, minutes, pause, isRunning } = useTimer({
     expiryTimestamp,
     autoStart: true,
     onExpire: () => {
       calculateAndStoreTime(true);
-    }
+    },
   });
 
   const hasStoredTimeRef = useRef(false);
-// Track when timer actually started
+  // Track when timer actually started
 
   // CORRECTED: Calculate elapsed time properly
   // isExpired=true means timer naturally reached 0, so remaining is definitively 0
-  const calculateAndStoreTime = useCallback((isExpired = false) => {
-    if (hasStoredTimeRef.current) return;
-    hasStoredTimeRef.current = true;
+  const calculateAndStoreTime = useCallback(
+    (isExpired = false) => {
+      if (hasStoredTimeRef.current) return;
+      hasStoredTimeRef.current = true;
 
-    // Calculate elapsed time based on total time minus remaining time
-    const totalDurationInSeconds = totalTime * 60;
-    // When timer naturally expires, remaining is 0 regardless of stale closure values
-    const remainingTimeInSeconds = isExpired ? 0 : ((minutes * 60) + seconds);
-    const elapsedTimeInSeconds = totalDurationInSeconds - remainingTimeInSeconds;
-    
-    
-    // Ensure we have at least 1 second
-    const finalElapsedSeconds = Math.max(elapsedTimeInSeconds, 1);
-    
-    const elapsedMinutes = Math.floor(finalElapsedSeconds / 60);
-    const elapsedSecs = finalElapsedSeconds % 60;
-    const result = `${elapsedMinutes}:${String(elapsedSecs).padStart(2, '0')}`;
+      // Calculate elapsed time based on total time minus remaining time
+      const totalDurationInSeconds = totalTime * 60;
+      // When timer naturally expires, remaining is 0 regardless of stale closure values
+      const remainingTimeInSeconds = isExpired ? 0 : minutes * 60 + seconds;
+      const elapsedTimeInSeconds = totalDurationInSeconds - remainingTimeInSeconds;
 
-    
-    // Pass to parent - let parent handle API call
-    handleGetResult(result);
-  }, [totalTime, minutes, seconds, handleGetResult]);
+      // Ensure we have at least 1 second
+      const finalElapsedSeconds = Math.max(elapsedTimeInSeconds, 1);
+
+      const elapsedMinutes = Math.floor(finalElapsedSeconds / 60);
+      const elapsedSecs = finalElapsedSeconds % 60;
+      const result = `${elapsedMinutes}:${String(elapsedSecs).padStart(2, '0')}`;
+
+      // Pass to parent - let parent handle API call
+      handleGetResult(result);
+    },
+    [totalTime, minutes, seconds, handleGetResult],
+  );
 
   // Effect to handle stopping the timer
   useEffect(() => {
     const hasExpired = minutes === 0 && seconds === 0;
     const shouldStop = stopTimer || hasExpired;
-    
+
     if (shouldStop && isRunning) {
       pause();
       calculateAndStoreTime();
@@ -66,9 +62,9 @@ function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
   // ============================================================
   useEffect(() => {
     if (!isRunning) return;
-    
+
     const interval = setInterval(() => {
-      const remainingSeconds = (minutes * 60) + seconds;
+      const remainingSeconds = minutes * 60 + seconds;
       try {
         // Store remaining time for potential recovery
         // Use a generic key that the parent can read
@@ -77,14 +73,14 @@ function MyTimer({ expiryTimestamp, handleGetResult, totalTime, stopTimer }) {
         // Ignore localStorage errors
       }
     }, 5000); // Save every 5 seconds
-    
+
     return () => clearInterval(interval);
   }, [minutes, seconds, isRunning]);
 
   return (
     <>
-      <span className='time_item'>{minutes}</span>:
-      <span className='time_item'>{String(seconds).padStart(2, '0')}</span>
+      <span className="time_item">{minutes}</span>:
+      <span className="time_item">{String(seconds).padStart(2, '0')}</span>
     </>
   );
 }
