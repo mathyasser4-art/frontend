@@ -7,6 +7,7 @@ import updateSubject from '../../api/subject/updateSubject.api'
 import removeSubject from '../../api/subject/removeSubject.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import '../../reusable.css'
+import '../student/Student.css'
 import './Subject.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 

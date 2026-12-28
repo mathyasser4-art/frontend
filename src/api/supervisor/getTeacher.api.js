@@ -3,7 +3,7 @@ import { safeLocalStorage } from '../../utils/safeStorage';
 
 const URL = `${API_BASE_URL}/supervisor/getAllTeachers`;
 
-const getTeacher = (setAllTecaher) => {
+const getTeacher = (setAllTeachers) => {
     const Token = safeLocalStorage.getItem('O_authWEB');
 
     fetch(`${URL}`, {
@@ -16,7 +16,7 @@ const getTeacher = (setAllTecaher) => {
         .then((response) => response.json())
         .then((responseJson) => {
             if (responseJson.message === 'success') {
-                setAllTecaher(responseJson.allTeachers)
+                setAllTeachers(responseJson.allTeachers)
             } else {
             }
         })

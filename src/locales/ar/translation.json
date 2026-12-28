@@ -111,7 +111,9 @@
     "games": "الألعاب",
     "shop": "المتجر 🪙",
     "profile": "حسابي",
-    "journey": "الرحلة"
+    "journey": "الرحلة",
+    "login": "تسجيل الدخول",
+    "new": "جديد"
   },
   "competitionEvents": {
     "hubTitle": "🏆 مركز المسابقات القادمة",
@@ -445,7 +447,8 @@
     "funGamesCard": "الألعاب الممتعة",
     "createCompetitionCard": "إنشاء مسابقة",
     "liveBattlesCard": "المسابقات المباشرة",
-    "createQuestionsCard": "إنشاء أسئلة"
+    "createQuestionsCard": "إنشاء أسئلة",
+    "worksheets": "أوراق التمارين والتدريبات"
   },
   "questionPage": {
     "reviewQuestions": "مراجعة الأسئلة",
@@ -491,7 +494,17 @@
     "mustAddExpiryDate": "يجب إضافة تاريخ الانتهاء.",
     "mustAddStartDate": "يجب إضافة تاريخ البدء.",
     "classAlreadyAdded": "هذا الفصل مضاف بالفعل.",
-    "mustSelectClassFirst": "يجب اختيار فصل أولاً."
+    "mustSelectClassFirst": "يجب اختيار فصل أولاً.",
+    "mustHaveQuestions": "يجب اختيار سؤال واحد على الأقل",
+    "homeworkAssignedSuccess": "تم إرسال الواجب بنجاح!",
+    "classNotFound": "لم يتم العثور على الفصل",
+    "reportError": "الإبلاغ عن خطأ في السؤال",
+    "wrongAnswer": "إجابة خاطئة",
+    "wrongSkill": "مهارة خاطئة",
+    "gamify": "العب هذه الأسئلة في سباق الرياضيات",
+    "exitFullscreen": "الخروج من ملء الشاشة",
+    "fullscreen": "ملء الشاشة",
+    "answer": "الإجابة"
   },
   "gamesMenu": {
     "backToDashboard": "العودة إلى لوحة التحكم",
@@ -993,5 +1006,33 @@
     "down": "أسفل",
     "left": "يسار",
     "right": "يمين"
+  },
+  "bunnyRun": {
+    "selectChapter": "اختر ورقة عمل للعب بها",
+    "tapToStart": "المس أي مكان للبدء!",
+    "start": "ابدأ اللعب"
+  },
+  "mazeGame": {
+    "subtitle": "اعثر على طريقك في المتاهة، وحل الأسئلة لفتح الأبواب!"
+  },
+  "minigolf": {
+    "selectWorksheet": "اختر ورقة عمل لأسئلة جولة الجولف."
+  },
+  "superMario": {
+    "selectWorksheet": "اختر ورقة عمل لأسئلة مغامرتك."
+  },
+  "footer": {
+    "platform": "المنصة",
+    "home": "الرئيسية",
+    "company": "عن الموقع",
+    "aboutUs": "من نحن",
+    "privacyPolicy": "سياسة الخصوصية",
+    "allRightsReserved": "جميع الحقوق محفوظة."
+  },
+  "learningPath": {
+    "unlockModalTitle": "افتح العوالم الثمانية وأكثر من 40 درساً!",
+    "unlockModalDesc": "أنت الآن تستكشف المستوى الأول مجاناً. ابدأ تجربتك المجانية لمدة 3 أيام لفتح كل العوالم وحفظ نجومك ونقاطك والمنافسة على لوحة الصدارة والحصول على شهادات الإتقان!",
+    "startTrialBtn": "ابدأ التجربة المجانية (3 أيام)",
+    "keepExploring": "متابعة استكشاف المستوى الأول (مجاناً)"
   }
 }

@@ -634,8 +634,15 @@
   white-space: pre-wrap;
 }
 
-.math-options-grid {
+.math-answer-section {
   flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.math-options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.8rem;
@@ -661,6 +668,33 @@
   border-color: #7e22ce !important;
   box-shadow: 0 0 15px rgba(168, 85, 247, 0.8) !important;
   transform: scale(0.96);
+}
+
+.master-key-btn,
+.maze-modal .modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #475569;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.master-key-btn {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.maze-modal .modal-close {
+  margin-top: 1rem;
 }
 
 /* Abacus Grid display inside modal */

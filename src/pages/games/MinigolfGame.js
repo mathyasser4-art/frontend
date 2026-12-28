@@ -1,21 +1,15 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Trophy, RotateCcw, Flag, Sparkles } from 'lucide-react';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
 import FullscreenButton from '../../components/fullscreenButton/FullscreenButton';
+import WorksheetChoice, { useGameWorksheet } from '../../components/worksheetPicker/WorksheetChoice';
 import soundEffects from '../../utils/soundEffects';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
-import getSystem from '../../api/system/getSystem.api';
-import getUnit from '../../api/unit/getUnit.api';
-import API_BASE_URL from '../../config/api.config';
-import { adjustQuestionOrderAndShuffleMCQ } from '../../utils/questionShuffle';
 import './MinigolfGame.css';
-import { safeLocalStorage } from '../../utils/safeStorage';
-import { translateCurriculumItem } from '../../utils/itemTranslator';
 import { asColumn, getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
-
 
 // Course Holes Definition (Coordinates in 800x600 canvas space)
 const HOLES = [
@@ -118,8 +112,7 @@ const HOLES = [
 
 const MinigolfGame = () => {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const canvasRef = useRef(null);
   const containerRef = useRef(null);
 
@@ -146,75 +139,16 @@ const MinigolfGame = () => {
   const windmillAngleRef = useRef(0);
 
   // === Website Question Bank States ===
-  const [customQuestions, setCustomQuestions] = useState(location.state?.customQuestions || null);
+  const [worksheet, setWorksheet] = useGameWorksheet();
+  const customQuestions = worksheet?.questions;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [chapterName, setChapterName] = useState(location.state?.chapterName || '');
-  const questionTypeID = '65a4963482dbaac16d820fc6'; // MCQ type
-  const [selectedSubject, setSelectedSubject] = useState(null);
-  const [selectedSystemId, setSelectedSystemId] = useState(null);
-  const [selectedUnitId, setSelectedUnitId] = useState(null);
-  const [systemData, setSystemData] = useState([]);
-  const [unitData, setUnitData] = useState([]);
-  const [loadingWizard, setLoadingWizard] = useState(false);
-  const [wizardError, setWizardError] = useState(null);
 
   const [question, setQuestion] = useState(null);
   const [feedback, setFeedback] = useState(null);
 
-  useEffect(() => {
-    if (questionTypeID) {
-      getSystem(setLoadingWizard, setSystemData, questionTypeID);
-    }
-  }, [questionTypeID]);
-
-  useEffect(() => {
-    if (selectedSubject) {
-      getUnit(setLoadingWizard, setUnitData, questionTypeID, selectedSubject._id);
-    }
-  }, [selectedSubject]);
-
-  const translateName = (name) => {
-        if (!name) return '';
-        const isArabic = (typeof i18n !== 'undefined' && i18n.language === 'ar') || document.documentElement.dir === 'rtl';
-        return translateCurriculumItem(name, isArabic);
-    };
-
-  const handleSelectChapter = (chapter) => {
-    soundEffects.playClick();
-    setLoadingWizard(true);
-    setWizardError(null);
-    setChapterName(chapter.chapterName);
-
-    const URL = `${API_BASE_URL}/chapter/getChapterQuestion/${chapter._id}`;
-    const Token = safeLocalStorage.getItem('O_authWEB');
-    fetch(URL, {
-      method: 'get',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(Token ? { 'authrization': `pracYas09${Token}`, 'Authorization': `Bearer ${Token}` } : {})
-      }
-    })
-      .then(res => res.json())
-      .then(data => {
-        setLoadingWizard(false);
-        const questionsList = (data.message === 'success' && Array.isArray(data.chapter?.questions))
-          ? data.chapter.questions
-          : (data.data && Array.isArray(data.data.questions))
-          ? data.data.questions
-          : (Array.isArray(data.questions) ? data.questions : null);
-
-        if (questionsList && questionsList.length > 0) {
-          const shuffledQuestions = adjustQuestionOrderAndShuffleMCQ(questionsList);
-          setCustomQuestions(shuffledQuestions);
-          setCurrentQuestionIndex(0);
-        } else {
-          setWizardError(data.message || t('no_questions_found', 'لم يتم العثور على أسئلة في هذا الدرس'));
-        }
-      })
-      .catch(err => {
-        setLoadingWizard(false);
-        setWizardError(err.message || t('failed_loading_questions', 'فشل في تحميل الأسئلة'));
-      });
+  const chooseWorksheet = (next) => {
+    setWorksheet(next);
+    setCurrentQuestionIndex(0);
   };
 
   const fetchQuestion = useCallback(() => {
@@ -709,106 +643,9 @@ const MinigolfGame = () => {
               <Trophy size={48} color="#10b981" />
             </div>
             <h1>Math Master Minigolf ⛳</h1>
-            <p>{t('minigolf.selectWorksheet', 'اختر ورقة العمل لتخصيص أسئلة الجولف وتحدي الحفر!')}</p>
+            <p>{t('minigolf.selectWorksheet')}</p>
 
-            {wizardError && (
-              <p style={{ color: '#ef4444', fontSize: '0.95rem', margin: '0.5rem 0' }}>{wizardError}</p>
-            )}
-
-            {!customQuestions ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', maxWidth: '500px', margin: '0 auto 1.5rem', width: '100%' }}>
-                {loadingWizard ? (
-                  <p style={{ textAlign: 'center', color: '#64748b' }}>{t('loading_worksheets', 'جاري تحميل أوراق العمل...')}</p>
-                ) : systemData.length === 0 ? (
-                  <p style={{ textAlign: 'center', color: '#64748b' }}>{t('loading_worksheets', 'جاري تحميل أوراق العمل...')}</p>
-                ) : (
-                  <>
-                    <select
-                      value={selectedSystemId || ''}
-                      onChange={(e) => {
-                        setSelectedSystemId(e.target.value);
-                        setSelectedSubject(null);
-                        setSelectedUnitId(null);
-                        setUnitData([]);
-                      }}
-                      style={{ padding: '0.8rem', borderRadius: '12px', border: '2px solid #10b981', fontSize: '1rem', background: '#f8fafc' }}
-                    >
-                      <option value="" disabled>{t('mathRacer.select_system', 'اختر النظام التعليمي...')}</option>
-                      {systemData.map(system => (
-                        <option key={system._id} value={system._id}>{translateName(system.systemName)}</option>
-                      ))}
-                    </select>
-
-                    {selectedSystemId && (
-                      <select
-                        value={selectedSubject?._id || ''}
-                        onChange={(e) => {
-                          const system = systemData.find(s => s._id === selectedSystemId);
-                          const subject = system?.subjects?.find(sub => sub._id === e.target.value);
-                          if (subject) {
-                            soundEffects.playClick();
-                            setSelectedSubject(subject);
-                            setSelectedUnitId(null);
-                          }
-                        }}
-                        style={{ padding: '0.8rem', borderRadius: '12px', border: '2px solid #10b981', fontSize: '1rem', background: '#f8fafc' }}
-                      >
-                        <option value="" disabled>{t('mathRacer.select_subject', 'اختر المادة الدراسية...')}</option>
-                        {systemData.find(s => s._id === selectedSystemId)?.subjects?.map(subject => (
-                          <option key={subject._id} value={subject._id}>{translateName(subject.subjectName)}</option>
-                        ))}
-                      </select>
-                    )}
-
-                    {selectedSubject && unitData.length > 0 && (
-                      <>
-                        <select
-                          value={selectedUnitId || ''}
-                          onChange={(e) => {
-                            soundEffects.playClick();
-                            setSelectedUnitId(e.target.value);
-                          }}
-                          style={{ padding: '0.8rem', borderRadius: '12px', border: '2px solid #10b981', fontSize: '1rem', background: '#f8fafc' }}
-                        >
-                          <option value="" disabled>{t('mathRacer.select_unit', 'اختر الوحدة الدراسية...')}</option>
-                          {unitData.map(unit => (
-                            <option key={unit._id} value={unit._id}>{translateName(unit.unitName)}</option>
-                          ))}
-                        </select>
-
-                        {selectedUnitId && (
-                          <select
-                            value=""
-                            onChange={(e) => {
-                              const unit = unitData.find(u => u._id === selectedUnitId);
-                              const chapter = unit?.chapters?.find(c => c._id === e.target.value);
-                              if (chapter) handleSelectChapter(chapter);
-                            }}
-                            style={{ padding: '0.8rem', borderRadius: '12px', border: '2px solid #10b981', fontSize: '1rem', background: '#f8fafc' }}
-                          >
-                            <option value="" disabled>{t('select_chapter', 'اختر الدرس / الورقة...')}</option>
-                            {unitData.find(u => u._id === selectedUnitId)?.chapters?.map(chapter => (
-                              <option key={chapter._id} value={chapter._id}>📄 {translateName(chapter.chapterName)}</option>
-                            ))}
-                          </select>
-                        )}
-                      </>
-                    )}
-                  </>
-                )}
-              </div>
-            ) : (
-              <div style={{ margin: '1rem auto', maxWidth: '500px', padding: '0.8rem 1.2rem', background: 'rgba(16, 185, 129, 0.1)', border: '2px solid #10b981', borderRadius: '14px', textAlign: 'center' }}>
-                <span style={{ color: '#059669', fontWeight: 700 }}>✓ {t('selected', 'تم تحديد')}: <strong>{chapterName}</strong> ({customQuestions.length} {t('questions', 'أسئلة')})</span>
-                <br />
-                <button 
-                  onClick={() => { setCustomQuestions(null); setChapterName(''); }}
-                  style={{ marginTop: '0.5rem', padding: '0.4rem 1.2rem', borderRadius: '8px', border: '1px solid #10b981', background: 'white', color: '#10b981', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 600 }}
-                >
-                  {t('change', 'تغيير')}
-                </button>
-              </div>
-            )}
+            <WorksheetChoice worksheet={worksheet} onChange={chooseWorksheet} color="#10b981" />
 
             <button 
               className="golf-play-btn"

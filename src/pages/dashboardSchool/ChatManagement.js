@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, User, MessageCircle } from 'lucide-react';
 import API_BASE_URL from '../../config/api.config';
+import { getAuthHeader } from '../../utils/session';
 import './ChatManagement.css';
 
 const ChatManagement = () => {
@@ -18,7 +19,7 @@ const ChatManagement = () => {
 
   const fetchChats = async () => {
     try {
-      const response = await fetch(`${API_BASE_URL}/chat/admin/all`);
+      const response = await fetch(`${API_BASE_URL}/chat/admin/all`, { headers: { authrization: getAuthHeader() } });
       const data = await response.json();
       if (data.message === 'success') {
         const activeChats = data.chats.filter(c => c.messages && c.messages.length > 0);
@@ -41,7 +42,10 @@ const ChatManagement = () => {
     setSelectedChat(chat);
     if (chat.unreadByAdmin) {
       try {
-        await fetch(`${API_BASE_URL}/chat/admin/read/${chat.sessionId}`, { method: 'POST' });
+        await fetch(`${API_BASE_URL}/chat/admin/read/${chat.sessionId}`, {
+          method: 'POST',
+          headers: { authrization: getAuthHeader() },
+        });
         fetchChats(); // Refresh unread status locally
       } catch (error) {
         console.error('Error marking as read:', error);
@@ -66,7 +70,7 @@ const ChatManagement = () => {
     try {
       await fetch(`${API_BASE_URL}/chat/admin/reply`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', authrization: getAuthHeader() },
         body: JSON.stringify({ sessionId: selectedChat.sessionId, text: textToSend })
       });
       fetchChats();

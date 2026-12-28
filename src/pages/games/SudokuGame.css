@@ -21,6 +21,25 @@
   margin-bottom: 2rem;
 }
 
+/* Back to the list of games */
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 9999px;
+  background: white;
+  color: #475569;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #f8fafc;
+}
+
 .mistakes-counter {
   font-weight: 700;
   color: #64748b;

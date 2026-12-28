@@ -13,6 +13,7 @@ import AbacusSimulator from '../../components/abacus/AbacusSimulator';
 import soundEffects from '../../utils/soundEffects';
 import { ArrowRight, Maximize2, Minimize2, X, Printer, FileText } from 'lucide-react';
 import '../../reusable.css'
+import '../question/Question.css'
 import './Assignment.css'
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
@@ -1248,7 +1249,7 @@ function Assignment() {
 
       {/* Navbar - Hidden in fullscreen */}
       <div className={isFullscreen ? 'fullscreen-navbar-hidden' : ''}>
-        <Navbar />
+        <Navbar isWorking />
       </div>
 
 

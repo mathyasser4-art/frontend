@@ -13,6 +13,8 @@ const SHOW_WHEN_BUSY_MS = 15 * 1000;
 const isBattle = (path) => path.startsWith('/student/competition/');
 /** Being thrown out of homework would cost an attempt: there it is only an invitation. */
 const isBusy = (path) => path.startsWith('/student/assignment/');
+/** In a game the invitation must not cover the buttons either. */
+const isPlaying = (path) => path.startsWith('/student/games/');
 
 /**
  * Tells students on any page that their teacher opened a competition, and
@@ -55,7 +57,7 @@ function BattleInvites() {
 
   if (!invitation || isInBattle) return null;
   return (
-    <aside className={`battle-invite ${isWorking ? 'is-slim' : ''}`} role="alert">
+    <aside className={`battle-invite ${isWorking || isPlaying(pathname) ? 'is-slim' : ''}`} role="alert">
       <button
         type="button"
         className="battle-invite-close"

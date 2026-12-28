@@ -189,6 +189,7 @@
 
 .update-popup-body input,
 .add-popup-body input{
+    box-sizing: border-box;
     width: 100%;
     padding: 0.7rem 0.6rem;
     border-radius: 10px;

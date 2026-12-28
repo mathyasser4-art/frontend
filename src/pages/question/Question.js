@@ -12,6 +12,10 @@ import { MathQuillRenderer } from '../../components/mathquill/MathQuillEditor';
 import soundEffects from '../../utils/soundEffects';
 import { ArrowRight, Maximize2, Minimize2, FileText } from 'lucide-react';
 import '../../reusable.css';
+import '../../styles/homeworkForm.css';
+import '../../styles/pickList.css';
+import '../class/Class.css';
+import '../student/Student.css';
 import './Question.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { markChapterComplete, calculateStars } from '../../utils/learningPathProgress';
@@ -794,7 +798,7 @@ function Question() {
             <audio ref={audioRefCorrect} src="/audio/correct.mp3" preload="auto" />
             <audio ref={audioRefWrong} src="/audio/wrong.mp3" preload="auto" />
 
-            <div style={{ width: '100%', padding: '10px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#fff', borderBottom: '1px solid #e2e8f0', marginBottom: '10px' }}>
+            <div style={{ boxSizing: 'border-box', width: '100%', padding: '10px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#fff', borderBottom: '1px solid #e2e8f0', marginBottom: '10px' }}>
                 <div style={{ fontWeight: 'bold', color: '#4C5287', fontSize: '18px' }}>Practice Session</div>
                 <button 
                     onClick={() => navigate(-1)} 

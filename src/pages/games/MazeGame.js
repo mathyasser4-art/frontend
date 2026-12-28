@@ -1,22 +1,16 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Navbar from '../../components/navbar/Navbar';
 import MobileNav from '../../components/mobileNav/MobileNav';
+import WorksheetChoice, { useGameWorksheet } from '../../components/worksheetPicker/WorksheetChoice';
 import soundEffects from '../../utils/soundEffects';
 import { ChevronLeft, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, RefreshCcw, Loader2, Volume2, VolumeX, Trophy, Clock, Key, Snowflake, Gem } from 'lucide-react';
 import { generateArithmeticMcq } from '../../utils/arithmeticMcq';
 import { useTranslation } from 'react-i18next';
-import getSystem from '../../api/system/getSystem.api';
-import getUnit from '../../api/unit/getUnit.api';
-import API_BASE_URL from '../../config/api.config';
-import { adjustQuestionOrderAndShuffleMCQ } from '../../utils/questionShuffle';
 import './MazeGame.css';
-import { safeLocalStorage } from '../../utils/safeStorage';
-import { translateCurriculumItem } from '../../utils/itemTranslator';
 import { asColumn, getRowOp, getRowVal, parseGridRows } from '../../utils/questionText';
 
 const CHARACTER_URL = 'https://api.dicebear.com/7.x/bottts/svg?seed=toothpaste&backgroundColor=b6e3f4';
-
 
 const generateDoorQuestionData = (index, customQs, diff) => {
   if (customQs && customQs.length > 0) {
@@ -143,8 +137,7 @@ const generateMaze = (width, height, customQs, diff) => {
 
 function MazeGame() {
   const navigate = useNavigate();
-  const location = useLocation();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   const [gameState, setGameState] = useState('menu'); // menu, loading, playing, door-modal, won
   const [grid, setGrid] = useState([]);
@@ -167,16 +160,8 @@ function MazeGame() {
   const [, setShowPathHelper] = useState(false);
 
   // Website Question Bank States
-  const [customQuestions, setCustomQuestions] = useState(location.state?.customQuestions || null);
-  const [chapterName, setChapterName] = useState(location.state?.chapterName || '');
-  const questionTypeID = '65a4963482dbaac16d820fc6'; // MCQ
-  const [selectedSubject, setSelectedSubject] = useState(null);
-  const [selectedSystemId, setSelectedSystemId] = useState(null);
-  const [selectedUnitId, setSelectedUnitId] = useState(null);
-  const [systemData, setSystemData] = useState([]);
-  const [unitData, setUnitData] = useState([]);
-  const [loadingWizard, setLoadingWizard] = useState(false);
-  const [wizardError, setWizardError] = useState(null);
+  const [worksheet, setWorksheet] = useGameWorksheet();
+  const customQuestions = worksheet?.questions;
 
   // Touch Swipe Refs
   const touchStartRef = useRef({ x: 0, y: 0 });
@@ -184,63 +169,6 @@ function MazeGame() {
   // Door Modal State
   const [currentDoor, setCurrentDoor] = useState(null);
   const [feedback, setFeedback] = useState(null);
-
-  // Load systems on mount
-  useEffect(() => {
-    if (questionTypeID) {
-      getSystem(setLoadingWizard, setSystemData, questionTypeID);
-    }
-  }, [questionTypeID]);
-
-  // Load units when subject selected
-  useEffect(() => {
-    if (selectedSubject) {
-      getUnit(setLoadingWizard, setUnitData, questionTypeID, selectedSubject._id);
-    }
-  }, [selectedSubject]);
-
-  const translateName = (name) => {
-        if (!name) return '';
-        const isArabic = (typeof i18n !== 'undefined' && i18n.language === 'ar') || document.documentElement.dir === 'rtl';
-        return translateCurriculumItem(name, isArabic);
-    };
-
-  const handleSelectChapter = (chapter) => {
-    soundEffects.playClick();
-    setLoadingWizard(true);
-    setWizardError(null);
-    setChapterName(chapter.chapterName);
-
-    const URL = `${API_BASE_URL}/chapter/getChapterQuestion/${chapter._id}`;
-    const Token = safeLocalStorage.getItem('O_authWEB');
-    fetch(URL, {
-      method: 'get',
-      headers: {
-        'Content-Type': 'application/json',
-        ...(Token ? { 'authrization': `pracYas09${Token}`, 'Authorization': `Bearer ${Token}` } : {})
-      },
-    })
-      .then(r => r.json())
-      .then(responseJson => {
-        const questionsList = (responseJson.message === 'success' && Array.isArray(responseJson.chapter?.questions))
-          ? responseJson.chapter.questions
-          : (responseJson.data && Array.isArray(responseJson.data.questions))
-          ? responseJson.data.questions
-          : (Array.isArray(responseJson.questions) ? responseJson.questions : null);
-
-        if (questionsList && questionsList.length > 0) {
-          const shuffled = adjustQuestionOrderAndShuffleMCQ(questionsList);
-          setCustomQuestions(shuffled);
-        } else {
-          setWizardError(responseJson.message || t('no_questions_found', 'لم يتم العثور على أسئلة في هذا الدرس'));
-        }
-        setLoadingWizard(false);
-      })
-      .catch(err => {
-        setWizardError(err.message || t('failed_loading_questions', 'فشل في تحميل الأسئلة'));
-        setLoadingWizard(false);
-      });
-  };
 
   const startGame = async (diff) => {
     if (isSoundEnabled) soundEffects.playClick();
@@ -467,108 +395,11 @@ function MazeGame() {
                    <Trophy size={64} color="#a855f7" />
                 </div>
                 <h1>MAZE GAME</h1>
-                <p>{t('mazeGame.subtitle', 'تنقل عبر المتاهة وحل أوراق العمل لفتح الأبواب!')}</p>
+                <p>{t('mazeGame.subtitle')}</p>
 
-                {wizardError && (
-                  <p style={{ color: '#ef4444', fontSize: '0.9rem', margin: '0.5rem 0' }}>{wizardError}</p>
-                )}
+                <WorksheetChoice worksheet={worksheet} onChange={setWorksheet} color="#8b5cf6" />
 
-                {!customQuestions ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', width: '100%', marginBottom: '1.5rem' }}>
-                    {loadingWizard ? (
-                      <p style={{ textAlign: 'center', color: '#64748b' }}>{t('loading_worksheets', 'جاري تحميل أوراق العمل...')}</p>
-                    ) : systemData.length === 0 ? (
-                      <p style={{ textAlign: 'center', color: '#64748b' }}>{t('loading_worksheets', 'جاري تحميل أوراق العمل...')}</p>
-                    ) : (
-                      <>
-                        <select
-                          value={selectedSystemId || ''}
-                          onChange={(e) => {
-                            setSelectedSystemId(e.target.value);
-                            setSelectedSubject(null);
-                            setSelectedUnitId(null);
-                            setUnitData([]);
-                          }}
-                          style={{ padding: '0.75rem', borderRadius: '12px', border: '2px solid #8b5cf6', fontSize: '1rem', background: '#f8fafc' }}
-                        >
-                          <option value="" disabled>{t('mathRacer.select_system', 'اختر النظام التعليمي...')}</option>
-                          {systemData.map(system => (
-                            <option key={system._id} value={system._id}>{translateName(system.systemName)}</option>
-                          ))}
-                        </select>
-
-                        {selectedSystemId && (
-                          <select
-                            value={selectedSubject?._id || ''}
-                            onChange={(e) => {
-                              const system = systemData.find(s => s._id === selectedSystemId);
-                              const subject = system?.subjects?.find(sub => sub._id === e.target.value);
-                              if (subject) {
-                                soundEffects.playClick();
-                                setSelectedSubject(subject);
-                                setSelectedUnitId(null);
-                              }
-                            }}
-                            style={{ padding: '0.75rem', borderRadius: '12px', border: '2px solid #8b5cf6', fontSize: '1rem', background: '#f8fafc' }}
-                          >
-                            <option value="" disabled>{t('mathRacer.select_subject', 'اختر المادة الدراسية...')}</option>
-                            {systemData.find(s => s._id === selectedSystemId)?.subjects?.map(subject => (
-                              <option key={subject._id} value={subject._id}>{translateName(subject.subjectName)}</option>
-                            ))}
-                          </select>
-                        )}
-
-                        {selectedSubject && unitData.length > 0 && (
-                          <>
-                            <select
-                              value={selectedUnitId || ''}
-                              onChange={(e) => {
-                                soundEffects.playClick();
-                                setSelectedUnitId(e.target.value);
-                              }}
-                              style={{ padding: '0.75rem', borderRadius: '12px', border: '2px solid #8b5cf6', fontSize: '1rem', background: '#f8fafc' }}
-                            >
-                              <option value="" disabled>{t('mathRacer.select_unit', 'اختر الوحدة الدراسية...')}</option>
-                              {unitData.map(unit => (
-                                <option key={unit._id} value={unit._id}>{translateName(unit.unitName)}</option>
-                              ))}
-                            </select>
-
-                            {selectedUnitId && (
-                              <select
-                                value=""
-                                onChange={(e) => {
-                                  const unit = unitData.find(u => u._id === selectedUnitId);
-                                  const chapter = unit?.chapters?.find(c => c._id === e.target.value);
-                                  if (chapter) handleSelectChapter(chapter);
-                                }}
-                                style={{ padding: '0.75rem', borderRadius: '12px', border: '2px solid #8b5cf6', fontSize: '1rem', background: '#f8fafc' }}
-                              >
-                                <option value="" disabled>{t('select_chapter', 'اختر الدرس / الورقة...')}</option>
-                                {unitData.find(u => u._id === selectedUnitId)?.chapters?.map(chapter => (
-                                  <option key={chapter._id} value={chapter._id}>📄 {translateName(chapter.chapterName)}</option>
-                                ))}
-                              </select>
-                            )}
-                          </>
-                        )}
-                      </>
-                    )}
-                  </div>
-                ) : (
-                  <div style={{ margin: '1rem 0', padding: '0.8rem 1.2rem', background: 'rgba(168, 85, 247, 0.1)', border: '2px solid #a855f7', borderRadius: '14px', textAlign: 'center' }}>
-                    <span style={{ color: '#7c3aed', fontWeight: 700 }}>✓ {t('selected', 'تم تحديد')}: <strong>{chapterName}</strong> ({customQuestions.length} {t('questions', 'أسئلة')})</span>
-                    <br />
-                    <button 
-                      onClick={() => { setCustomQuestions(null); setChapterName(''); }}
-                      style={{ marginTop: '0.5rem', padding: '0.3rem 1rem', borderRadius: '8px', border: '1px solid #8b5cf6', background: 'white', color: '#8b5cf6', cursor: 'pointer', fontSize: '0.9rem' }}
-                    >
-                      {t('change', 'تغيير')}
-                    </button>
-                  </div>
-                )}
-
-                {customQuestions && customQuestions.length > 0 && (
+                {customQuestions && (
                   <div className="difficulty-grid">
                     <button className="diff-card level-0" onClick={() => startGame('0')}>
                       <span className="lvl">Level 0</span>
@@ -750,18 +581,18 @@ function MazeGame() {
                       </table>
                     </div>
                   ) : (
-                    <div className="math-q" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}>
+                    <div className="math-problem" dir="ltr" style={{ direction: 'ltr', unicodeBidi: 'isolate', whiteSpace: 'pre-wrap' }}>
                       {currentDoor.text}
                     </div>
                   )}
                 </div>
 
                 <div className="math-answer-section">
-                  <div className="math-opts">
+                  <div className="math-options-grid">
                     {currentDoor.options && currentDoor.options.map((opt, i) => (
                       <button 
                         key={i} 
-                        className="racer-option-btn" 
+                        className="math-btn" 
                         onClick={() => handleDoorSubmit(opt)}
                       >
                         {opt}

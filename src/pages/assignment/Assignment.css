@@ -1008,8 +1008,11 @@ button#nextBtn:active,
 
 @media only screen and (max-width: 480px) {
     .question-progress-label {
-        min-width: 74px;
+        flex-shrink: 0;
+        min-width: 0;
+        padding: 0.35rem 0.6rem;
         font-size: 14px !important;
+        white-space: nowrap;
     }
 
     .end-assignment-btn,

@@ -3,6 +3,10 @@ import { useTranslation } from 'react-i18next';
 import { Brain, MessageSquare, Sparkles, Send, Award, Zap } from 'lucide-react';
 import './AIAssignmentInsights.css';
 
+/** Shows the parts between ** in bold. */
+const withBold = (line) =>
+  line.split('**').map((part, index) => (index % 2 ? <strong key={index}>{part}</strong> : part));
+
 function AIAssignmentInsights({ allAnswers = [], timeSpent = '' }) {
   const { t } = useTranslation();
   const [messages, setMessages] = useState([]);
@@ -479,7 +483,7 @@ To give you the best advice:
                     <div className="chat-text-content">
                       {m.text.split('\n').map((line, lIdx) => (
                         <p key={lIdx} style={{ margin: '4px 0' }}>
-                          {line}
+                          {withBold(line)}
                         </p>
                       ))}
                     </div>

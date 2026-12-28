@@ -13,11 +13,13 @@ import './Navbar.css'
 const CreateHomeworkModal = lazy(() => import('./CreateHomeworkModal'));
 const CreateCompetition = lazy(() => import('../../pages/competition/create/CreateCompetition'));
 
-const Navbar = () => {
+/** `isWorking`: during homework the clock stands where the links in the middle are. */
+const Navbar = ({ isWorking = false }) => {
     const { t, i18n } = useTranslation();
     const isArabic = i18n.language === 'ar';
     const isAuth = safeLocalStorage.getItem('O_authWEB')
     const role = safeLocalStorage.getItem('auth_role')
+    const hasCenter = role === 'Student' && !isWorking
 
     const [showCreateHomework, setShowCreateHomework] = useState(false)
     const [showCreateCompetition, setShowCreateCompetition] = useState(false)
@@ -57,13 +59,11 @@ const Navbar = () => {
 
     return (
         <nav>
-            <div className={`nav-container d-flex justify-content-space-between align-items-center ${role === 'Student' ? 'has-center' : ''}`}>
-                <Link to={'/'} onClick={() => soundEffects.playClick()}><img src={logo} alt="Egypt Schools" /></Link>
+            <div className={`nav-container d-flex justify-content-space-between align-items-center ${hasCenter ? 'has-center' : ''}`}>
+                <Link to={'/'} onClick={() => soundEffects.playClick()}><img src={logo} alt="AbacusHeroes" /></Link>
                 
-                {/* Desktop Center Links removed */}
-
                 {/* Student Centered Header Homework Button */}
-                {role === 'Student' && (
+                {hasCenter && (
                     <div className="student-header-hw-center">
                         <Link to={'/dashboard/student'} onClick={() => soundEffects.playClick()}>
                             <div className="student-navbar-hw-btn">
@@ -250,19 +250,7 @@ const Navbar = () => {
                                 }}
                             >
                                 {t('navbar.competitionsHub', '🏆 JOIN A COMPETITION')} {!featuresUnlocked ? '🔒' : ''}
-                                {hasUnreadEvents && (
-                                    <span style={{
-                                        backgroundColor: '#ffffff',
-                                        color: '#dc2626',
-                                        borderRadius: '10px',
-                                        padding: '2px 6px',
-                                        fontSize: '10px',
-                                        fontWeight: '800',
-                                        marginLeft: '4px'
-                                    }}>
-                                        NEW
-                                    </span>
-                                )}
+                                {hasUnreadEvents && <span className="nav-new">{t('navbar.new')}</span>}
                             </div>
                         </Link>
                     ) : null}

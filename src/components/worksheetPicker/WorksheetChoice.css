@@ -1,0 +1,54 @@
+.worksheet-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 1.2rem;
+}
+
+.worksheet-choice select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--choice-color, #8b5cf6);
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #1e293b;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.worksheet-choice p {
+  margin: 0;
+  color: #64748b;
+  text-align: center;
+}
+
+.worksheet-choice p[role='alert'] {
+  color: #dc2626;
+}
+
+.worksheet-choice-chosen {
+  padding: 0.8rem 1.2rem;
+  border: 2px solid #10b981;
+  border-radius: 14px;
+  background: #ecfdf5;
+  text-align: center;
+}
+
+.worksheet-choice-chosen p {
+  color: #047857;
+}
+
+.worksheet-choice-chosen button {
+  margin-top: 0.5rem;
+  padding: 0.35rem 1.1rem;
+  border: 1px solid var(--choice-color, #8b5cf6);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--choice-color, #8b5cf6);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}

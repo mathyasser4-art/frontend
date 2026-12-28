@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { History, ArrowLeft, FileText, Clock, Award, Calendar } from 'lucide-react';
 import API_BASE_URL from '../../config/api.config';
 import '../../reusable.css';
+import '../navbar/Navbar.css';
 import './StudentHistory.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 

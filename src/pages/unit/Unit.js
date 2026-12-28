@@ -10,6 +10,7 @@ import soundEffects from '../../utils/soundEffects';
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { hasFullAccess } from '../../utils/trialAccess';
 import '../../reusable.css'
+import '../system/System.css'
 import './Unit.css'
 
 import translateCurriculumItem from '../../utils/itemTranslator';

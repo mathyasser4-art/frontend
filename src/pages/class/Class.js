@@ -14,6 +14,7 @@ import removeStudentFromClass from '../../api/student/removeStudentFromClass.api
 import removeTeacherFromClass from '../../api/teacher/removeTeacherFromClass.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import '../../reusable.css'
+import '../student/Student.css'
 import './Class.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 

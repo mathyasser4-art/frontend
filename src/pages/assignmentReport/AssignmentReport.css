@@ -60,6 +60,21 @@
     color: #333;
 }
 
+/* The student's answer: shown in the maths font, not for typing */
+.assignment-report-body .mcq-answer-layout {
+    position: relative;
+}
+
+.assignment-report-body .answer-layout {
+    position: absolute;
+    inset: 0;
+}
+
+.assignment-report-body .react-math-keyboard-toolbar-container,
+.assignment-report-body .react-math-keyboard-numeric-layout {
+    display: none;
+}
+
 /* Status styling */
 .success {
     color: #28a745;
@@ -200,5 +215,36 @@ tfoot td {
 
     .update-grade {
         width: 95%;
+    }
+}
+
+/* On phones the whole table fits next to each other */
+@media only screen and (max-width: 600px) {
+    .assignment-report-body {
+        padding: 0.6rem;
+    }
+
+    .assignment-report-body th {
+        padding: 8px 3px;
+        font-size: 11px;
+    }
+
+    .assignment-report-body td {
+        padding: 8px 3px;
+        font-size: 14px;
+    }
+
+    .assignment-report-body .question-assignment-title {
+        font-size: 15px;
+    }
+
+    .assignment-report-body .mcq-answer-layout {
+        max-width: 26vw;
+    }
+
+    .result p,
+    .timer p {
+        font-size: 17px;
+        padding: 0.25rem 0.6rem;
     }
 }

@@ -1,0 +1,91 @@
+/* The form for giving homework: the chosen questions, a title and a time limit.
+   The question page and the teacher's dashboard both use it. */
+.form-body-list {
+  position: relative;
+  z-index: 1;
+  margin: 1rem 0;
+  padding: 1.1rem 1rem;
+  border: 0;
+  border-radius: 20px;
+  background-color: #fff;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.1), 0 6px 15px 0 rgba(0, 0, 0, 0.1);
+}
+
+.form-body-list:has(.keyboard-container) {
+  z-index: 10;
+}
+
+.form-body-list pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.remove-question {
+  position: absolute;
+  top: 30px;
+  right: 15px;
+  color: #f875aa;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.date-faild {
+  margin-top: 0.5rem;
+}
+
+.assignment-title p {
+  margin-bottom: 0.5rem;
+}
+
+.timer div {
+  width: 100%;
+}
+
+.timer div + div {
+  margin-left: 1rem;
+}
+
+.timer div p {
+  margin-bottom: 0.5rem;
+  margin-left: 0.3rem;
+}
+
+.assignment-title input,
+.timer input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.8rem 0.4rem;
+  border: 1px solid #7ed7c1;
+  border-radius: 10px;
+}
+
+.assignment-title input {
+  margin-bottom: 0.3rem;
+}
+
+@media (max-width: 600px) {
+  .timer {
+    flex-wrap: wrap;
+  }
+
+  .timer div {
+    margin-top: 1rem;
+  }
+
+  .timer div + div {
+    margin-left: 0;
+  }
+
+  .timer input {
+    padding: 0.7rem 0.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .assignment-title input,
+  .timer input {
+    padding: 0.6rem 0.4rem;
+    font-size: 14px;
+  }
+}

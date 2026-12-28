@@ -1,4 +1,7 @@
-.time_item{
-    background-color: transparent !important;
+.timer .time_item {
+    width: auto;
+    height: auto;
+    margin: 0;
+    background-color: transparent;
     font-size: 18px;
 }

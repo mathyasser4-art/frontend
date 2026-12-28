@@ -8,7 +8,8 @@ import updateIT from '../../api/IT/updateIT.api'
 import removeIT from '../../api/IT/removeIT.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import '../../reusable.css'
-import './IT.css'
+import '../class/Class.css'
+import '../student/Student.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function IT() {

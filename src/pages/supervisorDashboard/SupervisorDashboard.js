@@ -7,6 +7,9 @@ import book from '../../img/book.png'
 import AssignmentLoading from '../../components/assignmentLoading/AssignmentLoading'
 import getAssignment from '../../api/supervisor/getAssignment.api'
 import '../../reusable.css'
+import '../class/Class.css'
+import '../student/Student.css'
+import '../studentDashboard/StudentDashboard.css'
 import './SupervisorDashboard.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 

@@ -111,7 +111,9 @@
     "games": "GAMES",
     "shop": "SHOP 🪙",
     "profile": "PROFILE",
-    "journey": "Journey"
+    "journey": "Journey",
+    "login": "Log In",
+    "new": "NEW"
   },
   "competitionEvents": {
     "hubTitle": "🏆 Upcoming Competitions Hub",
@@ -418,7 +420,8 @@
     "funGamesCard": "Fun Games",
     "createCompetitionCard": "Create a Competition",
     "liveBattlesCard": "Live Battles",
-    "createQuestionsCard": "Create Questions"
+    "createQuestionsCard": "Create Questions",
+    "worksheets": "Pre-made Worksheets"
   },
   "questionPage": {
     "reviewQuestions": "Review Questions",
@@ -464,7 +467,17 @@
     "mustAddExpiryDate": "You must add the expiry date.",
     "mustAddStartDate": "You must add the start date.",
     "classAlreadyAdded": "This class is already added.",
-    "mustSelectClassFirst": "You must select a class first."
+    "mustSelectClassFirst": "You must select a class first.",
+    "mustHaveQuestions": "You must have at least one question",
+    "homeworkAssignedSuccess": "Homework assigned successfully!",
+    "classNotFound": "Class could not be found",
+    "reportError": "Report Question Error",
+    "wrongAnswer": "Wrong Answer",
+    "wrongSkill": "Wrong Skill",
+    "gamify": "Gamify with Math Racer",
+    "exitFullscreen": "Exit Fullscreen",
+    "fullscreen": "Fullscreen",
+    "answer": "ANSWER"
   },
   "gamesMenu": {
     "backToDashboard": "Back to Dashboard",
@@ -911,5 +924,33 @@
     "down": "Down",
     "left": "Left",
     "right": "Right"
+  },
+  "bunnyRun": {
+    "selectChapter": "Choose a worksheet to play with",
+    "tapToStart": "Tap anywhere to start!",
+    "start": "Start playing"
+  },
+  "mazeGame": {
+    "subtitle": "Find your way through the maze. Solve questions to open the doors!"
+  },
+  "minigolf": {
+    "selectWorksheet": "Choose a worksheet for the questions of your golf round."
+  },
+  "superMario": {
+    "selectWorksheet": "Choose a worksheet for the questions of your adventure."
+  },
+  "footer": {
+    "platform": "Platform",
+    "home": "Home",
+    "company": "Company",
+    "aboutUs": "About Us",
+    "privacyPolicy": "Privacy Policy",
+    "allRightsReserved": "All rights reserved."
+  },
+  "learningPath": {
+    "unlockModalTitle": "Unlock All 8 Worlds & 40+ Lessons!",
+    "unlockModalDesc": "You are currently exploring Level 1 for free. Start your 3-Day Free Trial to unlock all mathematical realms, save your stars & XP, compete on the leaderboard, and earn official mastery certificates!",
+    "startTrialBtn": "Start 3-Day Free Trial",
+    "keepExploring": "Keep Exploring Level 1 (Free)"
   }
 }

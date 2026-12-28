@@ -5,6 +5,8 @@ import html2canvas from 'html2canvas';
 import API_BASE_URL from '../../config/api.config';
 import soundEffects from '../../utils/soundEffects';
 import '../../reusable.css';
+import '../navbar/Navbar.css';
+import '../studentHistory/StudentHistory.css';
 import './TeacherReports.css';
 import { safeLocalStorage } from '../../utils/safeStorage';
 

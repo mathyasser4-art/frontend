@@ -9,7 +9,9 @@ import updateSupervisor from '../../api/supervisor/updateSupervisor.api'
 import removeSupervisor from '../../api/supervisor/removeSupervisor.api'
 import DashboardLoading from '../../components/dashboardLoading/DashboardLoading'
 import '../../reusable.css'
-import './Supervisor.css'
+import '../../styles/pickList.css'
+import '../class/Class.css'
+import '../student/Student.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 
 function Supervisor() {
@@ -18,7 +20,7 @@ function Supervisor() {
     const [supervisorPassword, setSupervisorPassword] = useState('')
     const [supervisorID, setSupervisorID] = useState('')
     let [teacherSelector, setTeacherSelector] = useState('')
-    const [allTecaher, setAllTecaher] = useState([])
+    const [allTeachers, setAllTeachers] = useState([])
     const [supervisorNumber, setSupervisorNumber] = useState(0)
     const [allSupervisor, setAllSupervisor] = useState([])
     const [loadingOperation, setLoadingOperation] = useState(false)
@@ -31,7 +33,7 @@ function Supervisor() {
     useEffect(() => {
         const getAllSupervisor = () => {
             getSupervisor(setLoading, setAllSupervisor, setSupervisorNumber)
-            getTeacher(setAllTecaher)
+            getTeacher(setAllTeachers)
         }
         if (isAuth) {
             getAllSupervisor()
@@ -172,18 +174,18 @@ function Supervisor() {
     }
 
     const addTeacherToBox = () => {
-        if (teacherSelector === '' || teacherSelector === 'Select Tecaher' || teacherSelector === 'There is no tecaher now') {
+        if (teacherSelector === '' || teacherSelector === 'Select Teacher' || teacherSelector === 'There is no teacher yet') {
             setError('You must select teacher first')
         } else {
             setError(null)
             if (teacherSelector === 'All Teachers') {
-                setTeachersBox(allTecaher)
+                setTeachersBox(allTeachers)
             } else {
                 const findTeacher = teachersBox.filter(e => e.userName === teacherSelector)[0]
                 if (findTeacher) {
                     setError('This teacher is already added')
                 } else {
-                    const getTeacher = allTecaher.filter(e => e.userName === teacherSelector)[0]
+                    const getTeacher = allTeachers.filter(e => e.userName === teacherSelector)[0]
                     setTeachersBox(teachersBox => [...teachersBox, getTeacher]);
                 }
             }
@@ -259,9 +261,9 @@ function Supervisor() {
                         <div className="select-container d-flex">
                             <div className="select-class">
                                 <select value={teacherSelector} onChange={(e) => setTeacherSelector(e.target.value)}>
-                                    <option>Select Tecaher</option>
-                                    {allTecaher?.length === 0 ? <option>There is no tecaher now</option> : <option>All Teachers</option>}
-                                    {allTecaher?.map(item => {
+                                    <option>Select Teacher</option>
+                                    {allTeachers?.length === 0 ? <option>There is no teacher yet</option> : <option>All Teachers</option>}
+                                    {allTeachers?.map(item => {
                                         return (
                                             <option key={item._id}>{item.userName}</option>
                                         )
@@ -313,8 +315,8 @@ function Supervisor() {
                             <div className="select-class">
                                 <select value={teacherSelector} onChange={(e) => setTeacherSelector(e.target.value)}>
                                     <option>Select Teacher</option>
-                                    {allTecaher?.length === 0 ? <option>There is no tecaher now</option> : <option>All Teachers</option>}
-                                    {allTecaher?.map(item => {
+                                    {allTeachers?.length === 0 ? <option>There is no teacher yet</option> : <option>All Teachers</option>}
+                                    {allTeachers?.map(item => {
                                         return (
                                             <option key={item._id}>{item.userName}</option>
                                         )

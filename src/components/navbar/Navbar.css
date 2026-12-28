@@ -1009,5 +1009,30 @@ nav .nav-container img.nav-profile-avatar-img {
   display: inline-block !important;
 }
 
+/* "New" sits on the corner of its button, so the bar stays as wide as it was */
+nav .nav-btn:has(.nav-new),
+nav .competitions-btn-red-glow {
+  position: relative;
+  overflow: visible;
+}
 
+.nav-new {
+  position: absolute;
+  top: -9px;
+  right: -5px;
+  padding: 2px 7px;
+  border: 2px solid #dc2626;
+  border-radius: 10px;
+  background: #fff;
+  color: #dc2626;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.2;
+}
 
+/* The smallest phones */
+@media (max-width: 340px) {
+  nav .nav-container > a img {
+    width: 105px !important;
+  }
+}

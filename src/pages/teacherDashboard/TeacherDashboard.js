@@ -15,6 +15,10 @@ import CompetitionList from '../competition/host/CompetitionList';
 import RunningCompetitions from '../competition/host/RunningCompetitions';
 import { useTranslation } from 'react-i18next'
 import '../../reusable.css'
+import '../../styles/homeworkForm.css'
+import '../../styles/pickList.css'
+import '../class/Class.css'
+import '../student/Student.css'
 import './TeacherDashboard.css'
 import { safeLocalStorage } from '../../utils/safeStorage';
 import { readableQuestion } from '../../utils/questionText';
